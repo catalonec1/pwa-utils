@@ -123,8 +123,8 @@ module.exports = {
     },
     {
       dir: 'json',
-      storeId: 'TBD',
-      packageId: 'TBD',
+      storeId: '9NFC8GH03MH0',
+      packageId: 'catalonec.StelarJSONFormatter',
       id: 'json-formatter',
       name: 'Stelar JSON Formatter',
       short_name: 'JSON',
