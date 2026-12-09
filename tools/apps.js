@@ -136,8 +136,8 @@ module.exports = {
     },
     {
       dir: 'pick',
-      storeId: 'TBD',
-      packageId: 'TBD',
+      storeId: '9ND5XH8LGDWB',
+      packageId: 'catalonec.StelarRandomPicker',
       id: 'random-picker',
       name: 'Stelar Random Picker',
       short_name: 'Picker',
