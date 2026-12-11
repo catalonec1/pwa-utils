@@ -188,8 +188,8 @@ module.exports = {
     },
     {
       dir: 'sql',
-      storeId: 'TBD',
-      packageId: 'TBD',
+      storeId: '9PPBW9JC2C0N',
+      packageId: 'catalonec.StelarSQLFormatter',
       id: 'sql-formatter',
       name: 'Stelar SQL Formatter',
       short_name: 'SQL Format',
