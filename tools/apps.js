@@ -149,8 +149,8 @@ module.exports = {
     },
     {
       dir: 'regex',
-      storeId: 'TBD',
-      packageId: 'TBD',
+      storeId: '9PBVFN6HBNN5',
+      packageId: 'catalonec.StelarRegexTester',
       id: 'regex-tester',
       name: 'Stelar Regex Tester',
       short_name: 'Regex',
