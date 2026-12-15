@@ -162,8 +162,8 @@ module.exports = {
     },
     {
       dir: 'hash',
-      storeId: 'TBD',
-      packageId: 'TBD',
+      storeId: '9NBZQ3N6XMFF',
+      packageId: 'catalonec.StelarHashGenerator',
       id: 'hash-generator',
       name: 'Stelar Hash Generator',
       short_name: 'Hash',
