@@ -175,8 +175,8 @@ module.exports = {
     },
     {
       dir: 'habit',
-      storeId: 'TBD',
-      packageId: 'TBD',
+      storeId: '9NHRGT5Q6XRW',
+      packageId: 'catalonec.StelarHabitTracker',
       id: 'habit-tracker',
       name: 'Stelar Habit Tracker',
       short_name: 'Habits',
