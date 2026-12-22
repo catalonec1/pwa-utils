@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Timestamp Converter</title>
+<meta name="description" content="Offline Unix timestamp converter: seconds, milliseconds, microseconds and nanoseconds to ISO 8601, local time and RFC 2822, and dates back to timestamps. Pro: time zones, custom formats, SQL and batch CSV.">
+<meta name="theme-color" content="#0b7285">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="../shared/base.css">
+<style>
+  :root { --accent: #0b7285; --bad: #c92a2a; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --accent: #66d9e8; --bad: #ff8787; } }
+  :root[data-theme="dark"] { --accent: #66d9e8; --bad: #ff8787; }
+  h2.t { font-size: 1rem; margin: 0 0 8px; }
+  .now { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; align-items: end; }
+  .now code { display: block; font-size: 1.05rem; font-weight: 700; font-family: ui-monospace, Consolas, monospace; overflow-wrap: anywhere; }
+  .hl { list-style: none; padding: 0; margin: 8px 0 0; }
+  .hl li { display: grid; grid-template-columns: 130px 1fr auto; gap: 8px; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--border); }
+  .hl li:last-child { border-bottom: 0; }
+  .hl .k { font-weight: 600; font-size: .85rem; color: var(--muted); }
+  .hl code { font-family: ui-monospace, Consolas, monospace; font-size: .9rem; overflow-wrap: anywhere; }
+  .hl button { padding: 4px 10px; font-size: .85rem; }
+  .st { font-weight: 600; margin: 6px 0 0; min-height: 1.2em; }
+  .st.bad, td.bad { color: var(--bad); }
+  table.bt { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: .88rem; }
+  table.bt td { padding: 4px 6px; border-bottom: 1px solid var(--border); vertical-align: top; overflow-wrap: anywhere; font-family: ui-monospace, Consolas, monospace; }
+  textarea.in { min-height: 90px; }
+  .opts { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin: 8px 0 0; }
+  @media (max-width: 480px) { .hl li { grid-template-columns: 1fr auto; } .hl .k { grid-column: 1 / -1; } }
+</style>
+</head>
+<body>
+<header class="bar">
+  <h1 data-i18n="appName">Timestamp Converter</h1>
+  <select id="lang" data-i18n-aria="language" aria-label="Language">
+    <option value="ro">RO</option><option value="en">EN</option><option value="ru">RU</option>
+  </select>
+  <button id="theme" data-i18n-aria="theme" aria-label="Theme">◐</button>
+</header>
+<main>
+  <section class="card">
+    <h2 class="t" data-i18n="nowTitle">Now</h2>
+    <div class="now">
+      <div><label>Unix (s)</label><code id="nowS"></code></div>
+      <div><label>Unix (ms)</label><code id="nowMs"></code></div>
+      <div><label>ISO 8601 UTC</label><code id="nowIso"></code></div>
+      <div><button class="primary" id="useNow" data-i18n="useNow">Use now</button></div>
+    </div>
+  </section>
+  <section class="card">
+    <div class="row">
+      <div style="flex:3 1 260px"><label for="in" data-i18n="inLabel">Unix timestamp or date</label><input id="in" spellcheck="false" autocomplete="off" data-i18n-ph="inPh" placeholder="e.g. 1700000000"></div>
+      <div><label for="unit" data-i18n="unit">Unit</label><select id="unit"><option value="auto" data-i18n="auto">auto</option><option value="s" data-i18n="sec">seconds</option><option value="ms" data-i18n="msec">milliseconds</option><option value="us" data-i18n="usec">microseconds</option><option value="ns" data-i18n="nsec">nanoseconds</option></select></div>
+    </div>
+    <p class="muted" id="msg" aria-live="polite"></p>
+    <ul class="hl" id="out"></ul>
+  </section>
+  <section class="card">
+    <h2 class="t" data-i18n="toTitle">Date → timestamp</h2>
+    <div class="row">
+      <div><label for="dDate" data-i18n="date">Date</label><input type="date" id="dDate"></div>
+      <div><label for="dTime" data-i18n="time">Time</label><input type="time" id="dTime" step="1"></div>
+      <div><label for="dZone" data-i18n="zone">Time zone</label><select id="dZone"></select></div>
+    </div>
+    <ul class="hl" id="dOut"></ul>
+  </section>
+  <section class="card">
+    <h2 class="t"><span data-i18n="zonesTitle">The same moment in other time zones</span> <span class="pro-badge">PRO</span></h2>
+    <p class="muted" style="margin:0 0 6px" data-i18n="zonesHint">One IANA time zone per line.</p>
+    <textarea id="zones" class="in" spellcheck="false"></textarea>
+    <table class="bt" id="zoneOut"></table>
+  </section>
+  <section class="card">
+    <h2 class="t"><span data-i18n="fmtTitle">Custom format and SQL</span> <span class="pro-badge">PRO</span></h2>
+    <div class="row">
+      <div style="flex:3 1 240px"><label for="pattern" data-i18n="pattern">Pattern</label><input id="pattern" spellcheck="false" autocomplete="off"></div>
+      <div><label for="patZone" data-i18n="zone">Time zone</label><select id="patZone"><option value="local">local</option><option value="utc">UTC</option></select></div>
+    </div>
+    <p class="muted" style="margin:4px 0 0" data-i18n="patHint">Tokens</p>
+    <ul class="hl" id="patOut"></ul>
+    <h2 class="t" style="margin-top:12px" data-i18n="sqlTitle">SQL expressions (UTC)</h2>
+    <ul class="hl" id="sqlOut"></ul>
+  </section>
+  <section class="card">
+    <h2 class="t"><span data-i18n="batchTitle">Batch conversion</span> <span class="pro-badge">PRO</span></h2>
+    <p class="muted" style="margin:0 0 6px" data-i18n="batchHint">Paste log lines.</p>
+    <textarea id="batch" class="in" spellcheck="false" data-i18n-ph="batchPh" placeholder="One value or log line per row"></textarea>
+    <div class="opts"><button id="batchCsv" data-i18n="csv">Save CSV</button><span class="muted" id="batchCount"></span></div>
+    <table class="bt" id="batchOut"></table>
+  </section>
+  <section class="card pro-box hidden" id="proBox">
+    <h2 class="t" style="margin-bottom:6px" data-i18n="proTitle">Pro version</h2>
+    <p class="muted" data-i18n="proPitch">Time zones, custom formats, SQL and batch CSV.</p>
+    <button class="primary" id="proBuy" data-i18n="proBuy">Unlock Pro</button>
+    <p class="muted" id="proStatus"></p>
+  </section>
+  <p class="muted" style="text-align:center" data-i18n="offline">Works offline too.</p>
+</main>
+<footer><a href="../privacy.html" data-i18n="privacy">Privacy</a></footer>
+<script src="../shared/core.js"></script>
+<script src="logic.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

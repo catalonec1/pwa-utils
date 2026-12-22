@@ -1385,3 +1385,90 @@ test('habit v1.1: skipped days keep the streak (free); monthly goal and year map
   assert.equal(H.yearGrid(2028).flat().filter(Boolean).length, 366);
   assert.deepEqual(H.yearSummary([h], 2026, today), { active: 5, perfect: 5 });
 });
+
+const TK = require('../time/logic.js');
+test('time: unit detection and exact sub-millisecond round-trip', () => {
+  assert.equal(TK.detectUnit('1700000000'), 's');
+  assert.equal(TK.detectUnit('1700000000123'), 'ms');
+  assert.equal(TK.detectUnit('1700000000123456'), 'us');
+  assert.equal(TK.detectUnit('1700000000123456789'), 'ns');
+  const m = TK.parse('1700000000123456789');
+  assert.deepEqual([m.ms, m.sub, m.unit], [1700000000123, 456789, 'ns']);
+  assert.equal(TK.toUnit(m, 'ns'), '1700000000123456789');
+  assert.equal(TK.toUnit(m, 'us'), '1700000000123456');
+  assert.equal(TK.isoUTC(m, 9), '2023-11-14T22:13:20.123456789Z');
+  assert.equal(TK.toUnit(TK.parse('-1.5'), 's'), '-2'); // floor
+  assert.equal(TK.toUnit(TK.parse('1700000000.25'), 'ms'), '1700000000250');
+  assert.equal(TK.parse('1700000000', 'ms').ms, 1700000000);
+  assert.equal(TK.parse('abc'), null);
+});
+test('time: ISO 8601, RFC 2822, offsets, weeks', () => {
+  assert.equal(TK.parse('2023-11-14T22:13:20Z').ms, 1700000000000);
+  assert.equal(TK.parse('2023-11-15T00:13:20+02:00').ms, 1700000000000);
+  assert.equal(TK.parse('2023-11-14T17:13:20-0500').ms, 1700000000000);
+  assert.equal(TK.parse('Tue, 14 Nov 2023 22:13:20 +0000').ms, 1700000000000);
+  assert.equal(TK.parse('2024-01-01').ms, Date.UTC(2024, 0, 1));
+  assert.equal(TK.parse('2023-02-30'), null);
+  assert.equal(TK.rfc2822(1700000000000), 'Tue, 14 Nov 2023 22:13:20 +0000');
+  assert.equal(TK.offset(1700000000000, 'Asia/Kolkata'), 330);
+  assert.equal(TK.offset(Date.UTC(2026, 6, 1), 'Europe/Chisinau'), 180);
+  assert.equal(TK.offset(Date.UTC(2026, 0, 1), 'America/New_York'), -300);
+  assert.deepEqual(TK.isoWeek(2021, 1, 3), { year: 2020, week: 53 });
+  assert.deepEqual(TK.isoWeek(2026, 12, 28), { year: 2026, week: 53 });
+  assert.equal(TK.dayOfYear(2024, 12, 31), 366);
+  assert.equal(TK.fromWall(2026, 3, 29, 3, 30, 0, 'Europe/Chisinau'), Date.UTC(2026, 2, 29, 0, 30));
+  assert.deepEqual(TK.relative(0, 7200000), [-2, 'hour']);
+});
+test('time: patterns, SQL and batch CSV', () => {
+  const m = TK.parse('1700000000');
+  assert.equal(TK.format(m, 'YYYY-MM-DD HH:mm:ss Z [UTC]', 'Europe/Chisinau'), '2023-11-15 00:13:20 +02:00 UTC');
+  assert.equal(TK.format(m, 'DD.MM.YY h:mm A ddd ZZ X', 'America/New_York'), '14.11.23 5:13 PM Tue -0500 1700000000');
+  assert.equal(TK.sql(m)[0][1], "TIMESTAMP '2023-11-14 22:13:20.000 +00:00'");
+  const rows = TK.batch('a 1700000000 x\n2023-11-14T22:13:20Z y\n\nnothing 12', 'auto');
+  assert.equal(rows.length, 3);
+  assert.equal(TK.batchCsv(rows, 'UTC', 'YYYY-MM-DD'), 'line,found,unix_s,unix_ms,iso_utc,local\r\na 1700000000 x,1700000000,1700000000,1700000000000,2023-11-14T22:13:20.000Z,2023-11-14\r\n2023-11-14T22:13:20Z y,2023-11-14T22:13:20Z,1700000000,1700000000000,2023-11-14T22:13:20.000Z,2023-11-14\r\nnothing 12,,,,,\r\n');
+});
+
+const CK = require('../cron/logic.js');
+test('cron: parsing and errors', () => {
+  assert.deepEqual([...CK.parse('*/15 9-17 * * MON-FRI').fields.minute.set], [0, 15, 30, 45]);
+  assert.deepEqual([...CK.parse('0 0 * * 7').fields.dow.set], [0]);
+  assert.equal(CK.parse('@daily').src, '0 0 * * *');
+  assert.ok(CK.parse('0 30 9 * * *').seconds);
+  for (const [e, code] of [['* * *', 'count'], ['60 * * * *', 'range'], ['5-1 * * * *', 'reversed'], ['a * * * *', 'badValue'], ['*/0 * * * *', 'badStep'], ['@reboot', 'reboot'], ['', 'emptyExpr'], ['1,,2 * * * *', 'empty']])
+    assert.throws(() => CK.parse(e), x => x.code === code, e);
+});
+test('cron: next runs incl. L, #, W, leap day, either-day rule and DST gap', () => {
+  const iso = (e, from, n, tz) => CK.nextRuns(e, from, n, tz).map(t => new Date(t).toISOString().slice(0, 16));
+  const f = Date.UTC(2026, 11, 22, 10, 0);
+  assert.deepEqual(iso('0 9 * * 1-5', f, 3, 'UTC'), ['2026-12-23T09:00', '2026-12-24T09:00', '2026-12-25T09:00']);
+  assert.deepEqual(iso('0 0 29 2 *', f, 2, 'UTC'), ['2028-02-29T00:00', '2032-02-29T00:00']);
+  assert.deepEqual(iso('0 8 * * MON#1', f, 2, 'Europe/Chisinau'), ['2027-01-04T06:00', '2027-02-01T06:00']);
+  assert.deepEqual(iso('0 0 L * *', f, 3, 'UTC'), ['2026-12-31T00:00', '2027-01-31T00:00', '2027-02-28T00:00']);
+  assert.deepEqual(iso('0 22 * * 5L', f, 2, 'UTC'), ['2026-12-25T22:00', '2027-01-29T22:00']);
+  assert.deepEqual(iso('0 12 LW * *', f, 2, 'UTC'), ['2026-12-31T12:00', '2027-01-29T12:00']);
+  assert.deepEqual(iso('0 12 1W * *', Date.UTC(2027, 4, 1), 1, 'UTC'), ['2027-05-03T12:00']); // 1 May 2027 = Saturday → Monday 3
+  assert.deepEqual(iso('0 0 13 * 5', Date.UTC(2027, 0, 1), 3, 'UTC'), ['2027-01-08T00:00', '2027-01-13T00:00', '2027-01-15T00:00']);
+  assert.deepEqual(iso('30 3 * * *', Date.UTC(2027, 2, 27), 3, 'Europe/Bucharest'), ['2027-03-27T01:30', '2027-03-29T00:30', '2027-03-30T00:30']);
+  assert.deepEqual(iso('*/20 * * * * *', Date.UTC(2027, 0, 1), 3, 'UTC').length, 3);
+});
+test('cron: descriptions in three languages', () => {
+  assert.equal(CK.describe('*/5 * * * *', 'en'), 'Every 5 minutes');
+  assert.equal(CK.describe('0 9 * * 1-5', 'en'), 'At 09:00, on Monday through Friday');
+  assert.equal(CK.describe('0 9 * * 1-5', 'ro'), 'La 09:00, luni–vineri');
+  assert.equal(CK.describe('0 22 * * 5L', 'ru'), 'В 22:00, в последнюю пятницу месяца');
+  assert.equal(CK.describe('0 8 * * 3#2', 'ro'), 'La 08:00, în a doua miercuri din lună');
+  assert.equal(CK.describe('15 14 1 */3 *', 'en'), 'At 14:15, day 1 of the month, every 3 months');
+  assert.equal(CK.describe('10 */2 * * * *', 'en'), 'At second 10, every 2 minutes');
+  assert.equal(CK.describe('5 * * * *', 'ro'), 'La minutul 5 din fiecare oră');
+});
+test('cron: Oracle repeat_interval, Quartz and CSV', () => {
+  assert.deepEqual(CK.oracle('0 9 * * 1-5'), { text: 'FREQ=DAILY;BYDAY=MON,TUE,WED,THU,FRI;BYHOUR=9;BYMINUTE=0;BYSECOND=0', warn: [] });
+  assert.deepEqual(CK.oracle('*/15 * * * *'), { text: 'FREQ=HOURLY;BYMINUTE=0,15,30,45;BYSECOND=0', warn: [] });
+  assert.equal(CK.oracle('0 0 L * *').text, 'FREQ=DAILY;BYMONTHDAY=-1;BYHOUR=0;BYMINUTE=0;BYSECOND=0');
+  assert.deepEqual(CK.oracle('0 0 13 * 5').warn, ['either']);
+  assert.equal(CK.quartz('0 9 * * 1-5').text, '0 0 9 ? * 2-6');
+  assert.equal(CK.quartz('0 8 * * 1#1').text, '0 0 8 ? * 2#1');
+  assert.equal(CK.quartz('30 2 1 * *').text, '0 30 2 1 * ?');
+  assert.equal(CK.csv([Date.UTC(2027, 0, 4, 6)], 'Europe/Chisinau'), 'n,utc,local\r\n1,2027-01-04T06:00:00Z,2027-01-04 08:00:00\r\n');
+});

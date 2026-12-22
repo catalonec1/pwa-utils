@@ -198,6 +198,32 @@ module.exports = {
       color: '#364fc7',
       glyph: 'SQL',
       assets: ['./', 'index.html', 'app.js', 'logic.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', '../shared/core.js', '../shared/base.css']
+    },
+    {
+      dir: 'time',
+      storeId: 'TBD',
+      packageId: 'TBD',
+      id: 'timestamp-converter',
+      name: 'Stelar Timestamp Converter',
+      short_name: 'Timestamps',
+      description: 'Offline Unix timestamp converter: seconds, ms, µs and ns to ISO 8601, local time and RFC 2822, and dates back to timestamps. Pro: time zones, custom formats, SQL and batch CSV.',
+      categories: ['developer tools', 'utilities', 'productivity'],
+      color: '#0b7285',
+      glyph: 'T',
+      assets: ['./', 'index.html', 'app.js', 'logic.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', '../shared/core.js', '../shared/base.css']
+    },
+    {
+      dir: 'cron',
+      storeId: 'TBD',
+      packageId: 'TBD',
+      id: 'cron-explainer',
+      name: 'Stelar Cron Explainer',
+      short_name: 'Cron',
+      description: 'Offline cron expression explainer: plain-language meaning, field breakdown and next run times. Pro: 100 runs in any time zone, CSV, Oracle DBMS_SCHEDULER and Quartz conversion.',
+      categories: ['developer tools', 'utilities', 'productivity'],
+      color: '#5f3dc4',
+      glyph: '*/',
+      assets: ['./', 'index.html', 'app.js', 'logic.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', '../shared/core.js', '../shared/base.css']
     }
   ]
 };

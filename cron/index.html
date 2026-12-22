@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cron Explainer</title>
+<meta name="description" content="Offline cron expression explainer: plain-language description, field breakdown and next run times. Pro: 100 runs in any time zone, CSV, Oracle DBMS_SCHEDULER repeat_interval and Quartz conversion.">
+<meta name="theme-color" content="#5f3dc4">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="../shared/base.css">
+<style>
+  :root { --accent: #5f3dc4; --bad: #c92a2a; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --accent: #b197fc; --bad: #ff8787; } }
+  :root[data-theme="dark"] { --accent: #b197fc; --bad: #ff8787; }
+  h2.t { font-size: 1rem; margin: 0 0 8px; }
+  #expr { font-family: ui-monospace, Consolas, monospace; font-size: 1.3rem; letter-spacing: .04em; }
+  .desc { font-size: 1.25rem; font-weight: 700; margin: 12px 0 4px; min-height: 1.4em; }
+  .bad { color: var(--bad); font-weight: 600; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .chip { font-family: ui-monospace, Consolas, monospace; font-size: .85rem; padding: 4px 10px; border-radius: 999px; }
+  table.bt { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: .9rem; }
+  table.bt td { padding: 5px 6px; border-bottom: 1px solid var(--border); vertical-align: top; overflow-wrap: anywhere; }
+  table.bt td:nth-child(2) { font-family: ui-monospace, Consolas, monospace; white-space: nowrap; }
+  td.k { color: var(--muted); font-weight: 600; font-size: .85rem; width: 30%; }
+  ol.runs, ul.runs { margin: 6px 0 0; padding-left: 0; list-style: none; }
+  .runs li { padding: 4px 0; border-bottom: 1px solid var(--border); font-variant-numeric: tabular-nums; }
+  .runs li:last-child { border-bottom: 0; }
+  .help { margin: 0; padding-left: 18px; color: var(--muted); font-size: .9rem; }
+  .help li { margin: 3px 0; }
+  code.out { display: block; font-family: ui-monospace, Consolas, monospace; font-size: .92rem; overflow-wrap: anywhere; padding: 8px 10px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg); min-height: 2.4em; }
+  .opts { display: flex; gap: 12px; flex-wrap: wrap; align-items: end; margin: 0 0 6px; }
+  .opts > div { flex: 1 1 140px; }
+  .w { color: var(--warn); font-size: .88rem; margin: 4px 0 10px; }
+</style>
+</head>
+<body>
+<header class="bar">
+  <h1 data-i18n="appName">Cron Explainer</h1>
+  <select id="lang" data-i18n-aria="language" aria-label="Language">
+    <option value="ro">RO</option><option value="en">EN</option><option value="ru">RU</option>
+  </select>
+  <button id="theme" data-i18n-aria="theme" aria-label="Theme">◐</button>
+</header>
+<main>
+  <section class="card">
+    <label for="expr" data-i18n="exprLabel">Cron expression</label>
+    <input id="expr" spellcheck="false" autocomplete="off">
+    <p class="desc" id="desc" aria-live="polite"></p>
+    <p class="bad" id="err" aria-live="polite"></p>
+    <div class="chips" id="examples" aria-label="Examples"></div>
+    <table class="bt" id="fields"></table>
+  </section>
+  <section class="card">
+    <h2 class="t" data-i18n="runsTitle">Next runs</h2>
+    <p class="muted" style="margin:0" id="runsZone"></p>
+    <ul class="runs" id="runs"></ul>
+  </section>
+  <section class="card">
+    <h2 class="t"><span data-i18n="proRunsTitle">More runs, another time zone, CSV</span> <span class="pro-badge">PRO</span></h2>
+    <div class="opts">
+      <div><label for="tz" data-i18n="zone">Time zone</label><select id="tz"></select></div>
+      <div><label for="count" data-i18n="count">How many</label><select id="count"><option>10</option><option>25</option><option>50</option><option>100</option></select></div>
+      <div style="flex:0 0 auto"><button id="runsCsv" data-i18n="csv">Save CSV</button></div>
+    </div>
+    <ul class="runs" id="proRuns"></ul>
+  </section>
+  <section class="card">
+    <h2 class="t"><span data-i18n="convTitle">Convert for Oracle and Quartz</span> <span class="pro-badge">PRO</span></h2>
+    <label data-i18n="oracleLabel">Oracle DBMS_SCHEDULER repeat_interval</label>
+    <div class="row"><code class="out" id="oracleOut" style="flex:1 1 260px"></code><button id="oracleCopy" data-i18n="copy" style="flex:0 0 auto">Copy</button></div>
+    <p class="w" id="oracleWarn"></p>
+    <label data-i18n="quartzLabel">Quartz (Java, Spring)</label>
+    <div class="row"><code class="out" id="quartzOut" style="flex:1 1 260px"></code><button id="quartzCopy" data-i18n="copy" style="flex:0 0 auto">Copy</button></div>
+    <p class="w" id="quartzWarn"></p>
+  </section>
+  <section class="card pro-box hidden" id="proBox">
+    <h2 class="t" style="margin-bottom:6px" data-i18n="proTitle">Pro version</h2>
+    <p class="muted" data-i18n="proPitch">More runs, time zones, CSV, Oracle and Quartz.</p>
+    <button class="primary" id="proBuy" data-i18n="proBuy">Unlock Pro</button>
+    <p class="muted" id="proStatus"></p>
+  </section>
+  <section class="card">
+    <h2 class="t" data-i18n="helpTitle">Syntax in short</h2>
+    <ul class="help"><li data-i18n="h1"></li><li data-i18n="h2"></li><li data-i18n="h3"></li><li data-i18n="h4"></li><li data-i18n="h5"></li></ul>
+  </section>
+  <p class="muted" style="text-align:center" data-i18n="offline">Works offline too.</p>
+</main>
+<footer><a href="../privacy.html" data-i18n="privacy">Privacy</a></footer>
+<script src="../shared/core.js"></script>
+<script src="logic.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
