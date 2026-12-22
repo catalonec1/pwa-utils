@@ -787,3 +787,89 @@ Pro (разовая покупка): отступы в блоках PL/SQL (DECL
 EN: New free option for long lists (columns, SET, ORDER BY): fill each line up to 80, 100 or 120 characters instead of one item per line. Pro: compare two versions of a statement; both are formatted the same way first, so only real changes are shown.
 RO: Opțiune gratuită nouă pentru liste lungi (coloane, SET, ORDER BY): umple fiecare rând până la 80, 100 sau 120 de caractere în loc de un element pe rând. Pro: compară două variante ale unei instrucțiuni; ambele sunt formatate la fel înainte, deci se văd doar schimbările reale.
 RU: Новая бесплатная настройка для длинных списков (столбцы, SET, ORDER BY): заполнять строку до 80, 100 или 120 символов вместо одного элемента на строку. Pro: сравнение двух версий запроса; обе сначала форматируются одинаково, поэтому видны только реальные изменения.
+
+## 16. Stelar Timestamp Converter (`time/`)
+
+Category: Developer tools. Name to reserve: **Stelar Timestamp Converter**.
+
+**EN — short description:** Convert Unix timestamps (s, ms, µs, ns) to dates and back. ISO 8601, RFC 2822. Works offline.
+**EN — description:**
+A fast, private epoch converter for developers, testers and anyone reading logs.
+• Unix seconds, milliseconds, microseconds and nanoseconds, detected automatically, converted exactly
+• ISO 8601 in UTC, local time, RFC 2822, relative time ("3 years ago"), ISO week and day of the year
+• Paste an ISO 8601 or RFC 2822 date and get the timestamp back
+• Date and time picker to timestamp, in your time zone or another one
+• Live current timestamp with one click to use it
+• Light and dark theme, English, Romanian and Russian. No account, ads or tracking, works offline
+Pro (one-time add-on): the same moment in any list of time zones with their UTC offsets, custom formats (YYYY-MM-DD HH:mm:ss and more), ready SQL expressions for Oracle, PostgreSQL, MySQL, SQL Server and SQLite, and batch conversion of log lines with CSV export.
+**Feature:** Unix timestamp to date and back, seconds to nanoseconds, ISO 8601, RFC 2822, time zones
+**Keywords:** unix timestamp, epoch converter, timestamp to date, ISO 8601, milliseconds, time zone, RFC 2822, log
+
+**RO — descriere scurtă:** Convertește timestamp-uri Unix (s, ms, µs, ns) în date și invers. ISO 8601, RFC 2822. Funcționează offline.
+**RO — descriere:**
+Un convertor rapid și privat de timp Unix pentru programatori, testeri și oricine citește loguri.
+• Secunde, milisecunde, microsecunde și nanosecunde Unix, detectate automat, convertite exact
+• ISO 8601 în UTC, ora locală, RFC 2822, timp relativ („acum 3 ani”), săptămâna ISO și ziua din an
+• Lipești o dată ISO 8601 sau RFC 2822 și primești înapoi timestamp-ul
+• Alegi data și ora și primești timestamp-ul, în fusul tău orar sau în altul
+• Timestamp-ul curent în timp real, folosit dintr-un clic
+• Temă luminoasă și întunecată, română, engleză și rusă. Fără cont, reclame sau urmărire, funcționează offline
+Pro (cumpărare unică): aceeași clipă în orice listă de fusuri orare cu decalajul față de UTC, formate personalizate (YYYY-MM-DD HH:mm:ss și altele), expresii SQL gata făcute pentru Oracle, PostgreSQL, MySQL, SQL Server și SQLite și conversie pe loturi a liniilor de log cu export CSV.
+**Funcție:** Timestamp Unix în dată și invers, de la secunde la nanosecunde, ISO 8601, RFC 2822, fusuri orare
+
+**RU — краткое описание:** Перевод Unix timestamp (с, мс, мкс, нс) в дату и обратно. ISO 8601, RFC 2822. Работает офлайн.
+**RU — описание:**
+Быстрый и приватный конвертер времени Unix для разработчиков, тестировщиков и всех, кто читает логи.
+• Секунды, миллисекунды, микросекунды и наносекунды Unix определяются автоматически и переводятся точно
+• ISO 8601 в UTC, местное время, RFC 2822, относительное время («3 года назад»), неделя ISO и день года
+• Вставьте дату ISO 8601 или RFC 2822 и получите timestamp
+• Выбор даты и времени с переводом в timestamp, в вашем или другом часовом поясе
+• Текущий timestamp в реальном времени, подставляется одним кликом
+• Светлая и тёмная тема, русский, английский и румынский. Без аккаунта, рекламы и слежки, работает офлайн
+Pro (разовая покупка): тот же момент в любом списке часовых поясов со смещением от UTC, свои форматы (YYYY-MM-DD HH:mm:ss и другие), готовые выражения SQL для Oracle, PostgreSQL, MySQL, SQL Server и SQLite и пакетное преобразование строк лога с экспортом CSV.
+**Функция:** Unix timestamp в дату и обратно, от секунд до наносекунд, ISO 8601, RFC 2822, часовые пояса
+
+**Pro add-on listing:** name „Stelar Timestamp Converter Pro”; EN: One-time purchase: any list of time zones, custom formats, SQL expressions for five databases and batch conversion of log lines with CSV export. RO: Cumpărare unică: orice listă de fusuri orare, formate personalizate, expresii SQL pentru cinci baze de date și conversie pe loturi a liniilor de log cu export CSV. RU: Разовая покупка: любой список часовых поясов, свои форматы, выражения SQL для пяти СУБД и пакетное преобразование строк лога с экспортом CSV.
+
+## 17. Stelar Cron Explainer (`cron/`)
+
+Category: Developer tools. Name to reserve: **Stelar Cron Explainer**.
+
+**EN — short description:** Cron expressions in plain words, field by field, with the next run times. Works offline.
+**EN — description:**
+Understand any cron schedule before you deploy it.
+• Plain-language meaning: "At 09:00, on Monday through Friday"
+• Field-by-field breakdown with every value spelled out
+• The next run times in your time zone, daylight saving time included
+• Standard 5 fields or 6 with seconds, names (JAN, MON), macros (@daily, @weekly) and L, LW, W, 5L, MON#1
+• Clear error messages that point to the wrong field
+• Light and dark theme, English, Romanian and Russian. No account, ads or tracking, works offline
+Pro (one-time add-on): up to 100 future runs in any time zone with CSV export, conversion to an Oracle DBMS_SCHEDULER repeat_interval and to a Quartz (Java, Spring) expression, with a warning where the meaning would change.
+**Feature:** Cron expression to plain language, next run times, Oracle DBMS_SCHEDULER and Quartz conversion
+**Keywords:** cron, crontab, cron expression, schedule, next run, DBMS_SCHEDULER, Quartz, Oracle, scheduler
+
+**RO — descriere scurtă:** Expresii cron explicate în cuvinte, câmp cu câmp, cu următoarele rulări. Funcționează offline.
+**RO — descriere:**
+Înțelegi orice program cron înainte să-l pui în producție.
+• Sensul în cuvinte simple: „La 09:00, luni–vineri”
+• Fiecare câmp explicat, cu toate valorile scrise
+• Următoarele rulări în fusul tău orar, inclusiv la schimbarea orei
+• 5 câmpuri standard sau 6 cu secunde, nume (JAN, MON), macro (@daily, @weekly) și L, LW, W, 5L, MON#1
+• Mesaje de eroare clare, care arată câmpul greșit
+• Temă luminoasă și întunecată, română, engleză și rusă. Fără cont, reclame sau urmărire, funcționează offline
+Pro (cumpărare unică): până la 100 de rulări viitoare în orice fus orar cu export CSV, conversie în repeat_interval pentru Oracle DBMS_SCHEDULER și în expresie Quartz (Java, Spring), cu avertisment acolo unde sensul s-ar schimba.
+**Funcție:** Expresie cron în cuvinte, următoarele rulări, conversie Oracle DBMS_SCHEDULER și Quartz
+
+**RU — краткое описание:** Выражения cron простыми словами, по полям, со следующими запусками. Работает офлайн.
+**RU — описание:**
+Поймите любое расписание cron до того, как выкатить его.
+• Смысл простыми словами: «В 09:00, в понедельник–пятницу»
+• Разбор по полям со всеми значениями
+• Следующие запуски в вашем часовом поясе с учётом перехода на летнее время
+• 5 стандартных полей или 6 с секундами, имена (JAN, MON), макросы (@daily, @weekly) и L, LW, W, 5L, MON#1
+• Понятные сообщения об ошибках с указанием поля
+• Светлая и тёмная тема, русский, английский и румынский. Без аккаунта, рекламы и слежки, работает офлайн
+Pro (разовая покупка): до 100 будущих запусков в любом часовом поясе с экспортом CSV, преобразование в repeat_interval для Oracle DBMS_SCHEDULER и в выражение Quartz (Java, Spring) с предупреждением, где смысл изменится.
+**Функция:** Выражение cron простыми словами, следующие запуски, преобразование для Oracle DBMS_SCHEDULER и Quartz
+
+**Pro add-on listing:** name „Stelar Cron Explainer Pro”; EN: One-time purchase: up to 100 future runs in any time zone with CSV export, plus Oracle DBMS_SCHEDULER and Quartz conversion. RO: Cumpărare unică: până la 100 de rulări viitoare în orice fus orar cu export CSV, plus conversie Oracle DBMS_SCHEDULER și Quartz. RU: Разовая покупка: до 100 будущих запусков в любом часовом поясе с экспортом CSV и преобразование для Oracle DBMS_SCHEDULER и Quartz.

@@ -565,7 +565,7 @@ async function newPage(browser, base, opts = {}) {
   await check('hub and privacy pages load', async () => {
     const { ctx, page } = await newPage(browser, base);
     await page.goto(base);
-    assert.equal(await page.locator('.apps a').count(), 15);
+    assert.equal(await page.locator('.apps a').count(), apps.length);
     for (const img of await page.locator('.apps img').all()) assert.ok(await img.evaluate(i => i.naturalWidth > 0));
     await page.goto(base + 'privacy.html');
     assert.match(await page.textContent('h1'), /Privacy/);
@@ -1629,6 +1629,94 @@ async function newPage(browser, base, opts = {}) {
     assert.equal(lines.length, 4);
     assert.match(lines[2], /^\| ORA-06512 \| /);
     assert.match(lines[3], /^\| ORA-01403 \| /);
+    assert.deepEqual(page.errors, []);
+    await ctx.close();
+  });
+
+  await check('time: converts seconds/ms/ISO, date to timestamp; Pro locked', async () => {
+    const { ctx, page } = await newPage(browser, base);
+    await page.goto(base + 'time/');
+    await page.fill('#in', '1700000000');
+    assert.match(await page.textContent('#msg'), /Detected: seconds/);
+    const t = await page.textContent('#out');
+    for (const v of ['1700000000000', '2023-11-14T22:13:20.000Z', 'Tue, 14 Nov 2023 22:13:20 +0000', 'week 46 of 2023', '318 of 365']) assert.ok(t.includes(v), v);
+    await page.fill('#in', '1700000000123456789');
+    assert.match(await page.textContent('#out'), /2023-11-14T22:13:20\.123456789Z/);
+    await page.fill('#in', '2023-11-15T00:13:20+02:00');
+    assert.match(await page.textContent('#out'), /Unix \(s\)1700000000/);
+    await page.fill('#in', 'nonsense');
+    assert.match(await page.textContent('#msg'), /Not recognised/);
+    await page.fill('#dDate', '2026-12-28');
+    await page.selectOption('#dZone', 'Europe/Chisinau');
+    assert.match(await page.textContent('#dOut'), /1798408800/);
+    for (const id of ['#zones', '#pattern', '#batch', '#batchCsv']) assert.ok(await page.isDisabled(id), id);
+    assert.equal(await page.textContent('#sqlOut'), '');
+    assert.ok(await page.isVisible('#proBox'));
+    await page.reload();
+    assert.equal(await page.inputValue('#in'), 'nonsense');
+    assert.deepEqual(page.errors, []);
+    await ctx.close();
+  });
+
+  await check('time: Pro zones, pattern, SQL, batch CSV (RO)', async () => {
+    const { ctx, page } = await newPage(browser, base, { pro: true, locale: 'ro-RO' });
+    await page.goto(base + 'time/');
+    await page.waitForFunction(() => !document.getElementById('batch').disabled);
+    assert.ok(await page.isHidden('#proBox'));
+    await page.fill('#in', '1700000000');
+    assert.match(await page.textContent('#zoneOut'), /Asia\/Kolkata2023-11-15 03:43:20 WedUTC\+05:30/);
+    await page.fill('#zones', 'Europe/Chisinau\nMars/Olympus');
+    assert.match(await page.textContent('#zoneOut'), /Europe\/Chisinau2023-11-15 00:13:20.*Mars\/Olympusfus necunoscut/);
+    await page.fill('#pattern', 'DD.MM.YYYY [ora] HH:mm');
+    await page.selectOption('#patZone', 'utc');
+    assert.match(await page.textContent('#patOut'), /14\.11\.2023 ora 22:13/);
+    assert.match(await page.textContent('#sqlOut'), /FROM_UNIXTIME\(1700000000\)/);
+    await page.fill('#batch', 'ERR 1700000000 disk\n2023-11-14T22:13:20Z ok\nnimic');
+    assert.equal(await page.textContent('#batchCount'), '3 linii, 2 găsite');
+    const [dl] = await Promise.all([page.waitForEvent('download'), page.click('#batchCsv')]);
+    assert.match(fs.readFileSync(await dl.path(), 'utf8'), /^line,found,unix_s,unix_ms,iso_utc,local\r\nERR 1700000000 disk,1700000000,1700000000,1700000000000,2023-11-14T22:13:20\.000Z,/);
+    assert.deepEqual(page.errors, []);
+    await ctx.close();
+  });
+
+  await check('cron: description, fields, errors, next runs; Pro locked', async () => {
+    const { ctx, page } = await newPage(browser, base);
+    await page.goto(base + 'cron/');
+    assert.equal(await page.textContent('#desc'), 'At 09:00, on Monday through Friday');
+    assert.match(await page.textContent('#fields'), /Day of week1-5Mon, Tue, Wed, Thu, Fri/);
+    assert.equal(await page.locator('#runs li').count(), 5);
+    await page.click('#examples button:has-text("0 22 * * 5L")');
+    assert.equal(await page.textContent('#desc'), 'At 22:00, the last Friday of the month');
+    await page.fill('#expr', '61 * * * *');
+    assert.equal(await page.textContent('#err'), '“61” is out of range for minute.');
+    assert.equal(await page.textContent('#desc'), '');
+    await page.fill('#expr', '0 0 30 2 *');
+    assert.equal(await page.textContent('#runs'), 'No run in the next 8 years.');
+    for (const id of ['#tz', '#count', '#runsCsv', '#oracleCopy']) assert.ok(await page.isDisabled(id), id);
+    assert.equal(await page.textContent('#oracleOut'), '');
+    await page.reload();
+    assert.equal(await page.inputValue('#expr'), '0 0 30 2 *');
+    assert.deepEqual(page.errors, []);
+    await ctx.close();
+  });
+
+  await check('cron: Pro runs in a time zone, CSV, Oracle and Quartz (RU)', async () => {
+    const { ctx, page } = await newPage(browser, base, { pro: true, locale: 'ru-RU' });
+    await page.goto(base + 'cron/');
+    await page.waitForFunction(() => !document.getElementById('tz').disabled);
+    assert.equal(await page.textContent('#desc'), 'В 09:00, в понедельник–пятницу');
+    assert.equal(await page.locator('#proRuns li').count(), 25);
+    await page.selectOption('#count', '10');
+    await page.selectOption('#tz', 'Asia/Tokyo');
+    assert.equal(await page.locator('#proRuns li').count(), 10);
+    assert.equal(await page.textContent('#oracleOut'), 'FREQ=DAILY;BYDAY=MON,TUE,WED,THU,FRI;BYHOUR=9;BYMINUTE=0;BYSECOND=0');
+    assert.equal(await page.textContent('#quartzOut'), '0 0 9 ? * 2-6');
+    const [dl] = await Promise.all([page.waitForEvent('download'), page.click('#runsCsv')]);
+    const csv = fs.readFileSync(await dl.path(), 'utf8').split('\r\n');
+    assert.equal(csv[0], 'n,utc,local');
+    assert.match(csv[1], /^1,\d{4}-\d\d-\d\dT00:00:00Z,\d{4}-\d\d-\d\d 09:00:00$/);
+    await page.fill('#expr', '0 0 13 * 5');
+    assert.match(await page.textContent('#oracleWarn'), /ИЛИ/);
     assert.deepEqual(page.errors, []);
     await ctx.close();
   });
