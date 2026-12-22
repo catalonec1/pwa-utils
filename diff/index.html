@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Text Diff</title>
+<meta name="description" content="Offline text compare: line-by-line differences with changed words highlighted, side by side or unified. Pro: ignore whitespace and case, character detail, compare files, .diff patch export.">
+<meta name="theme-color" content="#e8590c">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="../shared/base.css">
+<style>
+  :root { --accent: #e8590c; --del: #ffe3e3; --delw: #ffa8a8; --ins: #d3f9d8; --insw: #8ce99a; --none: #f1f3f5; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --accent: #ffa94d; --del: #3b1d1f; --delw: #7a2e33; --ins: #17321f; --insw: #2b6a3b; --none: #151922; } }
+  :root[data-theme="dark"] { --accent: #ffa94d; --del: #3b1d1f; --delw: #7a2e33; --ins: #17321f; --insw: #2b6a3b; --none: #151922; }
+  main { max-width: 1180px; }
+  h2.t { font-size: 1rem; margin: 0 0 8px; }
+  .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
+  textarea { min-height: 160px; }
+  .opts { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; margin: 8px 0 0; }
+  .opts select { width: auto; }
+  .chk { display: inline-flex; gap: 6px; align-items: center; color: var(--text); font-size: .92rem; margin: 0; }
+  .chk input { width: auto; }
+  .st { font-weight: 600; margin: 8px 0; } .st.ok { color: var(--ok); }
+  .scroll { overflow-x: auto; }
+  table.diff { width: 100%; border-collapse: collapse; font-family: ui-monospace, Consolas, monospace; font-size: .85rem; }
+  table.diff td { padding: 1px 6px; vertical-align: top; }
+  table.diff td.c { white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word; }
+  table.side td.c { width: 50%; }
+  table.diff td.n { color: var(--muted); text-align: right; user-select: none; width: 1%; white-space: nowrap; border-right: 1px solid var(--border); }
+  td.del, tr.del td.c { background: var(--del); } td.ins, tr.ins td.c { background: var(--ins); } td.none { background: var(--none); }
+  mark.d { background: var(--delw); color: inherit; border-radius: 2px; } mark.i { background: var(--insw); color: inherit; border-radius: 2px; }
+  .sg { display: inline-block; width: 1.2em; color: var(--muted); user-select: none; }
+  tr.gap td { text-align: center; color: var(--muted); background: var(--none); font-style: italic; padding: 3px; }
+  .drop { display: block; border: 2px dashed var(--border); border-radius: var(--radius); padding: 14px; text-align: center; color: var(--muted); cursor: pointer; }
+  .drop.over { border-color: var(--accent); color: var(--text); }
+  .drop input { display: none; }
+  .drop[aria-disabled="true"] { cursor: not-allowed; opacity: .6; }
+  .fn { font-weight: 600; overflow-wrap: anywhere; margin-top: 4px; min-height: 1.2em; }
+  pre.patch { margin: 8px 0 0; padding: 8px 10px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg); font-size: .82rem; max-height: 260px; overflow: auto; }
+</style>
+</head>
+<body>
+<header class="bar">
+  <h1 data-i18n="appName">Text Diff</h1>
+  <select id="lang" data-i18n-aria="language" aria-label="Language">
+    <option value="ro">RO</option><option value="en">EN</option><option value="ru">RU</option>
+  </select>
+  <button id="theme" data-i18n-aria="theme" aria-label="Theme">◐</button>
+</header>
+<main>
+  <section class="card">
+    <div class="two">
+      <div><label for="a" data-i18n="original">Original</label><textarea id="a" spellcheck="false" data-i18n-ph="phA" placeholder="Paste the old text"></textarea></div>
+      <div><label for="b" data-i18n="changed">Changed</label><textarea id="b" spellcheck="false" data-i18n-ph="phB" placeholder="Paste the new text"></textarea></div>
+    </div>
+    <div class="opts">
+      <label class="chk" for="view"><span data-i18n="view">View</span> <select id="view"><option value="side" data-i18n="vSide">side by side</option><option value="uni" data-i18n="vUni">unified</option></select></label>
+      <button id="swap" data-i18n="swap">⇄ Swap</button>
+      <button id="clearAll" data-i18n="clear">Clear</button>
+    </div>
+  </section>
+  <section class="card">
+    <p class="muted" id="stats" aria-live="polite"></p>
+    <div class="scroll" id="out"></div>
+  </section>
+  <section class="card">
+    <h2 class="t"><span data-i18n="optsTitle">Compare options</span> <span class="pro-badge">PRO</span></h2>
+    <div class="opts" style="margin:0">
+      <label class="chk"><input type="checkbox" id="ws"> <span data-i18n="ws">Ignore whitespace</span></label>
+      <label class="chk"><input type="checkbox" id="ic"> <span data-i18n="ic">Ignore case</span></label>
+      <label class="chk"><input type="checkbox" id="blank"> <span data-i18n="blank">Ignore blank lines</span></label>
+      <label class="chk" for="gran"><span data-i18n="gran">Detail</span> <select id="gran"><option value="word" data-i18n="gWord">words</option><option value="char" data-i18n="gChar">characters</option></select></label>
+      <label class="chk"><input type="checkbox" id="only"> <span data-i18n="only">Only changes</span></label>
+    </div>
+  </section>
+  <section class="card">
+    <h2 class="t"><span data-i18n="filesTitle">Compare files</span> <span class="pro-badge">PRO</span></h2>
+    <div class="two">
+      <div><label class="drop" id="dropA" for="fileA"><input type="file" id="fileA"><span data-i18n="fileA">Original file</span></label><div class="fn" id="nameA"></div></div>
+      <div><label class="drop" id="dropB" for="fileB"><input type="file" id="fileB"><span data-i18n="fileB">Changed file</span></label><div class="fn" id="nameB"></div></div>
+    </div>
+    <h2 class="t" style="margin-top:12px" data-i18n="patchTitle">Unified patch</h2>
+    <div class="opts" style="margin:0"><button id="savePatch" data-i18n="savePatch">Save .diff</button><button id="copyPatch" data-i18n="copyPatch">Copy patch</button></div>
+    <pre class="patch" id="patch"></pre>
+  </section>
+  <section class="card pro-box hidden" id="proBox">
+    <h2 class="t" style="margin-bottom:6px" data-i18n="proTitle">Pro version</h2>
+    <p class="muted" data-i18n="proPitch">Ignore whitespace and case, files, .diff export.</p>
+    <button class="primary" id="proBuy" data-i18n="proBuy">Unlock Pro</button>
+    <p class="muted" id="proStatus"></p>
+  </section>
+  <p class="muted" style="text-align:center" data-i18n="offline">Works offline too.</p>
+</main>
+<footer><a href="../privacy.html" data-i18n="privacy">Privacy</a></footer>
+<script src="../shared/core.js"></script>
+<script src="logic.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Base64 Encoder</title>
+<meta name="description" content="Offline Base64, Base64URL, URL, HTML entity, hex and Unicode escape encoder and decoder, plus a JWT decoder. Pro: files to Base64 and data URIs, JWT verify and sign, batch.">
+<meta name="theme-color" content="#2b8a3e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="../shared/base.css">
+<style>
+  :root { --accent: #2b8a3e; --bad: #c92a2a; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --accent: #8ce99a; --bad: #ff8787; } }
+  :root[data-theme="dark"] { --accent: #8ce99a; --bad: #ff8787; }
+  h2.t { font-size: 1rem; margin: 0 0 8px; }
+  textarea { min-height: 120px; }
+  .opts { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; margin: 8px 0; }
+  .opts select { width: auto; }
+  .chk { display: inline-flex; gap: 6px; align-items: center; color: var(--text); font-size: .92rem; margin: 0; }
+  .chk input { width: auto; }
+  .st { font-weight: 600; margin: 6px 0 0; min-height: 1.2em; overflow-wrap: anywhere; }
+  .st.ok { color: var(--ok); } .st.bad, td.bad { color: var(--bad); }
+  pre.j { margin: 0; padding: 8px 10px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg); font-size: .88rem; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+  table.bt { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: .88rem; table-layout: fixed; }
+  table.bt td { padding: 4px 6px; border-bottom: 1px solid var(--border); vertical-align: top; overflow-wrap: anywhere; font-family: ui-monospace, Consolas, monospace; }
+  ul.times { margin: 6px 0 0; padding-left: 18px; font-size: .9rem; }
+  .drop { display: block; border: 2px dashed var(--border); border-radius: var(--radius); padding: 18px; text-align: center; color: var(--muted); cursor: pointer; }
+  .drop.over { border-color: var(--accent); color: var(--text); }
+  .drop input { display: none; }
+  .drop[aria-disabled="true"] { cursor: not-allowed; opacity: .6; }
+  .file { padding: 8px 0; border-bottom: 1px solid var(--border); }
+  .file .fn { font-weight: 600; overflow-wrap: anywhere; }
+  code.out { display: block; font-family: ui-monospace, Consolas, monospace; font-size: .82rem; overflow-wrap: anywhere; word-break: break-all; color: var(--muted); }
+  #jwtSigned { font-family: ui-monospace, Consolas, monospace; font-size: .85rem; word-break: break-all; }
+</style>
+</head>
+<body>
+<header class="bar">
+  <h1 data-i18n="appName">Base64 Encoder</h1>
+  <select id="lang" data-i18n-aria="language" aria-label="Language">
+    <option value="ro">RO</option><option value="en">EN</option><option value="ru">RU</option>
+  </select>
+  <button id="theme" data-i18n-aria="theme" aria-label="Theme">◐</button>
+</header>
+<main>
+  <section class="card">
+    <div class="row">
+      <div><label for="family" data-i18n="family">Encoding</label><select id="family"><option value="b64">Base64</option><option value="url">URL</option><option value="html">HTML</option><option value="hex">Hex</option><option value="uni" data-i18n="fUni">Unicode \u</option></select></div>
+      <div><label for="dir" data-i18n="dir">Direction</label><select id="dir"><option value="e" data-i18n="enc">Encode</option><option value="d" data-i18n="dec">Decode</option></select></div>
+    </div>
+    <div class="opts">
+      <span id="oB64"><label class="chk"><input type="checkbox" id="urlSafe"> <span data-i18n="urlSafe">Base64URL</span></label> <label class="chk"><input type="checkbox" id="pad" checked> <span data-i18n="pad">With padding</span></label></span>
+      <span id="oUrl"><label class="chk" for="urlMode"><span data-i18n="urlMode">Mode</span> <select id="urlMode"><option value="component" data-i18n="mComp">component</option><option value="full" data-i18n="mFull">full URL</option><option value="form" data-i18n="mForm">form (+)</option></select></label></span>
+      <span id="oHtml"><label class="chk"><input type="checkbox" id="htmlAll"> <span data-i18n="htmlAll">Also non-ASCII</span></label></span>
+      <span id="oHex"><label class="chk" for="hexSep"><span data-i18n="hexSep">Separator</span> <select id="hexSep"><option value="none" data-i18n="none">none</option><option value="space" data-i18n="space">space</option></select></label> <label class="chk"><input type="checkbox" id="upper"> <span data-i18n="upper">Uppercase</span></label></span>
+    </div>
+    <div class="two">
+      <div><label for="src" data-i18n="input">Input</label><textarea id="src" spellcheck="false"></textarea></div>
+      <div><label for="dst" data-i18n="output">Result</label><textarea id="dst" spellcheck="false" readonly></textarea></div>
+    </div>
+    <div class="opts"><button id="swap" data-i18n="swap">⇅ Swap</button><button class="primary" id="copyOut" data-i18n="copy">Copy</button><span class="muted" id="msg" aria-live="polite"></span></div>
+    <div id="qsBox" class="hidden"><h2 class="t" data-i18n="qsTitle">Query parameters</h2><table class="bt" id="qs"></table></div>
+  </section>
+  <section class="card">
+    <h2 class="t" data-i18n="jwtTitle">JWT decoder</h2>
+    <textarea id="jwt" spellcheck="false" style="min-height:70px" data-i18n-ph="jwtPh" placeholder="Paste a JWT"></textarea>
+    <p class="st bad" id="jwtErr"></p>
+    <div class="two">
+      <div><label data-i18n="header">Header</label><pre class="j" id="jwtHeader"></pre></div>
+      <div><label for="jwtPayload" data-i18n="payload">Payload</label><textarea id="jwtPayload" spellcheck="false" style="min-height:110px"></textarea></div>
+    </div>
+    <p class="st" id="jwtState"></p>
+    <ul class="times" id="jwtTimes"></ul>
+    <p class="muted" style="margin:6px 0 0" data-i18n="jwtNote">Only decoded, not verified.</p>
+  </section>
+  <section class="card">
+    <h2 class="t"><span data-i18n="verTitle">Verify and sign JWT</span> <span class="pro-badge">PRO</span></h2>
+    <div class="row">
+      <div style="flex:2 1 220px"><label for="jwtSecret" data-i18n="secret">Secret key</label><input id="jwtSecret" spellcheck="false" autocomplete="off"></div>
+      <div style="flex:0 0 auto"><label class="chk"><input type="checkbox" id="jwtSecretB64"> <span data-i18n="secretB64">Key is Base64</span></label></div>
+    </div>
+    <div class="opts"><button class="primary" id="jwtVerify" data-i18n="verify">Verify</button><button id="jwtSign" data-i18n="sign">Sign the edited payload</button></div>
+    <p class="st" id="jwtVerOut" aria-live="polite"></p>
+    <p id="jwtSigned"></p>
+  </section>
+  <section class="card">
+    <h2 class="t"><span data-i18n="filesTitle">Files to Base64 and data URI</span> <span class="pro-badge">PRO</span></h2>
+    <label class="drop" id="drop" for="files"><input type="file" id="files" multiple><span data-i18n="dropHint">Drop files here or click.</span></label>
+    <div id="fileList"></div>
+    <h2 class="t" style="margin-top:12px" data-i18n="toFile">Base64 → file</h2>
+    <textarea id="b64file" spellcheck="false" style="min-height:70px" data-i18n-ph="toFilePh" placeholder="Paste Base64 or a data URI"></textarea>
+    <div class="opts"><button id="b64save" data-i18n="save">Save file</button><span class="muted" id="b64fileInfo"></span></div>
+  </section>
+  <section class="card">
+    <h2 class="t"><span data-i18n="batchTitle">Batch: one value per line</span> <span class="pro-badge">PRO</span></h2>
+    <textarea id="batch" spellcheck="false" style="min-height:90px" data-i18n-ph="batchPh" placeholder="One value per line"></textarea>
+    <div class="opts"><button id="batchCopy" data-i18n="copyAll">Copy all</button></div>
+    <table class="bt" id="batchOut"></table>
+  </section>
+  <section class="card pro-box hidden" id="proBox">
+    <h2 class="t" style="margin-bottom:6px" data-i18n="proTitle">Pro version</h2>
+    <p class="muted" data-i18n="proPitch">Files, JWT verify and sign, batch.</p>
+    <button class="primary" id="proBuy" data-i18n="proBuy">Unlock Pro</button>
+    <p class="muted" id="proStatus"></p>
+  </section>
+  <p class="muted" style="text-align:center" data-i18n="offline">Works offline too.</p>
+</main>
+<footer><a href="../privacy.html" data-i18n="privacy">Privacy</a></footer>
+<script src="../shared/core.js"></script>
+<script src="logic.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

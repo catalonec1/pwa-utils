@@ -1472,3 +1472,85 @@ test('cron: Oracle repeat_interval, Quartz and CSV', () => {
   assert.equal(CK.quartz('30 2 1 * *').text, '0 30 2 1 * ?');
   assert.equal(CK.csv([Date.UTC(2027, 0, 4, 6)], 'Europe/Chisinau'), 'n,utc,local\r\n1,2027-01-04T06:00:00Z,2027-01-04 08:00:00\r\n');
 });
+
+const BK = require('../b64/logic.js');
+test('b64: Base64/Base64URL round trips (RFC 4648 vectors) and tolerant decoding', () => {
+  const v = [['', ''], ['f', 'Zg=='], ['fo', 'Zm8='], ['foo', 'Zm9v'], ['foob', 'Zm9vYg=='], ['fooba', 'Zm9vYmE='], ['foobar', 'Zm9vYmFy']];
+  for (const [p, e] of v) { assert.equal(BK.b64enc(BK.utf8(p)), e); assert.equal(BK.run('b64d', e).text, p); }
+  assert.equal(BK.run('b64e', 'Chișinău ✓').text, 'Q2hpyJlpbsSDdSDinJM=');
+  assert.equal(BK.run('b64e', '?>?', { url: true }).text, 'Pz4_');
+  assert.equal(BK.run('b64e', '?>?', { url: true, pad: true }).text, 'Pz4_');
+  assert.equal(BK.run('b64e', 'f', { pad: false }).text, 'Zg');
+  assert.equal(BK.run('b64d', ' Pz4_\n').text, '?>?');
+  assert.equal(BK.run('b64d', 'data:text/plain;base64,SGk=').text, 'Hi');
+  assert.deepEqual(BK.run('b64d', 'ab*c'), { error: 'char', ch: '*', pos: 2 });
+  assert.equal(BK.run('b64d', 'ab=c').error, 'pad');
+  assert.equal(BK.run('b64d', 'abcde').error, 'len');
+  const bin = BK.run('b64d', '/wA=');
+  assert.ok(bin.binary); assert.deepEqual([...bin.bytes], [255, 0]);
+});
+test('b64: URL, query, HTML entities, hex, Unicode escapes', () => {
+  assert.equal(BK.urlEnc("a b&c=d/é!'()*", 'component'), 'a%20b%26c%3Dd%2F%C3%A9%21%27%28%29%2A');
+  assert.equal(BK.urlEnc('a b', 'form'), 'a+b');
+  assert.equal(BK.urlEnc('https://x.ro/a b?q=1', 'full'), 'https://x.ro/a%20b?q=1');
+  assert.equal(BK.urlDec('%E2%9C%93+x', 'form').text, '✓ x');
+  assert.equal(BK.urlDec('100%', 'component').error, 'url');
+  assert.deepEqual(BK.query('https://x.com/p?q=ana+maria&lang=ro&x=%C8%99&flag#top'), [['q', 'ana maria'], ['lang', 'ro'], ['x', 'ș'], ['flag', '']]);
+  assert.equal(BK.htmlEnc('<a href="x">Tom & Jerry\'s</a>'), '&lt;a href=&quot;x&quot;&gt;Tom &amp; Jerry&#39;s&lt;/a&gt;');
+  assert.equal(BK.htmlEnc('ș😀', true), '&#537;&#128512;');
+  assert.equal(BK.htmlDec('&lt;p&gt;&amp;&#x219;&#537;&copy;&nbsp;&foo;&#0;'), '<p>&șș©\u00a0&foo;&#0;');
+  assert.equal(BK.uniEnc('aș😀'), 'a\\u0219\\ud83d\\ude00');
+  assert.equal(BK.uniDec('\\u0219\\ud83d\\ude00\\x41\\u{1F600}'), 'ș😀A😀');
+  assert.equal(BK.run('hexe', 'Hi', { hexSep: ' ', upper: true }).text, '48 69');
+  assert.equal(BK.run('hexd', '0x48 0x69').text, 'Hi');
+  assert.equal(BK.run('hexd', '486').error, 'len');
+  assert.equal(BK.run('hexd', '4g').error, 'char');
+});
+test('b64: JWT decode, times, HS256 verify and sign; file sniffing; batch', async () => {
+  const tok = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c';
+  const j = BK.jwtDecode('Bearer ' + tok);
+  assert.deepEqual(j.payload, { sub: '1234567890', name: 'John Doe', iat: 1516239022 });
+  assert.equal(BK.jwtDecode('a.b').error, 'parts');
+  assert.equal(BK.jwtTimes({ exp: 100 }, 200000).state, 'expired');
+  assert.equal(BK.jwtTimes({ exp: 300 }, 200000).state, 'valid');
+  assert.equal(BK.jwtTimes({ nbf: 300 }, 200000).state, 'notYet');
+  assert.deepEqual(await BK.jwtVerify(tok, 'your-256-bit-secret'), { ok: true, alg: 'HS256' });
+  assert.deepEqual(await BK.jwtVerify(tok, 'nope'), { ok: false, alg: 'HS256' });
+  assert.deepEqual(await BK.jwtVerify(BK.b64enc(BK.utf8('{"alg":"RS256"}'), true) + '.e30.x', 'k'), { error: 'alg', alg: 'RS256' });
+  const s = await BK.jwtSign({ alg: 'HS256', typ: 'JWT' }, { sub: '1234567890', name: 'John Doe', iat: 1516239022 }, 'your-256-bit-secret');
+  assert.equal(s.token, tok);
+  assert.deepEqual(BK.sniff(new Uint8Array([0x89, 0x50, 0x4e, 0x47, 13, 10])), { mime: 'image/png', ext: 'png' });
+  assert.equal(BK.sniff(BK.utf8('  <svg xmlns="x">')).ext, 'svg');
+  assert.equal(BK.sniff(new Uint8Array([0, 255, 254])).mime, 'application/octet-stream');
+  assert.equal(BK.dataUri(BK.utf8('Hi'), 'text/plain'), 'data:text/plain;base64,SGk=');
+  assert.deepEqual(BK.batch('b64e', 'a\n\nb c', {}).map(r => r.out), ['YQ==', 'YiBj']);
+  assert.deepEqual(BK.batch('b64d', 'YQ==\n**', {}).map(r => r.error), [null, 'char']);
+});
+
+const DK = require('../diff/logic.js');
+test('diff: Myers diff reproduces both inputs (random check) and is minimal on a classic example', () => {
+  const apply = (a, b, e) => { const ra = [], rb = []; for (const x of e) { if (x[0] !== '+') ra.push(a[x[1]]); if (x[0] !== '-') rb.push(b[x[0] === '=' ? x[2] : x[1]]); } return [ra.join(''), rb.join('')]; };
+  assert.equal(DK.myers([...'ABCABBA'], [...'CBABAC']).filter(x => x[0] !== '=').length, 5);
+  let r = 11; const rnd = () => (r = (r * 16807) % 2147483647) / 2147483647;
+  for (let t = 0; t < 2000; t++) {
+    const a = Array.from({ length: Math.floor(rnd() * 14) }, () => 'abc'[Math.floor(rnd() * 3)]), b = Array.from({ length: Math.floor(rnd() * 14) }, () => 'abc'[Math.floor(rnd() * 3)]);
+    assert.deepEqual(apply(a, b, DK.myers(a, b)), [a.join(''), b.join('')]);
+  }
+});
+test('diff: lines, options, inline words, pairs and unified patch like GNU diff -u', () => {
+  const A = 'one\ntwo\nthree\nfour\nfive\nsix\nseven\neight\nnine\nten\n', B = 'one\nTWO\nthree\nfour\nfive\nsix\nseven\neight\nnine\nten\neleven\n';
+  const rows = DK.diffLines(A, B);
+  assert.deepEqual(DK.stats(rows), { add: 2, del: 1, same: 9 });
+  assert.equal(DK.unified(rows, 'a.txt', 'b.txt'), '--- a.txt\n+++ b.txt\n@@ -1,5 +1,5 @@\n one\n-two\n+TWO\n three\n four\n five\n@@ -8,3 +8,4 @@\n eight\n nine\n ten\n+eleven\n');
+  assert.equal(DK.unified(DK.diffLines('', 'x\n'), 'e', 'c'), '--- e\n+++ c\n@@ -0,0 +1 @@\n+x\n');
+  assert.equal(DK.unified(DK.diffLines('a\nb\nc\n', 'a\nc\n'), 'f', 'g'), '--- f\n+++ g\n@@ -1,3 +1,2 @@\n a\n-b\n c\n');
+  assert.equal(DK.unified(DK.diffLines('same', 'same')), '');
+  assert.deepEqual(DK.stats(DK.diffLines('a \nB\n\nc', 'a\nb\nc', { ws: 1, ic: 1, blank: 1 })), { add: 0, del: 0, same: 3 });
+  assert.deepEqual(DK.stats(DK.diffLines('a\r\nb', 'a\nb\n')), { add: 0, del: 0, same: 2 });
+  assert.deepEqual(DK.inline('The quick brown fox', 'The quick red fox jumps', 'word'), { a: [['The quick ', false], ['brown', true], [' fox', false]], b: [['The quick ', false], ['red', true], [' fox', false], [' jumps', true]] });
+  assert.deepEqual(DK.inline('colour', 'color', 'char').a, [['colo', false], ['u', true], ['r', false]]);
+  const p = DK.pairs(DK.diffLines('a\nb\nc\n', 'a\nB\nX\nc\n'));
+  assert.deepEqual(p.map(x => [x.l && x.l.text, x.r && x.r.text]), [['a', 'a'], ['b', 'B'], [null, 'X'], ['c', 'c']]);
+  const big1 = Array.from({ length: 20000 }, (_, i) => 'line ' + i).join('\n');
+  assert.deepEqual(DK.stats(DK.diffLines(big1, big1.replace('line 5000', 'changed'))), { add: 1, del: 1, same: 19999 });
+});

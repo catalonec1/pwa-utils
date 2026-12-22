@@ -224,6 +224,32 @@ module.exports = {
       color: '#5f3dc4',
       glyph: '*/',
       assets: ['./', 'index.html', 'app.js', 'logic.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', '../shared/core.js', '../shared/base.css']
+    },
+    {
+      dir: 'b64',
+      storeId: 'TBD',
+      packageId: 'TBD',
+      id: 'base64-encoder',
+      name: 'Stelar Base64 Encoder',
+      short_name: 'Base64',
+      description: 'Offline Base64, Base64URL, URL, HTML entity, hex and Unicode escape encoder and decoder, with a JWT decoder. Pro: files to Base64 and data URIs, JWT verify and sign, batch lines.',
+      categories: ['developer tools', 'utilities', 'productivity'],
+      color: '#2b8a3e',
+      glyph: '64',
+      assets: ['./', 'index.html', 'app.js', 'logic.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', '../shared/core.js', '../shared/base.css']
+    },
+    {
+      dir: 'diff',
+      storeId: 'TBD',
+      packageId: 'TBD',
+      id: 'text-diff',
+      name: 'Stelar Text Diff',
+      short_name: 'Text Diff',
+      description: 'Offline text compare: line differences with changed words highlighted, side by side or unified. Pro: ignore whitespace, case and blank lines, character detail, files and .diff patches.',
+      categories: ['developer tools', 'productivity', 'utilities'],
+      color: '#e8590c',
+      glyph: '±',
+      assets: ['./', 'index.html', 'app.js', 'logic.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', '../shared/core.js', '../shared/base.css']
     }
   ]
 };
