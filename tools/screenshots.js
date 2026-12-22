@@ -38,6 +38,8 @@ const SAMPLE = {
   sql: { sqlSrc: "select e.employee_id, e.last_name as name, d.department_name, case when e.salary > 10000 then 'senior' else 'regular' end as band, count(*) over (partition by d.department_id) dept_size\nfrom employees e join departments d on d.department_id = e.department_id left join locations l on l.location_id = d.location_id\nwhere e.hire_date >= date '2024-01-01' and d.location_id in (1700, 1800) -- active sites\nand e.manager_id = :mgr_id and e.status not in (select code from inactive_codes)\norder by e.last_name;", sqlOpts: JSON.stringify({ mode: 'format', kwCase: 'upper', commas: 'trailing', indent: '2' }) },
   time: { timeIn: '1767225600', timeBatch: '2026-12-28 09:41:07 INFO  started 1798450867\n2026-12-28 09:41:12 WARN  slow query 1798450872123\n2027-01-01T00:00:00Z new year', timeZones: 'UTC\nEurope/London\nEurope/Chisinau\nAsia/Tokyo\nAmerica/New_York', 'pro:pro': '1' },
   cron: { cronExpr: '0 9 * * 1-5', cronTz: 'Europe/Chisinau', cronCount: '10', 'pro:pro': '1' },
+  b64: { b64State: JSON.stringify({ src: 'Hello, Chișinău! ✓ Grădina de stele', f: 'b64', d: 'e', o: { url: false, pad: true, urlMode: 'component' } }), b64Jwt: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkFuYSBQb3AiLCJyb2xlIjoiYWRtaW4iLCJpYXQiOjE3OTc5MzYwMDAsImV4cCI6MTgyOTQ3MjAwMH0.signature', 'pro:pro': '1' },
+  diff: { diffState: JSON.stringify({ a: 'Shopping list\nmilk 1 l\nbread\neggs x6\napples\ncoffee beans 250 g\n', b: 'Shopping list\nmilk 2 l\nbread\neggs x10\napples\npears\ncoffee beans 500 g\n', view: 'side' }), 'pro:pro': '1' },
   text: { text: 'Grădina de stele — notes\n\nbanana\napple\nbanana\nCherry\nΣ unicode ✓ привет мир\n\nPaste any text here: count words, change case, sort and clean lines.' }
 };
 

@@ -873,3 +873,86 @@ Pro (разовая покупка): до 100 будущих запусков в
 **Функция:** Выражение cron простыми словами, следующие запуски, преобразование для Oracle DBMS_SCHEDULER и Quartz
 
 **Pro add-on listing:** name „Stelar Cron Explainer Pro”; EN: One-time purchase: up to 100 future runs in any time zone with CSV export, plus Oracle DBMS_SCHEDULER and Quartz conversion. RO: Cumpărare unică: până la 100 de rulări viitoare în orice fus orar cu export CSV, plus conversie Oracle DBMS_SCHEDULER și Quartz. RU: Разовая покупка: до 100 будущих запусков в любом часовом поясе с экспортом CSV и преобразование для Oracle DBMS_SCHEDULER и Quartz.
+
+## 18. Stelar Base64 Encoder (`b64/`)
+
+Category: Developer tools. Name to reserve: **Stelar Base64 Encoder**.
+
+**EN — short description:** Base64, Base64URL, URL, HTML entity, hex and Unicode encode/decode, plus a JWT decoder. Offline.
+**EN — description:**
+All the everyday encodings in one private tool that works without internet.
+• Base64 and Base64URL with or without padding, full UTF-8 (diacritics, Cyrillic, emoji)
+• URL encode and decode (component, full URL or form with +) and a table of the query parameters
+• HTML entities, hex bytes and Unicode \u escapes, both ways
+• Clear errors that show the wrong character and its position; one-click swap and copy
+• JWT decoder: header and payload as readable JSON, with expiry, not-before and issued-at dates
+• Light and dark theme, English, Romanian and Russian. No account, ads or tracking, works offline
+Pro (one-time add-on): files to Base64 and data URIs (type detected from the content) and Base64 back to a file, JWT signature check and signing with a secret key (HS256, HS384, HS512), and batch encoding of many lines at once.
+**Feature:** Base64, URL, HTML, hex and Unicode encode and decode, JWT decoder, files to data URI
+**Keywords:** base64, base64 decode, base64url, url encode, url decode, jwt decoder, html entities, hex, data uri
+
+**RO — descriere scurtă:** Codare și decodare Base64, Base64URL, URL, entități HTML, hex și Unicode, plus decodor JWT. Offline.
+**RO — descriere:**
+Toate codările de zi cu zi într-un singur instrument privat, care merge fără internet.
+• Base64 și Base64URL cu sau fără „=”, UTF-8 complet (diacritice, chirilic, emoji)
+• Codare și decodare URL (componentă, URL întreg sau formular cu +) și tabelul parametrilor din adresă
+• Entități HTML, octeți hex și secvențe Unicode \u, în ambele sensuri
+• Erori clare, care arată caracterul greșit și poziția lui; inversare și copiere dintr-un clic
+• Decodor JWT: antetul și conținutul ca JSON lizibil, cu datele de expirare, de început și de emitere
+• Temă luminoasă și întunecată, română, engleză și rusă. Fără cont, reclame sau urmărire, funcționează offline
+Pro (cumpărare unică): fișiere în Base64 și data URI (tipul este detectat din conținut) și Base64 înapoi în fișier, verificarea și semnarea JWT cu cheie secretă (HS256, HS384, HS512) și codarea pe loturi a multor linii deodată.
+**Funcție:** Codare și decodare Base64, URL, HTML, hex și Unicode, decodor JWT, fișiere în data URI
+
+**RU — краткое описание:** Кодирование и декодирование Base64, Base64URL, URL, HTML, hex и Unicode, а также декодер JWT. Офлайн.
+**RU — описание:**
+Все повседневные кодировки в одном приватном инструменте, который работает без интернета.
+• Base64 и Base64URL с «=» или без, полная поддержка UTF-8 (диакритика, кириллица, эмодзи)
+• Кодирование и декодирование URL (компонент, весь URL или форма с +) и таблица параметров адреса
+• HTML-сущности, hex-байты и Unicode-последовательности \u в обе стороны
+• Понятные ошибки с неверным символом и его позицией; перестановка и копирование в один клик
+• Декодер JWT: заголовок и содержимое в читаемом JSON, с датами истечения, начала действия и выпуска
+• Светлая и тёмная тема, русский, английский и румынский. Без аккаунта, рекламы и слежки, работает офлайн
+Pro (разовая покупка): файлы в Base64 и data URI (тип определяется по содержимому) и Base64 обратно в файл, проверка и подпись JWT секретным ключом (HS256, HS384, HS512) и пакетное кодирование многих строк сразу.
+**Функция:** Кодирование и декодирование Base64, URL, HTML, hex и Unicode, декодер JWT, файлы в data URI
+
+**Pro add-on listing:** name „Stelar Base64 Encoder Pro”; EN: One-time purchase: files to Base64 and data URIs and back, JWT verification and signing with a secret key, and batch encoding. RO: Cumpărare unică: fișiere în Base64 și data URI și înapoi, verificare și semnare JWT cu cheie secretă și codare pe loturi. RU: Разовая покупка: файлы в Base64 и data URI и обратно, проверка и подпись JWT секретным ключом и пакетное кодирование.
+
+## 19. Stelar Text Diff (`diff/`)
+
+Category: Developer tools (or Productivity). Name to reserve: **Stelar Text Diff**.
+
+**EN — short description:** Compare two texts: changed lines and words highlighted, side by side or unified. Works offline.
+**EN — description:**
+See exactly what changed between two versions of a text, a config file or a piece of code.
+• Line-by-line comparison with the changed words highlighted inside each line
+• Side-by-side view with line numbers, or a unified view like in code review
+• Counts of added, removed and unchanged lines
+• Fast on long texts (tens of thousands of lines); your text never leaves the device
+• Light and dark theme, English, Romanian and Russian. No account, ads or tracking, works offline
+Pro (one-time add-on): ignore whitespace, letter case and blank lines, character-level detail, show only the changes with 3 lines of context, compare two files by drag and drop, and export a unified patch (.diff) that works with git apply and patch.
+**Feature:** Compare two texts line by line, highlighted word changes, side-by-side and unified views
+**Keywords:** text compare, diff, diff checker, compare text, difference, side by side, unified diff, patch, compare files
+
+**RO — descriere scurtă:** Compară două texte: liniile și cuvintele schimbate, evidențiate alăturat sau unificat. Offline.
+**RO — descriere:**
+Vezi exact ce s-a schimbat între două versiuni ale unui text, ale unui fișier de configurare sau ale unei bucăți de cod.
+• Comparare linie cu linie, cu cuvintele schimbate evidențiate în fiecare linie
+• Afișare alăturată cu numere de linie sau unificată, ca la code review
+• Numărul liniilor adăugate, șterse și neschimbate
+• Rapid și pe texte lungi (zeci de mii de linii); textul nu părăsește dispozitivul
+• Temă luminoasă și întunecată, română, engleză și rusă. Fără cont, reclame sau urmărire, funcționează offline
+Pro (cumpărare unică): ignoră spațiile, majusculele și liniile goale, detaliu la nivel de caracter, doar schimbările cu 3 linii de context, compararea a două fișiere prin tragere și export ca patch unificat (.diff) care merge cu git apply și patch.
+**Funcție:** Compară două texte linie cu linie, cuvinte schimbate evidențiate, afișare alăturată și unificată
+
+**RU — краткое описание:** Сравнение двух текстов: изменённые строки и слова рядом или в едином виде. Работает офлайн.
+**RU — описание:**
+Видно, что именно изменилось между двумя версиями текста, файла настроек или кода.
+• Построчное сравнение с выделением изменённых слов внутри строки
+• Вид «рядом» с номерами строк или единый вид, как в code review
+• Число добавленных, удалённых и неизменённых строк
+• Быстро и на длинных текстах (десятки тысяч строк); текст не покидает устройство
+• Светлая и тёмная тема, русский, английский и румынский. Без аккаунта, рекламы и слежки, работает офлайн
+Pro (разовая покупка): игнорирование пробелов, регистра и пустых строк, различия по символам, только изменения с 3 строками контекста, сравнение двух файлов перетаскиванием и экспорт единого патча (.diff) для git apply и patch.
+**Функция:** Построчное сравнение двух текстов, выделение изменённых слов, виды «рядом» и единый
+
+**Pro add-on listing:** name „Stelar Text Diff Pro”; EN: One-time purchase: ignore whitespace, case and blank lines, character detail, only changes with context, compare files and export .diff patches. RO: Cumpărare unică: ignoră spațiile, majusculele și liniile goale, detaliu pe caractere, doar schimbările cu context, comparare de fișiere și export patch .diff. RU: Разовая покупка: игнорирование пробелов, регистра и пустых строк, детали по символам, только изменения с контекстом, сравнение файлов и экспорт патчей .diff.
