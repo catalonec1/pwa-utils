@@ -250,6 +250,32 @@ module.exports = {
       color: '#e8590c',
       glyph: '±',
       assets: ['./', 'index.html', 'app.js', 'logic.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', '../shared/core.js', '../shared/base.css']
+    },
+    {
+      dir: 'notes',
+      storeId: 'TBD',
+      packageId: 'TBD',
+      id: 'markdown-notes',
+      name: 'Stelar Markdown Notes',
+      short_name: 'MD Notes',
+      description: 'Offline Markdown notes: live preview, task lists you can tick, search, pin and .md export, saved on your device. Pro: unlimited notes, #tag filters, import, export all as .zip, backup.',
+      categories: ['productivity', 'utilities', 'education'],
+      color: '#1864ab',
+      glyph: 'M↓',
+      assets: ['./', 'index.html', 'app.js', 'logic.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', '../shared/core.js', '../shared/base.css']
+    },
+    {
+      dir: 'fake',
+      storeId: 'TBD',
+      packageId: 'TBD',
+      id: 'test-data-generator',
+      name: 'Stelar Test Data Generator',
+      short_name: 'Test Data',
+      description: 'Offline test data generator: names, e-mails, addresses, dates, numbers, UUIDs and patterns in EN/RO/RU as CSV or JSON, plus lorem ipsum. Pro: 10,000 rows, SQL INSERT and CREATE TABLE.',
+      categories: ['developer tools', 'utilities', 'productivity'],
+      color: '#862e9c',
+      glyph: '{ }',
+      assets: ['./', 'index.html', 'app.js', 'logic.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', '../shared/core.js', '../shared/base.css']
     }
   ]
 };

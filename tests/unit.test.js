@@ -1554,3 +1554,85 @@ test('diff: lines, options, inline words, pairs and unified patch like GNU diff 
   const big1 = Array.from({ length: 20000 }, (_, i) => 'line ' + i).join('\n');
   assert.deepEqual(DK.stats(DK.diffLines(big1, big1.replace('line 5000', 'changed'))), { add: 1, del: 1, same: 19999 });
 });
+
+const NK = require('../notes/logic.js');
+test('notes: safe Markdown rendering', () => {
+  assert.equal(NK.render('# Title'), '<h1>Title</h1>');
+  assert.equal(NK.render('**b** *i* `<x>` ~~d~~'), '<p><strong>b</strong> <em>i</em> <code>&lt;x&gt;</code> <del>d</del></p>');
+  assert.equal(NK.render('<script>alert(1)</script>'), '<p>&lt;script&gt;alert(1)&lt;/script&gt;</p>');
+  assert.equal(NK.render('[x](javascript:alert(1))'), '<p>[x](javascript:alert(1))</p>');
+  assert.equal(NK.render('[x](https://a.ro/"onmouseover=1)'), '<p><a href="https://a.ro/&quot;onmouseover=1" target="_blank" rel="noopener noreferrer">x</a></p>');
+  assert.equal(NK.render('see https://ex.com/p.'), '<p>see <a href="https://ex.com/p" target="_blank" rel="noopener noreferrer">https://ex.com/p</a>.</p>');
+  assert.equal(NK.render('- a\n- [ ] t\n  - n\n- [x] d'), '<ul><li>a</li><li class="task"><input type="checkbox" data-line="1"> t<ul><li>n</li></ul></li><li class="task"><input type="checkbox" data-line="3" checked> d</li></ul>');
+  assert.equal(NK.render('- a\n\n1. b\n2. c'), '<ul><li>a</li></ul>\n<ol><li>b</li><li>c</li></ol>');
+  assert.equal(NK.render('3. c'), '<ol start="3"><li>c</li></ol>');
+  assert.equal(NK.render('| A | B |\n|---|--:|\n| 1 | 2 |'), '<table><thead><tr><th>A</th><th style="text-align:right">B</th></tr></thead><tbody><tr><td>1</td><td style="text-align:right">2</td></tr></tbody></table>');
+  assert.equal(NK.render('```js\na < b\n```'), '<pre><code class="lang-js">a &lt; b</code></pre>');
+  assert.equal(NK.render('> q'), '<blockquote><p>q</p></blockquote>');
+  assert.equal(NK.render('a  \nb #tag'), '<p>a<br>b <span class="tag">#tag</span></p>');
+  assert.equal(NK.render('---'), '<hr>');
+});
+test('notes: tasks, titles, tags, counts, search, file names, zip, backup', () => {
+  assert.equal(NK.toggleTask('- [ ] a\n- [x] b', 0), '- [x] a\n- [x] b');
+  assert.equal(NK.toggleTask('- [ ] a\n- [x] b', 1), '- [ ] a\n- [ ]  b'.replace('  ', ' '));
+  assert.equal(NK.title('\n## My *note*\nbody'), 'My note');
+  assert.deepEqual(NK.tags('x #Work #idea\n```\n#notag\n```\n#123 #a1 #ro-ș'), ['a1', 'idea', 'ro-ș', 'work']);
+  assert.deepEqual(NK.counts('- [x] a\n- [ ] b c'), { words: 4, chars: 17, tasks: 2, done: 1 });
+  const notes = [{ id: 1, text: 'Lista de cumpărături #acasa', updated: 1 }, { id: 2, text: 'Plan proiect #work', updated: 3, pin: false }, { id: 3, text: 'Cumparaturi pentru birou #work', updated: 2, pin: true }];
+  assert.deepEqual(NK.search(notes, 'cumparaturi', '').map(n => n.id), [1, 3]);
+  assert.deepEqual(NK.search(notes, '', 'work').map(n => n.id), [2, 3]);
+  assert.deepEqual(NK.sorted(notes).map(n => n.id), [3, 2, 1]);
+  const used = new Set();
+  assert.deepEqual([NK.fileName('# A/B: c', used), NK.fileName('# A/B: c', used), NK.fileName('', used)], ['AB c.md', 'AB c (2).md', 'note.md']);
+  assert.equal(NK.crc32(new TextEncoder().encode('123456789')), 0xcbf43926);
+  const z = NK.zip([{ name: 'a.md', data: 'hello' }], new Date(2026, 11, 22, 10, 30, 0));
+  assert.deepEqual([...z.slice(0, 4)], [0x50, 0x4b, 0x03, 0x04]);
+  assert.equal(z.length, 30 + 4 + 5 + 46 + 4 + 22);
+  assert.equal(new DataView(z.buffer).getUint32(14, true), NK.crc32(new TextEncoder().encode('hello')));
+  assert.equal(NK.parseBackup('nope'), null);
+  assert.equal(NK.parseBackup('{"notes":[{"id":"x","text":"t","pin":1},{"bad":1}]}').length, 1);
+});
+
+const FK = require('../fake/logic.js');
+test('fake: seeded, reproducible rows with safe e-mails and phones', () => {
+  const a = FK.generate(FK.PRESETS.people, 50, 42, 'ro'), b = FK.generate(FK.PRESETS.people, 50, 42, 'ro');
+  assert.deepEqual(a, b);
+  assert.notDeepEqual(a, FK.generate(FK.PRESETS.people, 50, 43, 'ro'));
+  assert.deepEqual(a.map(r => r.id).slice(0, 3), [1, 2, 3]);
+  for (const r of a) {
+    assert.match(r.email, /^[a-z]+\.[a-z]+\d*@example\.(com|org|net)$/);
+    assert.ok(r.birth_date >= '1960-01-01' && r.birth_date <= '2005-12-31', r.birth_date);
+  }
+  const ru = FK.generate([{ name: 'e', type: 'email' }, { name: 'p', type: 'phone' }, { name: 'n', type: 'fullName' }], 30, 7, 'ru');
+  for (const r of ru) { assert.match(r.e, /^[a-z]+\.[a-z]+\d*@example\./); assert.match(r.p, /^\+1 555-01\d\d$/); }
+  assert.equal(FK.ascii('Ștefan Țurcanu'), 'stefanturcanu');
+  assert.equal(FK.ascii('Щукин'), 'shchukin');
+});
+test('fake: parameters, patterns, NULLs and every type', () => {
+  const rows = FK.generate([{ name: 'n', type: 'int', param: '5..7' }, { name: 'd', type: 'decimal', param: '1..2, 3' }, { name: 'p', type: 'pick', param: 'x, y' }, { name: 's', type: 'pattern', param: 'AA-##\\#' }, { name: 'b', type: 'bool', param: '0' }, { name: 'z', type: 'words', nulls: 100 }], 200, 1, 'en');
+  for (const r of rows) {
+    assert.ok(r.n >= 5 && r.n <= 7);
+    assert.ok(r.d >= 1 && r.d <= 2 && /^\d\.\d{1,3}$|^[12]$/.test(String(r.d)), String(r.d));
+    assert.ok(['x', 'y'].includes(r.p));
+    assert.match(r.s, /^[A-Z]{2}-\d\d#$/);
+    assert.equal(r.b, false);
+    assert.equal(r.z, null);
+  }
+  const all = FK.generate(FK.TYPES.map(t => ({ name: t, type: t })), 5, 9, 'ru');
+  for (const r of all) for (const t of FK.TYPES) assert.ok(r[t] !== undefined && r[t] !== '', t);
+  assert.match(all[0].uuid, /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/);
+});
+test('fake: CSV, JSON and SQL for four dialects', () => {
+  const f = [{ name: 'id', type: 'id' }, { name: 'name', type: 'pick', param: "O'Brien" }, { name: 'ok', type: 'bool', param: '100' }, { name: 'd', type: 'date', param: '2026-01-05..2026-01-05' }, { name: 'note', type: 'pick', param: 'a "q"' }];
+  const rows = FK.generate(f, 2, 1, 'en');
+  assert.equal(FK.toCsv(f, rows), 'id,name,ok,d,note\r\n1,O\'Brien,true,2026-01-05,"a ""q"""\r\n2,O\'Brien,true,2026-01-05,"a ""q"""\r\n');
+  assert.deepEqual(JSON.parse(FK.toJson(f, rows))[0], { id: 1, name: "O'Brien", ok: true, d: '2026-01-05', note: 'a "q"' });
+  const ora = FK.toSql(f, rows, { dialect: 'oracle', table: 'people', create: true });
+  assert.match(ora, /^CREATE TABLE people \(\n  id NUMBER\(10\) PRIMARY KEY,\n  name VARCHAR2\(10 CHAR\),\n  ok NUMBER\(1\),\n  d DATE,/);
+  assert.match(ora, /INSERT ALL\n  INTO people \(id, name, ok, d, note\) VALUES \(1, 'O''Brien', 1, DATE '2026-01-05', 'a "q"'\)\n/);
+  assert.match(ora, /SELECT 1 FROM dual;\n\nCOMMIT;\n$/);
+  assert.match(FK.toSql(f, rows, { dialect: 'postgres', table: 'order' }), /^INSERT INTO "order" \(id, name, ok, d, note\) VALUES\n  \(1, 'O''Brien', TRUE, '2026-01-05', 'a "q"'\),\n/);
+  assert.match(FK.toSql(f, rows, { dialect: 'mysql', table: 't' }), /^INSERT INTO t /);
+  assert.match(FK.toSql([{ name: 'n', type: 'city' }], FK.generate([{ name: 'n', type: 'city' }], 1, 1, 'ro'), { dialect: 'sqlserver', table: 't', create: true }), /n NVARCHAR\(\d+\)[\s\S]*VALUES\n  \(N?'/);
+  assert.equal(FK.lorem(FK.rng(1), 2, true)[0].slice(0, 26), 'Lorem ipsum dolor sit amet');
+});

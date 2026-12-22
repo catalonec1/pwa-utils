@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Markdown Notes</title>
+<meta name="description" content="Offline Markdown notes: write with live preview, tick task lists, search, pin and export .md. Pro: unlimited notes, #tag filters, import, export all as .zip and backup.">
+<meta name="theme-color" content="#1864ab">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="../shared/base.css">
+<style>
+  :root { --accent: #1864ab; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --accent: #74c0fc; } }
+  :root[data-theme="dark"] { --accent: #74c0fc; }
+  main { max-width: 1240px; }
+  h2.t { font-size: 1rem; margin: 0 0 8px; }
+  .layout { display: grid; grid-template-columns: 280px 1fr; gap: 14px; align-items: start; }
+  @media (max-width: 800px) { .layout { grid-template-columns: 1fr; } }
+  .side .card, .layout > .card { margin-bottom: 14px; }
+  #newNote { width: 100%; margin-bottom: 8px; }
+  ul.notes { list-style: none; padding: 0; margin: 8px 0 0; max-height: 52vh; overflow: auto; }
+  ul.notes li { margin: 0 0 4px; }
+  ul.notes button { width: 100%; text-align: left; display: flex; flex-direction: column; gap: 2px; border-color: transparent; background: transparent; }
+  ul.notes li.on button { background: var(--bg); border-color: var(--accent); }
+  .tt { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .dt { font-size: .78rem; color: var(--muted); }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip { font-size: .82rem; padding: 3px 10px; border-radius: 999px; }
+  .chip.on { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
+  .bar2 { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 10px; }
+  .bar2 .tabs { margin: 0; }
+  .grow { flex: 1; }
+  .work { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .work[data-mode="edit"] { grid-template-columns: 1fr; } .work[data-mode="edit"] #preview { display: none; }
+  .work[data-mode="preview"] { grid-template-columns: 1fr; } .work[data-mode="preview"] #editor { display: none; }
+  @media (max-width: 700px) { .work { grid-template-columns: 1fr; } }
+  #editor { min-height: 58vh; font-size: .95rem; }
+  #preview { min-height: 58vh; border: 1px solid var(--border); border-radius: 10px; padding: 4px 14px; overflow-wrap: anywhere; overflow: auto; }
+  #preview table { border-collapse: collapse; margin: 8px 0; } #preview th, #preview td { border: 1px solid var(--border); padding: 4px 8px; }
+  #preview pre { background: var(--bg); padding: 8px 10px; border-radius: 8px; overflow: auto; } #preview code { font-family: ui-monospace, Consolas, monospace; font-size: .9em; }
+  #preview blockquote { margin: 8px 0; padding: 2px 12px; border-left: 3px solid var(--accent); color: var(--muted); }
+  #preview li.task { list-style: none; margin-left: -1.3em; } #preview li.task input { width: auto; margin-right: 4px; }
+  #preview .tag { color: var(--accent); font-weight: 600; }
+  #preview a { color: var(--accent); }
+  .tools { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .file-btn { display: inline-block; border: 1px solid var(--border); border-radius: 10px; padding: 9px 11px; cursor: pointer; background: var(--card); color: var(--text); font-size: 1rem; margin: 0; }
+  .file-btn input { display: none; }
+  .file-btn:has(input:disabled) { opacity: .5; cursor: not-allowed; }
+</style>
+</head>
+<body>
+<header class="bar">
+  <h1 data-i18n="appName">Markdown Notes</h1>
+  <select id="lang" data-i18n-aria="language" aria-label="Language">
+    <option value="ro">RO</option><option value="en">EN</option><option value="ru">RU</option>
+  </select>
+  <button id="theme" data-i18n-aria="theme" aria-label="Theme">◐</button>
+</header>
+<main>
+  <div class="layout">
+    <div class="side">
+      <section class="card">
+        <button class="primary" id="newNote" data-i18n="newNote">+ New note</button>
+        <input id="q" type="search" data-i18n-ph="searchPh" placeholder="Search notes">
+        <ul class="notes" id="list"></ul>
+        <p class="muted" id="count" style="margin:6px 0 0"></p>
+        <p class="muted" id="limit" style="margin:4px 0 0"></p>
+      </section>
+      <section class="card">
+        <h2 class="t"><span data-i18n="tagsTitle">Tags</span> <span class="pro-badge">PRO</span></h2>
+        <div class="chips" id="tags"></div>
+      </section>
+    </div>
+    <div>
+      <section class="card">
+        <div class="bar2">
+          <div class="tabs" id="modes"><button data-m="edit" data-i18n="edit">Edit</button><button data-m="split" data-i18n="split">Both</button><button data-m="preview" data-i18n="preview">Preview</button></div>
+          <span class="grow"></span>
+          <button id="pin">📌 Pin</button>
+          <button id="exportMd" data-i18n="exportMd">Save .md</button>
+          <button id="del" data-i18n="del">Delete</button>
+        </div>
+        <div class="work" id="work">
+          <textarea id="editor" spellcheck="true" aria-label="Markdown"></textarea>
+          <div id="preview" aria-live="off"></div>
+        </div>
+        <p class="muted" style="margin:6px 0 0"><span id="counts"></span> <span id="saved"></span></p>
+      </section>
+      <section class="card">
+        <h2 class="t"><span data-i18n="toolsTitle">Import, export and backup</span> <span class="pro-badge">PRO</span></h2>
+        <div class="tools">
+          <label class="file-btn"><input type="file" id="importMd" accept=".md,.markdown,.txt,text/markdown,text/plain" multiple><span data-i18n="importMd">Import .md/.txt files</span></label>
+          <button id="exportZip" data-i18n="exportZip">Export all (.zip)</button>
+          <button id="backup" data-i18n="backup">Backup (.json)</button>
+          <label class="file-btn"><input type="file" id="restore" accept=".json,application/json"><span data-i18n="restore">Restore from backup</span></label>
+          <span class="muted" id="toolMsg"></span>
+        </div>
+      </section>
+      <section class="card pro-box hidden" id="proBox">
+        <h2 class="t" style="margin-bottom:6px" data-i18n="proTitle">Pro version</h2>
+        <p class="muted" data-i18n="proPitch">Unlimited notes, tags, import, export and backup.</p>
+        <button class="primary" id="proBuy" data-i18n="proBuy">Unlock Pro</button>
+        <p class="muted" id="proStatus"></p>
+      </section>
+    </div>
+  </div>
+  <p class="muted" style="text-align:center" data-i18n="offline">Works offline too.</p>
+</main>
+<footer><a href="../privacy.html" data-i18n="privacy">Privacy</a></footer>
+<script src="../shared/core.js"></script>
+<script src="logic.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
