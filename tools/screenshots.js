@@ -40,6 +40,12 @@ const SAMPLE = {
   cron: { cronExpr: '0 9 * * 1-5', cronTz: 'Europe/Chisinau', cronCount: '10', 'pro:pro': '1' },
   b64: { b64State: JSON.stringify({ src: 'Hello, Chișinău! ✓ Grădina de stele', f: 'b64', d: 'e', o: { url: false, pad: true, urlMode: 'component' } }), b64Jwt: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkFuYSBQb3AiLCJyb2xlIjoiYWRtaW4iLCJpYXQiOjE3OTc5MzYwMDAsImV4cCI6MTgyOTQ3MjAwMH0.signature', 'pro:pro': '1' },
   diff: { diffState: JSON.stringify({ a: 'Shopping list\nmilk 1 l\nbread\neggs x6\napples\ncoffee beans 250 g\n', b: 'Shopping list\nmilk 2 l\nbread\neggs x10\napples\npears\ncoffee beans 500 g\n', view: 'side' }), 'pro:pro': '1' },
+  notes: { notesData: JSON.stringify({ v: 1, mode: 'split', cur: 'n1', notes: [
+    { id: 'n1', pin: true, created: 1797900000000, updated: 1797936000000, text: '# Sprint plan #work\n\nGoals for the week:\n\n- [x] Fix the login bug\n- [x] Review **pull requests**\n- [ ] Write release notes\n- [ ] Demo on *Friday*\n\n| Task | Hours |\n|---|--:|\n| Backend | 12 |\n| Tests | 6 |\n\n> Keep the scope small.' },
+    { id: 'n2', created: 1797800000000, updated: 1797930000000, text: '# Groceries #home\n\n- [ ] milk\n- [ ] bread\n- [x] apples' },
+    { id: 'n3', created: 1797700000000, updated: 1797920000000, text: '# Book ideas #reading\n\n1. The Pragmatic Programmer\n2. Clean Code' },
+    { id: 'n4', created: 1797600000000, updated: 1797910000000, text: '# Trip to Brașov\n\nTrain at 07:40, hotel near the old town.' }] }), 'pro:pro': '1' },
+  fake: { fakeState: JSON.stringify({ fields: [{ name: 'order_id', type: 'id', param: '1001' }, { name: 'customer', type: 'fullName' }, { name: 'email', type: 'email' }, { name: 'order_date', type: 'date', param: '2026-01-01..2026-12-31' }, { name: 'status', type: 'pick', param: 'new, paid, shipped' }, { name: 'amount', type: 'decimal', param: '5..500' }], count: '1000', seed: '42', fmt: 'sql', sep: ',', dialect: 'oracle', table: 'orders', create: true }), 'pro:pro': '1' },
   text: { text: 'Grădina de stele — notes\n\nbanana\napple\nbanana\nCherry\nΣ unicode ✓ привет мир\n\nPaste any text here: count words, change case, sort and clean lines.' }
 };
 

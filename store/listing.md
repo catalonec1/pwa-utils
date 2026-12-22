@@ -956,3 +956,92 @@ Pro (разовая покупка): игнорирование пробелов
 **Функция:** Построчное сравнение двух текстов, выделение изменённых слов, виды «рядом» и единый
 
 **Pro add-on listing:** name „Stelar Text Diff Pro”; EN: One-time purchase: ignore whitespace, case and blank lines, character detail, only changes with context, compare files and export .diff patches. RO: Cumpărare unică: ignoră spațiile, majusculele și liniile goale, detaliu pe caractere, doar schimbările cu context, comparare de fișiere și export patch .diff. RU: Разовая покупка: игнорирование пробелов, регистра и пустых строк, детали по символам, только изменения с контекстом, сравнение файлов и экспорт патчей .diff.
+
+## 20. Stelar Markdown Notes (`notes/`)
+
+Category: Productivity. Name to reserve: **Stelar Markdown Notes**.
+
+**EN — short description:** Private Markdown notes with live preview, task lists and search, saved on your device. Offline.
+**EN — description:**
+A quiet place for notes, lists and plans that stays on your computer.
+• Write in Markdown and see the result side by side: headings, bold, italic, links, code, quotes and tables
+• Task lists you can tick right in the preview
+• Instant search across all notes (diacritics ignored), pinned notes on top
+• Saved automatically as you type; save any note as a .md file
+• Up to 20 notes free
+• Light and dark theme, English, Romanian and Russian. No account, ads or tracking, works offline
+Pro (one-time add-on): unlimited notes, filter by #tags, import .md and .txt files, export all notes at once as a .zip of .md files, and a backup file you can restore on another device.
+**Feature:** Markdown notes with live preview, task lists, search and .md export, stored on your device
+**Keywords:** markdown, notes, notepad, markdown editor, to-do, task list, offline notes, private notes
+
+**RO — descriere scurtă:** Notițe Markdown private, cu previzualizare, liste de sarcini și căutare, salvate pe dispozitiv. Offline.
+**RO — descriere:**
+Un loc liniștit pentru notițe, liste și planuri, care rămâne pe calculatorul tău.
+• Scrii în Markdown și vezi rezultatul alături: titluri, aldin, cursiv, linkuri, cod, citate și tabele
+• Liste de sarcini pe care le bifezi direct în previzualizare
+• Căutare instantă în toate notițele (fără să conteze diacriticele), notițele fixate sus
+• Salvare automată în timp ce scrii; orice notiță se poate salva ca fișier .md
+• Până la 20 de notițe gratuit
+• Temă luminoasă și întunecată, română, engleză și rusă. Fără cont, reclame sau urmărire, funcționează offline
+Pro (cumpărare unică): notițe nelimitate, filtrare după #etichete, import de fișiere .md și .txt, export al tuturor notițelor deodată ca .zip cu fișiere .md și copie de siguranță pe care o poți restaura pe alt dispozitiv.
+**Funcție:** Notițe Markdown cu previzualizare, liste de sarcini, căutare și export .md, păstrate pe dispozitiv
+
+**RU — краткое описание:** Приватные заметки Markdown с просмотром, списками задач и поиском, хранятся на устройстве. Офлайн.
+**RU — описание:**
+Спокойное место для заметок, списков и планов, которое остаётся на вашем компьютере.
+• Пишите в Markdown и сразу видите результат рядом: заголовки, жирный, курсив, ссылки, код, цитаты и таблицы
+• Списки задач, которые отмечаются прямо в просмотре
+• Мгновенный поиск по всем заметкам (без учёта диакритики), закреплённые заметки сверху
+• Автосохранение при наборе; любую заметку можно сохранить как файл .md
+• До 20 заметок бесплатно
+• Светлая и тёмная тема, русский, английский и румынский. Без аккаунта, рекламы и слежки, работает офлайн
+Pro (разовая покупка): неограниченное число заметок, фильтр по #меткам, импорт файлов .md и .txt, экспорт всех заметок сразу в .zip с файлами .md и резервная копия, которую можно восстановить на другом устройстве.
+**Функция:** Заметки Markdown с просмотром, списками задач, поиском и экспортом .md, хранятся на устройстве
+
+**Pro add-on listing:** name „Stelar Markdown Notes Pro”; EN: One-time purchase: unlimited notes, #tag filters, import of .md files, export of all notes as a .zip and backup with restore. RO: Cumpărare unică: notițe nelimitate, filtre după #etichete, import de fișiere .md, export al tuturor notițelor ca .zip și copie de siguranță cu restaurare. RU: Разовая покупка: неограниченные заметки, фильтр по #меткам, импорт файлов .md, экспорт всех заметок в .zip и резервная копия с восстановлением.
+
+## 21. Stelar Test Data Generator (`fake/`)
+
+Category: Developer tools. Name to reserve: **Stelar Test Data Generator**.
+
+**EN — short description:** Realistic test data as CSV or JSON: names, e-mails, addresses, dates, numbers, UUIDs. Offline.
+**EN — description:**
+Fill your database, spreadsheet or demo with realistic sample data in seconds.
+• 23 field types: names, e-mails, phones, companies, job titles, addresses, cities, postal codes, countries, dates, numbers, true/false, UUIDs, lists, patterns and lorem ipsum
+• Names and places in English, Romanian or Russian
+• Options per field: number and date ranges, your own list of values, patterns like AA-####
+• The same seed always gives the same data, so tests stay repeatable
+• Safe by design: e-mails use the reserved example.com domains and phones the fictional 555-01xx range
+• CSV (comma, semicolon or tab) and JSON, up to 100 rows free, plus a lorem ipsum generator
+• Light and dark theme, English, Romanian and Russian. No account, ads or tracking, works offline
+Pro (one-time add-on): up to 10,000 rows, SQL INSERT scripts for Oracle (INSERT ALL), PostgreSQL, MySQL and SQL Server with a matching CREATE TABLE, a share of NULL values per column, file download and saved schemas.
+**Feature:** Test data generator: names, e-mails, addresses, dates and numbers as CSV, JSON or SQL
+**Keywords:** test data, fake data, mock data, sample data, data generator, csv, json, sql insert, lorem ipsum, oracle
+
+**RO — descriere scurtă:** Date de test realiste în CSV sau JSON: nume, e-mailuri, adrese, date, numere, UUID. Offline.
+**RO — descriere:**
+Umpli baza de date, tabelul sau demo-ul cu date de exemplu realiste în câteva secunde.
+• 23 de tipuri de câmpuri: nume, e-mailuri, telefoane, companii, funcții, adrese, orașe, coduri poștale, țări, date, numere, adevărat/fals, UUID, liste, modele și lorem ipsum
+• Nume și locuri în română, engleză sau rusă
+• Opțiuni pe câmp: intervale de numere și de date, lista ta de valori, modele ca AA-####
+• Același seed dă mereu aceleași date, deci testele se pot repeta
+• Sigur din start: e-mailurile folosesc domeniile rezervate example.com, iar telefoanele seria fictivă 555-01xx
+• CSV (virgulă, punct și virgulă sau tab) și JSON, până la 100 de rânduri gratuit, plus generator lorem ipsum
+• Temă luminoasă și întunecată, română, engleză și rusă. Fără cont, reclame sau urmărire, funcționează offline
+Pro (cumpărare unică): până la 10 000 de rânduri, scripturi SQL INSERT pentru Oracle (INSERT ALL), PostgreSQL, MySQL și SQL Server cu CREATE TABLE potrivit, procent de valori NULL pe coloană, descărcare ca fișier și scheme salvate.
+**Funcție:** Generator de date de test: nume, e-mailuri, adrese, date și numere în CSV, JSON sau SQL
+
+**RU — краткое описание:** Реалистичные тестовые данные в CSV или JSON: имена, e-mail, адреса, даты, числа, UUID. Офлайн.
+**RU — описание:**
+Заполните базу данных, таблицу или демо реалистичными данными за секунды.
+• 23 типа полей: имена, e-mail, телефоны, компании, должности, адреса, города, индексы, страны, даты, числа, да/нет, UUID, списки, шаблоны и lorem ipsum
+• Имена и места на русском, английском или румынском
+• Параметры поля: диапазоны чисел и дат, свой список значений, шаблоны вида AA-####
+• Один и тот же seed всегда даёт одни и те же данные, поэтому тесты повторяемы
+• Безопасно: e-mail используют зарезервированные домены example.com, телефоны — вымышленный диапазон 555-01xx
+• CSV (запятая, точка с запятой или табуляция) и JSON, до 100 строк бесплатно, плюс генератор lorem ipsum
+• Светлая и тёмная тема, русский, английский и румынский. Без аккаунта, рекламы и слежки, работает офлайн
+Pro (разовая покупка): до 10 000 строк, скрипты SQL INSERT для Oracle (INSERT ALL), PostgreSQL, MySQL и SQL Server с подходящим CREATE TABLE, доля значений NULL по столбцам, скачивание файлом и сохранённые схемы.
+**Функция:** Генератор тестовых данных: имена, e-mail, адреса, даты и числа в CSV, JSON или SQL
+
+**Pro add-on listing:** name „Stelar Test Data Generator Pro”; EN: One-time purchase: up to 10,000 rows, SQL INSERT and CREATE TABLE for four databases, NULL values, downloads and saved schemas. RO: Cumpărare unică: până la 10 000 de rânduri, SQL INSERT și CREATE TABLE pentru patru baze de date, valori NULL, descărcări și scheme salvate. RU: Разовая покупка: до 10 000 строк, SQL INSERT и CREATE TABLE для четырёх СУБД, значения NULL, скачивание и сохранённые схемы.

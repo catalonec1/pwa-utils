@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test Data Generator</title>
+<meta name="description" content="Offline test data generator: names, e-mails, addresses, dates, numbers, UUIDs and patterns in English, Romanian or Russian, as CSV or JSON, plus lorem ipsum. Pro: 10,000 rows, SQL INSERT and CREATE TABLE.">
+<meta name="theme-color" content="#862e9c">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="../shared/base.css">
+<style>
+  :root { --accent: #862e9c; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --accent: #e599f7; } }
+  :root[data-theme="dark"] { --accent: #e599f7; }
+  main { max-width: 1040px; }
+  h2.t { font-size: 1rem; margin: 0 0 8px; }
+  .opts { display: flex; gap: 10px; flex-wrap: wrap; align-items: end; margin: 8px 0; }
+  .opts > div { flex: 1 1 120px; }
+  .chk { display: inline-flex; gap: 6px; align-items: center; color: var(--text); font-size: .92rem; margin: 0; }
+  .chk input { width: auto; }
+  table.fl { width: 100%; border-collapse: collapse; }
+  table.fl th { text-align: left; font-size: .8rem; color: var(--muted); font-weight: 600; padding: 0 4px 4px; }
+  table.fl td { padding: 3px 4px; }
+  table.fl input, table.fl select { padding: 6px 8px; font-size: .92rem; }
+  table.fl .nul { width: 5.5em; }
+  table.fl .rm { padding: 6px 10px; }
+  .scroll { overflow-x: auto; }
+  table.pv { border-collapse: collapse; font-size: .82rem; width: 100%; }
+  table.pv th, table.pv td { border-bottom: 1px solid var(--border); padding: 4px 6px; text-align: left; white-space: nowrap; max-width: 260px; overflow: hidden; text-overflow: ellipsis; }
+  table.pv th { color: var(--muted); }
+  td.null { color: var(--muted); font-style: italic; }
+  #out { min-height: 200px; font-size: .82rem; }
+  #lpOut { min-height: 140px; font-family: inherit; }
+  .presets { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-bottom: 8px; }
+  ul.plain button { padding: 4px 10px; margin-left: 4px; }
+  @media (max-width: 640px) { table.fl th:nth-child(3), table.fl td:nth-child(3) { min-width: 120px; } }
+</style>
+</head>
+<body>
+<header class="bar">
+  <h1 data-i18n="appName">Test Data Generator</h1>
+  <select id="lang" data-i18n-aria="language" aria-label="Language">
+    <option value="ro">RO</option><option value="en">EN</option><option value="ru">RU</option>
+  </select>
+  <button id="theme" data-i18n-aria="theme" aria-label="Theme">◐</button>
+</header>
+<main>
+  <section class="card">
+    <h2 class="t" data-i18n="fieldsTitle">Fields</h2>
+    <div class="presets" id="presets"><span class="muted" data-i18n="presets">Presets</span><button data-p="people" data-i18n="pPeople">People</button><button data-p="orders" data-i18n="pOrders">Orders</button><button data-p="companies" data-i18n="pCompanies">Companies</button></div>
+    <div class="scroll"><table class="fl">
+      <thead><tr><th data-i18n="colName">Column name</th><th data-i18n="colType">Type</th><th data-i18n="colParam">Options</th><th><span data-i18n="colNull">NULL %</span> <span class="pro-badge">PRO</span></th><th></th></tr></thead>
+      <tbody id="fields"></tbody>
+    </table></div>
+    <button id="addField" data-i18n="addField" style="margin-top:6px">+ Field</button>
+  </section>
+  <section class="card">
+    <h2 class="t" data-i18n="outTitle">Result</h2>
+    <div class="opts">
+      <div><label for="count" data-i18n="rows">Rows</label><input id="count" type="number" min="1" max="100" value="20"></div>
+      <div><label for="loc" data-i18n="locale">Data language</label><select id="loc"><option value="en">English</option><option value="ro">Română</option><option value="ru">Русский</option></select></div>
+      <div><label for="seed" data-i18n="seed">Seed</label><input id="seed" spellcheck="false"></div>
+      <div style="flex:0 0 auto"><button id="reseed" data-i18n="reseed">🎲 New seed</button></div>
+      <div><label for="fmt" data-i18n="format">Format</label><select id="fmt"><option value="csv">CSV</option><option value="json">JSON</option><option value="sql" id="optSql">SQL (Pro)</option></select></div>
+    </div>
+    <div class="opts" id="csvOpts"><div style="flex:0 1 160px"><label for="sep" data-i18n="sep">Separator</label><select id="sep"><option value=",">,</option><option value=";">;</option><option value="tab">Tab</option></select></div></div>
+    <div class="opts hidden" id="sqlOpts">
+      <div><label for="dialect" data-i18n="dialect">SQL dialect</label><select id="dialect"><option value="oracle">Oracle</option><option value="postgres">PostgreSQL</option><option value="mysql">MySQL</option><option value="sqlserver">SQL Server</option></select></div>
+      <div><label for="table" data-i18n="table">Table</label><input id="table" spellcheck="false"></div>
+      <div style="flex:0 0 auto"><label class="chk"><input type="checkbox" id="create" checked> <span data-i18n="create">With CREATE TABLE</span></label></div>
+    </div>
+    <p class="muted" style="margin:0 0 4px" id="pvInfo"></p>
+    <div class="scroll"><table class="pv" id="preview"></table></div>
+    <textarea id="out" readonly spellcheck="false" style="margin-top:10px"></textarea>
+    <div class="opts"><button class="primary" id="copy" data-i18n="copy">Copy</button><button id="download"><span data-i18n="download">Download</span> <span class="pro-badge">PRO</span></button></div>
+    <p class="muted" style="margin:0" id="limitInfo"></p>
+    <p class="muted" style="margin:4px 0 0"><span data-i18n="sameSeed">The same seed gives the same data.</span> <span data-i18n="dataNote"></span></p>
+  </section>
+  <section class="card">
+    <h2 class="t" data-i18n="loremTitle">Lorem ipsum</h2>
+    <div class="opts" style="margin-top:0">
+      <div style="flex:0 1 120px"><label for="lpCount" data-i18n="paragraphs">Paragraphs</label><input id="lpCount" type="number" min="1" max="20" value="3"></div>
+      <div style="flex:0 0 auto"><label class="chk"><input type="checkbox" id="lpClassic" checked> <span data-i18n="classic">Start with Lorem ipsum</span></label></div>
+      <div style="flex:0 0 auto"><button id="lpNew" data-i18n="newText">New text</button> <button id="lpCopy" data-i18n="copy">Copy</button></div>
+    </div>
+    <textarea id="lpOut" readonly></textarea>
+  </section>
+  <section class="card">
+    <h2 class="t"><span data-i18n="schemasTitle">Saved schemas</span> <span class="pro-badge">PRO</span></h2>
+    <div class="opts" style="margin-top:0"><div><input id="schemaName" data-i18n-ph="schemaName" placeholder="Schema name"></div><div style="flex:0 0 auto"><button id="saveSchema" data-i18n="save">Save</button></div></div>
+    <ul class="plain" id="schemas"></ul>
+  </section>
+  <section class="card pro-box hidden" id="proBox">
+    <h2 class="t" style="margin-bottom:6px" data-i18n="proTitle">Pro version</h2>
+    <p class="muted" data-i18n="proPitch">10,000 rows, SQL, NULLs, downloads and saved schemas.</p>
+    <button class="primary" id="proBuy" data-i18n="proBuy">Unlock Pro</button>
+    <p class="muted" id="proStatus"></p>
+  </section>
+  <p class="muted" style="text-align:center" data-i18n="offline">Works offline too.</p>
+</main>
+<footer><a href="../privacy.html" data-i18n="privacy">Privacy</a></footer>
+<script src="../shared/core.js"></script>
+<script src="logic.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
