@@ -94,6 +94,35 @@
     return { years: r.years, months: r.months, days: r.days, totalDays: diffDays(birth, on), next, toNext: diffDays(on, next) };
   }
 
+  /* Free 1.3: Easter Sunday. Western (Gregorian computus) and Orthodox (Julian computus shown in the Gregorian calendar). */
+  function easterWestern(y) {
+    const a = y % 19, b = Math.floor(y / 100), c = y % 100, d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25),
+      g = Math.floor((b - f + 1) / 3), h = (19 * a + b - d - g + 15) % 30, i = Math.floor(c / 4), k = c % 4,
+      l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451),
+      month = Math.floor((h + l - 7 * m + 114) / 31), day = ((h + l - 7 * m + 114) % 31) + 1;
+    return Date.UTC(y, month - 1, day);
+  }
+  function easterOrthodox(y) {
+    const a = y % 4, b = y % 7, c = y % 19, d = (19 * c + 15) % 30, e = (2 * a + 4 * b - d + 34) % 7,
+      month = Math.floor((d + e + 114) / 31), day = ((d + e + 114) % 31) + 1;
+    /* Julian -> Gregorian offset: days the Julian calendar lags behind (13 for 1900–2099). */
+    const cent = Math.floor(y / 100), lag = cent - Math.floor(cent / 4) - 2;
+    return addDays(Date.UTC(y, month - 1, day), lag);
+  }
+  /* Pro 1.3: public holidays preset for Romania (ro) and Moldova (md). Fixed-date and Easter-based days off only;
+     local holidays (for example a town's patron day in Moldova) are not included. */
+  function publicHolidays(country, y) {
+    const D = (m, d) => Date.UTC(y, m - 1, d), E = easterOrthodox(y), out = [];
+    if (country === 'ro') {
+      out.push(D(1, 1), D(1, 2));
+      if (y >= 2024) out.push(D(1, 6), D(1, 7));
+      out.push(D(1, 24), addDays(E, -2), E, addDays(E, 1), D(5, 1), D(6, 1), addDays(E, 49), addDays(E, 50), D(8, 15), D(11, 30), D(12, 1), D(12, 25), D(12, 26));
+    } else if (country === 'md') {
+      out.push(D(1, 1), D(1, 7), D(1, 8), D(3, 8), E, addDays(E, 1), addDays(E, 8), D(5, 1), D(5, 9), D(6, 1), D(8, 27), D(8, 31), D(12, 25));
+    } else return [];
+    return [...new Set(out)].sort((a, b) => a - b).map(fmt);
+  }
+
   /* Countdowns: [{name, date}] -> sorted with days left from 'from'. */
   function countdowns(list, from) {
     return (list || []).map(e => ({ name: e.name, date: e.date, left: diffDays(from, parse(e.date)) }))
@@ -108,7 +137,7 @@
     return ['name,date,days_left'].concat(rows.map(r => [r.name, r.date, r.left].map(csvCell).join(','))).join('\r\n') + '\r\n';
   }
 
-  const DateCalc = { age, parse, fmt, today, weekday, isWeekend, diffDays, addDays, addMonths, ymd, isoWeek, dayOfYear, isLeap, parseList, workdaysBetween, addWorkdays, countdowns, toCsv, DAY };
+  const DateCalc = { easterWestern, easterOrthodox, publicHolidays, age, parse, fmt, today, weekday, isWeekend, diffDays, addDays, addMonths, ymd, isoWeek, dayOfYear, isLeap, parseList, workdaysBetween, addWorkdays, countdowns, toCsv, DAY };
   global.DateCalc = DateCalc;
   if (typeof module !== 'undefined') module.exports = DateCalc;
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -59,6 +59,18 @@ RO: Pro (cumpărare unică): presiune, energie, putere, unghi, consum de carbura
 RU: • Длина, масса, температура, объём, площадь, скорость, время, данные (КБ/МБ/ГБ и КиБ/МиБ/ГиБ) и системы счисления (двоичная, восьмеричная, десятичная, шестнадцатеричная)
 RU: Pro (разовая покупка): давление, энергия, мощность, углы, расход топлива (л/100 км, км/л, mpg US/UK), частота, крутящий момент, плотность, расход, темп бега и скорость передачи данных, а также история последних 30 конвертаций.
 
+**Update 1.3 — What's new:**
+EN: Free: type math straight into the value field (12*2.54, (5+3)/2, 2^10, 15%), with comma or dot decimals. Pro: save up to 20 favorite unit pairs and open any of them with one tap.
+RO: Gratuit: scrii calcule direct în câmpul valorii (12*2,54, (5+3)/2, 2^10, 15%), cu virgulă sau punct. Pro: salvezi până la 20 de perechi de unități favorite și le deschizi dintr-o atingere.
+RU: Бесплатно: вводите выражения прямо в поле значения (12*2,54, (5+3)/2, 2^10, 15%), с запятой или точкой. Pro: сохраняйте до 20 избранных пар единиц и открывайте их одним касанием.
+**Updated description lines (1.3):**
+EN: • Type plain numbers or math (12*2.54, (5+3)/2, 2^10), with comma or dot decimals
+EN: Pro (one-time add-on): pressure, energy, power, angle, fuel economy (L/100 km, km/L, mpg US/UK), frequency, torque, density, flow rate, running pace and data rate, up to 20 favorite unit pairs, plus a history of your last 30 conversions.
+RO: • Scrii numere sau calcule (12*2,54, (5+3)/2, 2^10), cu virgulă sau punct
+RO: Pro (cumpărare unică): presiune, energie, putere, unghi, consum de carburant (L/100 km, km/L, mpg US/UK), frecvență, cuplu, densitate, debit, ritm de alergare și viteză de transfer, până la 20 de perechi favorite, plus istoricul ultimelor 30 de conversii.
+RU: • Числа или выражения (12*2,54, (5+3)/2, 2^10), с запятой или точкой
+RU: Pro (разовая покупка): давление, энергия, мощность, углы, расход топлива (л/100 км, км/л, mpg US/UK), частота, крутящий момент, плотность, расход, темп бега и скорость передачи данных, до 20 избранных пар единиц, а также история последних 30 конвертаций.
+
 ---
 
 ## 2. Stelar Focus Timer (`focus/`)
@@ -215,6 +227,18 @@ RU: Pro (разовая покупка): фразы из русских, анг�
 
 **Pro add-on listing:** name „Password Generator Pro”; EN: One-time purchase: passphrases, PINs, easy-to-say passwords, lists of up to 500 and CSV export. RO: Cumpărare unică: fraze din cuvinte, PIN-uri, parole ușor de pronunțat, liste de până la 500 și export CSV. RU: Разовая покупка: фразы из слов, PIN-коды, легко произносимые пароли, списки до 500 и экспорт CSV.
 
+**Update 1.3 — What's new:**
+EN: Free: the password check now explains why a password is easy to guess (too short, keyboard rows like qwerty, sequences like 1234, years and dates, repeated characters, common words, also with 0 for o or @ for a). Pro: passwords from your own pattern, for example Llll-dddd-ss (L capital, l small letter, d digit, s symbol).
+RO: Gratuit: verificarea parolei explică acum de ce se ghicește ușor (prea scurtă, rânduri de tastatură ca qwerty, șiruri ca 1234, ani și date, caractere repetate, cuvinte des folosite, și cu 0 în loc de o sau @ în loc de a). Pro: parole după modelul tău, de exemplu Llll-dddd-ss (L majusculă, l literă mică, d cifră, s simbol).
+RU: Бесплатно: проверка пароля теперь объясняет, почему его легко угадать (слишком короткий, ряды клавиатуры вроде qwerty, последовательности вроде 1234, годы и даты, повторы, частые слова, в том числе с 0 вместо o или @ вместо a). Pro: пароли по своему шаблону, например Llll-dddd-ss (L заглавная, l строчная, d цифра, s символ).
+**Updated description lines (1.3):**
+EN: • Check how strong one of your own passwords is and why it is easy to guess, privately, on your device
+EN: Pro (one-time add-on): passphrases from English, Romanian or Russian words with your choice of separator, PIN codes, easy-to-say passwords, passwords from your own pattern, your own allowed symbols, lists of up to 500 and CSV export.
+RO: • Verifici cât de puternică e o parolă de-a ta și de ce se ghicește ușor, privat, pe dispozitiv
+RO: Pro (cumpărare unică): fraze din cuvinte în română, engleză sau rusă cu separatorul ales, coduri PIN, parole ușor de pronunțat, parole după modelul tău, simbolurile permise de tine, liste de până la 500 și export CSV.
+RU: • Проверка надёжности своего пароля и объяснение, почему его легко угадать, конфиденциально, на устройстве
+RU: Pro (разовая покупка): фразы из русских, английских или румынских слов с выбранным разделителем, PIN-коды, легко произносимые пароли, пароли по своему шаблону, свои разрешённые символы, списки до 500 и экспорт CSV.
+
 ## 5. Stelar Date Calculator
 
 **EN — short description:** Days between dates, add or subtract days and months, week numbers. Works offline.
@@ -259,6 +283,18 @@ RU: • Калькулятор возраста: годы, месяцы и дн�
 RU: Pro (разовая покупка): рабочие дни между датами с вашими выходными и праздниками, прибавление рабочих дней, сохранённые отсчёты и экспорт CSV.
 
 **Pro add-on listing:** name „Date Calculator Pro”; EN: One-time purchase: working days with your own days off, adding working days, saved countdowns and CSV export. RO: Cumpărare unică: zile lucrătoare cu zilele tale libere, adunare de zile lucrătoare, numărători inverse salvate și export CSV. RU: Разовая покупка: рабочие дни с вашими выходными, прибавление рабочих дней, сохранённые отсчёты и экспорт CSV.
+
+**Update 1.3 — What's new:**
+EN: Free: Orthodox and Western Easter dates for any year from 1900 to 2099. Pro: add the public holidays of Romania or Moldova to your days off in one click (fixed-date and Easter-based holidays, for the years of your dates).
+RO: Gratuit: data Paștelui ortodox și catolic pentru orice an între 1900 și 2099. Pro: adaugi dintr-un clic sărbătorile legale din România sau Moldova la zilele libere (sărbătorile cu dată fixă și cele legate de Paști, pentru anii datelor tale).
+RU: Бесплатно: даты православной и католической Пасхи для любого года с 1900 по 2099. Pro: добавляйте праздники Румынии или Молдовы к выходным одним нажатием (праздники с фиксированной датой и связанные с Пасхой, за годы ваших дат).
+**Updated description lines (1.3):**
+EN: • Orthodox and Western Easter dates for any year
+EN: Pro (one-time add-on): working days between dates with your own days off and weekend days, Romanian and Moldovan public holidays in one click, adding working days, saved countdowns and CSV export.
+RO: • Data Paștelui ortodox și catolic pentru orice an
+RO: Pro (cumpărare unică): zile lucrătoare între date cu zilele tale libere și zilele de weekend, sărbătorile legale din România și Moldova dintr-un clic, adunare de zile lucrătoare, numărători inverse salvate și export CSV.
+RU: • Даты православной и католической Пасхи для любого года
+RU: Pro (разовая покупка): рабочие дни между датами с вашими выходными и днями отдыха в неделе, праздники Румынии и Молдовы одним нажатием, прибавление рабочих дней, сохранённые отсчёты и экспорт CSV.
 
 ## 6. Stelar Percentage Calculator
 
@@ -310,6 +346,18 @@ RU: • Процентные пункты и проценты, пропорци�
 RU: Pro (разовая покупка): НДС и налоги, чаевые и деление счёта, маржа и наценка, сложный процент, среднегодовой рост (CAGR) и история с экспортом CSV.
 
 **Pro add-on listing:** name „Percentage Calculator Pro”; EN: One-time purchase: VAT and sales tax, tip and bill split, margin and markup, compound growth and a history with CSV export. RO: Cumpărare unică: TVA și taxe, bacșiș și împărțirea notei, marjă și adaos, creștere compusă și istoric cu export CSV. RU: Разовая покупка: НДС и налоги, чаевые и деление счёта, маржа и наценка, сложный процент и история с экспортом CSV.
+
+**Update 1.3 — What's new:**
+EN: Free: successive changes, for example +10%, then −5%, then +3%, with every step and the real overall change (it is not the sum). Pro: share of total: paste a list of values and see each one's percent, rounded so they still add up to 100%.
+RO: Gratuit: variații succesive, de exemplu +10%, apoi −5%, apoi +3%, cu fiecare pas și variația reală totală (nu e suma lor). Pro: ponderea în total: lipești o listă de valori și vezi procentul fiecăreia, rotunjit astfel încât totalul să rămână 100%.
+RU: Бесплатно: последовательные изменения, например +10%, затем −5%, затем +3%, с каждым шагом и реальным общим изменением (это не сумма). Pro: доля в общей сумме: вставьте список значений и увидите процент каждого, округлённый так, чтобы сумма осталась 100%.
+**Updated description lines (1.3):**
+EN: • Successive percent changes with every step and the overall change
+EN: Pro (one-time add-on): VAT and sales tax, tip and bill split, margin and markup, compound growth, average yearly growth (CAGR), share of total and a history with CSV export.
+RO: • Variații procentuale succesive, cu fiecare pas și variația totală
+RO: Pro (cumpărare unică): TVA și taxe, bacșiș și împărțirea notei, marjă și adaos, creștere compusă, creștere medie anuală (CAGR), ponderea în total și istoric cu export CSV.
+RU: • Последовательные изменения в процентах с каждым шагом и общим итогом
+RU: Pro (разовая покупка): НДС и налоги, чаевые и деление счёта, маржа и наценка, сложный процент, среднегодовой рост (CAGR), доля в общей сумме и история с экспортом CSV.
 
 ## 7. ORA Error Helper
 

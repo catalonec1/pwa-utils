@@ -24,7 +24,28 @@
   /* a : b = c : x */
   function proportion(a, b, c) { return a === 0 ? NaN : r(b * c / a); }
 
+  /* Numbers separated by spaces, semicolons or new lines (comma or dot decimals). Bad items are skipped. */
+  function list(text) {
+    return String(text == null ? '' : text).split(/[\s;]+/).map(num).filter(Number.isFinite);
+  }
+  /* Free 1.3: successive % changes (+10 then -5 then +3). total = overall % change, it is not the sum. */
+  function chain(start, pcts) {
+    let v = start; const steps = [];
+    for (const p of pcts) { v = v * (1 + p / 100); steps.push(r(v)); }
+    return { final: r(v), steps, total: start === 0 ? NaN : r((v - start) / Math.abs(start) * 100) };
+  }
+
   /* ---- Pro ---- */
+  /* Pro 1.3: share of each value in the total; percentages are rounded so they still add up to 100 (largest remainder). */
+  function shares(values, decimals) {
+    const d = decimals == null ? 1 : decimals, k = Math.pow(10, d);
+    const total = values.reduce((a, b) => a + b, 0);
+    if (!values.length || total === 0 || values.some(x => x < 0)) return { total: r(total), rows: values.map(v => ({ v, pct: NaN })) };
+    const raw = values.map(v => v / total * 100 * k), fl = raw.map(Math.floor);
+    let left = Math.round(100 * k) - fl.reduce((a, b) => a + b, 0);
+    raw.map((x, i) => [x - fl[i], i]).sort((a, b) => b[0] - a[0]).forEach(([, i]) => { if (left > 0) { fl[i]++; left--; } });
+    return { total: r(total), rows: values.map((v, i) => ({ v, pct: fl[i] / k })) };
+  }
   /* Compound annual growth rate from start to end over years (fractional years allowed). */
   function cagr(start, end, years) {
     if (!(start > 0) || !(end >= 0) || !(years > 0)) return NaN;
@@ -58,7 +79,7 @@
   function toCsv(hist) {
     return 'time,calculation,result\r\n' + hist.map(h => [h.time, h.calc, h.result].map(cell).join(',')).join('\r\n') + (hist.length ? '\r\n' : '');
   }
-  const PercentCalc = { points, proportion, cagr, r, num, pctOf, whatPct, change, apply, original, discount, vatAdd, vatRemove, tip, margin, compound, toCsv };
+  const PercentCalc = { list, chain, shares, points, proportion, cagr, r, num, pctOf, whatPct, change, apply, original, discount, vatAdd, vatRemove, tip, margin, compound, toCsv };
   if (typeof module !== 'undefined' && module.exports) module.exports = PercentCalc;
   else global.PercentCalc = PercentCalc;
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -1636,3 +1636,81 @@ test('fake: CSV, JSON and SQL for four dialects', () => {
   assert.match(FK.toSql([{ name: 'n', type: 'city' }], FK.generate([{ name: 'n', type: 'city' }], 1, 1, 'ro'), { dialect: 'sqlserver', table: 't', create: true }), /n NVARCHAR\(\d+\)[\s\S]*VALUES\n  \(N?'/);
   assert.equal(FK.lorem(FK.rng(1), 2, true)[0].slice(0, 26), 'Lorem ipsum dolor sit amet');
 });
+
+/* ---- Lot 4a: 1.3 for convertor, pass, pct, days ---- */
+test('converter 1.3: math expressions and favorites', () => {
+  close(U.evalExpr('12*2.54'), 30.48);
+  close(U.evalExpr('(5+3)/2'), 4);
+  close(U.evalExpr('1,5 + 1,5'), 3);
+  close(U.evalExpr('2^3^2'), 512);
+  close(U.evalExpr('-3 × -2'), 6);
+  close(U.evalExpr('20%*50'), 10);
+  close(U.evalExpr('1e3/4'), 250);
+  assert.ok(Number.isNaN(U.evalExpr('2+')));
+  assert.ok(Number.isNaN(U.evalExpr('alert(1)')));
+  assert.ok(Number.isNaN(U.evalExpr('(1')));
+  let f = U.addFavorite([], 'length', 'km', 'mi');
+  f = U.addFavorite(f, 'mass', 'kg', 'lb');
+  f = U.addFavorite(f, 'length', 'km', 'mi');
+  assert.deepEqual(f, ['length:km:mi', 'mass:kg:lb']);
+  const tu = ['ms', 's', 'min', 'h', 'd', 'wk', 'yr'];
+  for (let i = 0; i < 30; i++) f = U.addFavorite(f, 'time', tu[i % 7], tu[Math.floor(i / 7)]);
+  assert.equal(f.length, 20);
+  assert.equal(f[0], 'time:s:d');
+  assert.deepEqual(U.parseFavorite('speed:kmh:mph'), { cat: 'speed', from: 'kmh', to: 'mph' });
+  assert.equal(U.parseFavorite('speed:kmh:xx'), null);
+  assert.equal(U.parseFavorite('nope:a:b'), null);
+});
+
+test('password 1.3: weaknesses and pattern generator (Pro)', () => {
+  assert.deepEqual(P.weaknesses(''), []);
+  assert.ok(P.weaknesses('Password1').includes('common'));
+  assert.ok(P.weaknesses('P@ssw0rd2024!').includes('common'));
+  assert.ok(P.weaknesses('P@ssw0rd2024!').includes('year'));
+  assert.ok(P.weaknesses('qwerty').includes('keyboard'));
+  assert.ok(P.weaknesses('xx9876yy').includes('sequence'));
+  assert.ok(P.weaknesses('aaab').includes('repeat'));
+  assert.ok(P.weaknesses('12345678').includes('onlyDigits'));
+  assert.deepEqual(P.weaknesses('xK#9mPq!2vLz'), []);
+  const pw = P.fromPattern('Llll-dddd-ss\\x', {});
+  assert.match(pw, /^[A-Z][a-z]{3}-\d{4}-[^A-Za-z0-9]{2}x$/);
+  assert.equal(P.patternBits('dddd', {}), 13);
+  assert.equal(P.patternBits('-\\L', {}), 0);
+  assert.match(P.fromPattern('ddd', { noSimilar: true, exclude: '2' }), /^[3-9]{3}$/);
+  assert.throws(() => P.fromPattern('d', { exclude: '0123456789' }));
+  assert.equal(P.bulk('pattern', { pattern: 'LLdd' }, 5).filter(x => /^[A-Z]{2}\d{2}$/.test(x)).length, 5);
+});
+
+test('percent 1.3: successive changes and share of total (Pro)', () => {
+  assert.deepEqual(PC.list('+10 -5; +3\n2,5 x'), [10, -5, 3, 2.5]);
+  const c = PC.chain(100, [10, -5, 3]);
+  close(c.final, 107.635); close(c.total, 7.635);
+  assert.deepEqual(c.steps, [110, 104.5, 107.635]);
+  close(PC.chain(80, [50, -50]).total, -25);
+  const s = PC.shares([1, 1, 1]);
+  close(s.rows.reduce((a, r) => a + r.pct, 0), 100);
+  const t = PC.shares([250, 120, 80]);
+  assert.deepEqual(t.rows.map(r => r.pct), [55.5, 26.7, 17.8]);
+  assert.equal(t.total, 450);
+  assert.ok(Number.isNaN(PC.shares([0, 0]).rows[0].pct));
+  assert.ok(Number.isNaN(PC.shares([5, -1]).rows[0].pct));
+});
+
+test('dates 1.3: Easter dates and public holidays (Pro)', () => {
+  const e = (fn, y) => DC.fmt(DC[fn](y));
+  assert.equal(e('easterWestern', 2024), '2024-03-31');
+  assert.equal(e('easterOrthodox', 2024), '2024-05-05');
+  assert.equal(e('easterWestern', 2025), '2025-04-20');
+  assert.equal(e('easterOrthodox', 2025), '2025-04-20');
+  assert.equal(e('easterWestern', 2026), '2026-04-05');
+  assert.equal(e('easterOrthodox', 2026), '2026-04-12');
+  assert.equal(e('easterOrthodox', 2027), '2027-05-02');
+  assert.equal(e('easterWestern', 2000), '2000-04-23');
+  const ro = DC.publicHolidays('ro', 2026);
+  for (const d of ['2026-01-01', '2026-01-24', '2026-04-10', '2026-04-13', '2026-05-31', '2026-06-01', '2026-12-01', '2026-12-26']) assert.ok(ro.includes(d), d);
+  assert.ok(!DC.publicHolidays('ro', 2023).includes('2023-01-06'));
+  const md = DC.publicHolidays('md', 2026);
+  for (const d of ['2026-01-07', '2026-03-08', '2026-04-20', '2026-05-09', '2026-08-27', '2026-08-31']) assert.ok(md.includes(d), d);
+  assert.deepEqual(DC.publicHolidays('xx', 2026), []);
+  assert.equal(DC.workdaysBetween(DC.parse('2026-04-09'), DC.parse('2026-04-14'), ro, true), 2);
+});

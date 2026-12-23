@@ -64,6 +64,8 @@
     <label for="check" data-i18n="checkLabel">Check a password (stays on this device)</label>
     <input id="check" type="password" autocomplete="off" spellcheck="false">
     <p class="muted" id="checkOut" style="margin:6px 0 0"></p>
+    <p class="muted hidden" id="weakTitle" style="margin:6px 0 0"></p>
+    <ul id="weak" class="muted" style="margin:4px 0 0"></ul>
   </section>
   <section class="card">
     <h2 style="font-size:1rem;margin:0 0 8px"><span data-i18n="proTools">More generators</span> <span class="pro-badge">PRO</span></h2>
@@ -74,12 +76,14 @@
           <option value="pin" data-i18n="kindPin">PIN</option>
           <option value="pron" data-i18n="kindPron">Easy to say</option>
           <option value="random" data-i18n="kindRandom">Random (settings above)</option>
+          <option value="pattern" data-i18n="kindPattern">From a pattern</option>
         </select></div>
       <div style="flex:0 0 110px"><label for="words" data-i18n="words">Words / digits</label><input id="words" type="number" min="3" max="12" value="6"></div>
       <div style="flex:0 0 130px"><label for="sep" data-i18n="sep">Separator</label>
         <select id="sep"><option value="-">-</option><option value=" " data-i18n="sepSpace">space</option><option value=".">.</option><option value="_">_</option><option value="" data-i18n="sepNone">none</option></select></div>
       <div style="flex:0 0 110px"><label for="count" data-i18n="count">How many</label><input id="count" type="number" min="1" max="500" value="10"></div>
     </div>
+    <div class="hidden" id="patternRow" style="margin-top:8px"><label for="pattern" data-i18n="pattern">Pattern</label><input id="pattern" autocomplete="off" spellcheck="false" maxlength="128" value="Llll-dddd-ssxx"></div>
     <div class="checks">
       <label><input type="checkbox" id="cap" checked> <span data-i18n="capitalize">Capital letters</span></label>
       <label><input type="checkbox" id="num" checked> <span data-i18n="addNumber">Add a number</span></label>
@@ -94,7 +98,7 @@
   </section>
   <section class="card pro-box hidden" id="proBox">
     <h2 style="font-size:1rem;margin:0 0 6px" data-i18n="proTitle">Pro version</h2>
-    <p class="muted" data-i18n="proPitch">Passphrases in English, Romanian and Russian with your choice of separator, PINs, easy-to-say passwords, your own allowed symbols, lists of up to 500 and CSV export.</p>
+    <p class="muted" data-i18n="proPitch">Passphrases in English, Romanian and Russian with your choice of separator, PINs, easy-to-say passwords, passwords from your own pattern, your own allowed symbols, lists of up to 500 and CSV export.</p>
     <button class="primary" id="proBuy" data-i18n="proBuy">Unlock Pro</button>
     <p class="muted" id="proStatus"></p>
   </section>
