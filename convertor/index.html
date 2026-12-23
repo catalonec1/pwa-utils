@@ -31,10 +31,16 @@
     <p class="muted hidden" id="hint"></p>
     <p class="big" id="result" aria-live="polite"></p>
     <button id="copy" data-i18n="copy">Copy</button>
+    <button id="fav" data-i18n="favAdd">★ Add to favorites</button>
   </section>
   <section class="card">
     <h2 style="font-size:1rem;margin:0 0 8px" data-i18n="allUnits">All units</h2>
     <ul class="plain" id="all"></ul>
+  </section>
+  <section class="card" id="favCard">
+    <h2 style="font-size:1rem;margin:0 0 8px"><span data-i18n="favorites">Favorites</span> <span class="pro-badge">PRO</span></h2>
+    <ul class="plain" id="favs"></ul>
+    <p class="muted" id="favLocked" data-i18n="favLocked">Pro saves up to 20 favorite unit pairs, opened with one tap.</p>
   </section>
   <section class="card" id="historyCard">
     <h2 style="font-size:1rem;margin:0 0 8px"><span data-i18n="history">History</span> <span class="pro-badge">PRO</span></h2>
@@ -43,7 +49,7 @@
   </section>
   <section class="card pro-box hidden" id="proBox">
     <h2 style="font-size:1rem;margin:0 0 6px" data-i18n="proTitle">Pro version</h2>
-    <p class="muted" data-i18n="proPitch">Unlocks pressure, energy, power, angle, fuel economy, frequency, torque, density, flow rate, running pace (min/km) and data rate, plus conversion history.</p>
+    <p class="muted" data-i18n="proPitch">Unlocks pressure, energy, power, angle, fuel economy, frequency, torque, density, flow rate, running pace (min/km) and data rate, plus favorite unit pairs and conversion history.</p>
     <button class="primary" id="proBuy" data-i18n="proBuy">Unlock Pro</button>
     <p class="muted" id="proStatus"></p>
   </section>

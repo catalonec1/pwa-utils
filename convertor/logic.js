@@ -119,11 +119,57 @@
     const ss = String(sec).padStart(2, '0');
     return (min < 0 ? '-' : '') + (h ? `${h}:${String(m).padStart(2, '0')}:${ss}` : `${m}:${ss}`);
   }
+  /* Evaluates a simple arithmetic expression typed in the value field: + - * / ^ ( ), × ÷, comma or dot decimals,
+     and a trailing % (12% = 0.12). Returns NaN for anything else; never uses eval. */
+  function evalExpr(str) {
+    const s = String(str).replace(/\s/g, '').replace(/,/g, '.').replace(/×/g, '*').replace(/÷/g, '/').replace(/−/g, '-');
+    if (!s || !/^[0-9.+\-*/^()%e]+$/i.test(s)) return NaN;
+    let i = 0;
+    const peek = () => s[i];
+    function num() {
+      const m = /^(\d+\.?\d*|\.\d+)(e[+-]?\d+)?/i.exec(s.slice(i));
+      if (!m) throw 0;
+      i += m[0].length;
+      let v = Number(m[0]);
+      if (peek() === '%') { i++; v /= 100; }
+      return v;
+    }
+    function atom() {
+      const c = peek();
+      if (c === '-') { i++; return -atom(); }
+      if (c === '+') { i++; return atom(); }
+      if (c === '(') { i++; const v = sum(); if (peek() !== ')') throw 0; i++; return v; }
+      return num();
+    }
+    function power() { const b = atom(); if (peek() === '^') { i++; return Math.pow(b, power()); } return b; }
+    function prod() {
+      let v = power();
+      while (peek() === '*' || peek() === '/') { const op = s[i++]; const r = power(); v = op === '*' ? v * r : v / r; }
+      return v;
+    }
+    function sum() {
+      let v = prod();
+      while (peek() === '+' || peek() === '-') { const op = s[i++]; const r = prod(); v = op === '+' ? v + r : v - r; }
+      return v;
+    }
+    try { const v = sum(); return i === s.length ? v : NaN; } catch (e) { return NaN; }
+  }
+  /* True when the text is more than a plain number (so the UI can show what it computed). */
+  function isExpr(str) { return /[0-9.)]\s*[+\-*/^×÷%]|^\s*\(/.test(String(str).trim().replace(/^[-+]/, '')) && !/^[-+]?\d+([.,]\d+)?(e[+-]?\d+)?$/i.test(String(str).trim()); }
+  /* Pro favorites: "cat:from:to" keys, newest first, no duplicates, at most 20. */
+  function addFavorite(list, cat, from, to) {
+    const k = cat + ':' + from + ':' + to;
+    return [k].concat((list || []).filter(x => x !== k)).slice(0, 20);
+  }
+  function parseFavorite(k) {
+    const [cat, from, to] = String(k).split(':');
+    return C[cat] && from in C[cat].units && to in C[cat].units ? { cat, from, to } : null;
+  }
   function categories(includePro) {
     return Object.keys(C).filter(k => includePro || !C[k].pro);
   }
 
-  const api = { CATEGORIES: C, convert, format, categories, convertBase, parseMinSec, formatMinSec, PACE_UNITS: ['minkm', 'minmi'] };
+  const api = { CATEGORIES: C, convert, evalExpr, isExpr, addFavorite, parseFavorite, format, categories, convertBase, parseMinSec, formatMinSec, PACE_UNITS: ['minkm', 'minmi'] };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else global.Units = api;
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -2,11 +2,11 @@
   'use strict';
   const SKU = 'pro';
   const DICT = {
-    ro: { appName: 'Convertor rapid de unități', value: 'Valoare', from: 'Din', to: 'În', swap: 'Inversează', allUnits: 'Toate unitățile', history: 'Istoric', historyLocked: 'Pro păstrează ultimele 30 de conversii.', proPitch: 'Deblochează presiune, energie, putere, unghi, consum, frecvență, cuplu, densitate, debit, ritm de alergare (min/km) și viteză de transfer, plus istoricul conversiilor.', invalid: 'Introdu un număr', invalidBase: 'Introdu un număr întreg valid în această bază', paceHint: 'Ritmul se poate scrie și ca minute:secunde, de ex. 5:30.', basesHint: 'Numere întregi de orice mărime; sunt acceptate prefixele 0b, 0o, 0x.',
+    ro: { exprHint: 'Poți scrie și calcule: 12*2,54, (5+3)/2, 2^10.', favorites: 'Favorite', favAdd: '★ Adaugă la favorite', favLocked: 'Pro salvează până la 20 de perechi favorite, deschise dintr-o atingere.', favEmpty: 'Nicio pereche favorită încă.', favRemove: 'Șterge', appName: 'Convertor rapid de unități', value: 'Valoare', from: 'Din', to: 'În', swap: 'Inversează', allUnits: 'Toate unitățile', history: 'Istoric', historyLocked: 'Pro păstrează ultimele 30 de conversii.', proPitch: 'Deblochează presiune, energie, putere, unghi, consum, frecvență, cuplu, densitate, debit, ritm de alergare (min/km) și viteză de transfer, plus perechi favorite și istoricul conversiilor.', invalid: 'Introdu un număr', invalidBase: 'Introdu un număr întreg valid în această bază', paceHint: 'Ritmul se poate scrie și ca minute:secunde, de ex. 5:30.', basesHint: 'Numere întregi de orice mărime; sunt acceptate prefixele 0b, 0o, 0x.',
       length: 'Lungime', mass: 'Masă', temperature: 'Temperatură', volume: 'Volum', area: 'Suprafață', speed: 'Viteză', time: 'Timp', data: 'Date', bases: 'Baze numerice', pace: 'Ritm', datarate: 'Viteză de transfer', pressure: 'Presiune', energy: 'Energie', power: 'Putere', angle: 'Unghi', fuel: 'Consum', frequency: 'Frecvență', torque: 'Cuplu', density: 'Densitate', flow: 'Debit' },
-    en: { appName: 'Quick Unit Converter', value: 'Value', from: 'From', to: 'To', swap: 'Swap', allUnits: 'All units', history: 'History', historyLocked: 'Pro keeps your last 30 conversions.', proPitch: 'Unlocks pressure, energy, power, angle, fuel economy, frequency, torque, density, flow rate, running pace (min/km) and data rate, plus conversion history.', invalid: 'Enter a number', invalidBase: 'Enter a valid whole number in this base', paceHint: 'Pace can also be typed as minutes:seconds, e.g. 5:30.', basesHint: 'Whole numbers of any size; 0b, 0o and 0x prefixes are accepted.',
+    en: { exprHint: 'You can also type math: 12*2.54, (5+3)/2, 2^10.', favorites: 'Favorites', favAdd: '★ Add to favorites', favLocked: 'Pro saves up to 20 favorite unit pairs, opened with one tap.', favEmpty: 'No favorite pairs yet.', favRemove: 'Remove', appName: 'Quick Unit Converter', value: 'Value', from: 'From', to: 'To', swap: 'Swap', allUnits: 'All units', history: 'History', historyLocked: 'Pro keeps your last 30 conversions.', proPitch: 'Unlocks pressure, energy, power, angle, fuel economy, frequency, torque, density, flow rate, running pace (min/km) and data rate, plus favorite unit pairs and conversion history.', invalid: 'Enter a number', invalidBase: 'Enter a valid whole number in this base', paceHint: 'Pace can also be typed as minutes:seconds, e.g. 5:30.', basesHint: 'Whole numbers of any size; 0b, 0o and 0x prefixes are accepted.',
       length: 'Length', mass: 'Mass', temperature: 'Temperature', volume: 'Volume', area: 'Area', speed: 'Speed', time: 'Time', data: 'Data', bases: 'Number bases', pace: 'Pace', datarate: 'Data rate', pressure: 'Pressure', energy: 'Energy', power: 'Power', angle: 'Angle', fuel: 'Fuel economy', frequency: 'Frequency', torque: 'Torque', density: 'Density', flow: 'Flow rate' },
-    ru: { appName: 'Быстрый конвертер единиц', value: 'Значение', from: 'Из', to: 'В', swap: 'Поменять', allUnits: 'Все единицы', history: 'История', historyLocked: 'Pro хранит последние 30 конвертаций.', proPitch: 'Открывает давление, энергию, мощность, углы, расход топлива, частоту, крутящий момент, плотность, расход, темп бега (мин/км) и скорость передачи данных, а также историю.', invalid: 'Введите число', invalidBase: 'Введите правильное целое число в этой системе', paceHint: 'Темп можно вводить как минуты:секунды, например 5:30.', basesHint: 'Целые числа любой длины; префиксы 0b, 0o и 0x допускаются.',
+    ru: { exprHint: 'Можно вводить и выражения: 12*2,54, (5+3)/2, 2^10.', favorites: 'Избранное', favAdd: '★ В избранное', favLocked: 'Pro сохраняет до 20 избранных пар единиц, открываемых одним касанием.', favEmpty: 'Избранных пар пока нет.', favRemove: 'Удалить', appName: 'Быстрый конвертер единиц', value: 'Значение', from: 'Из', to: 'В', swap: 'Поменять', allUnits: 'Все единицы', history: 'История', historyLocked: 'Pro хранит последние 30 конвертаций.', proPitch: 'Открывает давление, энергию, мощность, углы, расход топлива, частоту, крутящий момент, плотность, расход, темп бега (мин/км) и скорость передачи данных, а также избранные пары и историю.', invalid: 'Введите число', invalidBase: 'Введите правильное целое число в этой системе', paceHint: 'Темп можно вводить как минуты:секунды, например 5:30.', basesHint: 'Целые числа любой длины; префиксы 0b, 0o и 0x допускаются.',
       length: 'Длина', mass: 'Масса', temperature: 'Температура', volume: 'Объём', area: 'Площадь', speed: 'Скорость', time: 'Время', data: 'Данные', bases: 'Системы счисления', pace: 'Темп', datarate: 'Скорость передачи', pressure: 'Давление', energy: 'Энергия', power: 'Мощность', angle: 'Угол', fuel: 'Расход топлива', frequency: 'Частота', torque: 'Крутящий момент', density: 'Плотность', flow: 'Расход' }
   };
   const LABEL = { C: '°C', F: '°F', K: 'K', m2: 'm²', cm2: 'cm²', km2: 'km²', ft2: 'ft²', mi2: 'mi²', m3: 'm³', mps: 'm/s', kmh: 'km/h', galUS: 'gal (US)', galUK: 'gal (UK)', floz: 'fl oz', l100: 'L/100 km', kml: 'km/L', mpgUS: 'mpg (US)', mpgUK: 'mpg (UK)', deg: '°', b: 'bit', B: 'byte', Nm: 'N·m', kNm: 'kN·m', kgfm: 'kgf·m', lbfft: 'lbf·ft', lbfin: 'lbf·in', kgm3: 'kg/m³', gcm3: 'g/cm³', gml: 'g/mL', gl: 'g/L', lbft3: 'lb/ft³', lbgalUS: 'lb/gal (US)', m3s: 'm³/s', m3h: 'm³/h', ls: 'L/s', lmin: 'L/min', galUSmin: 'gal/min (US)', cfm: 'ft³/min', um: 'µm', ct: 'ct', ptUS: 'pt (US)', qtUS: 'qt (US)', bin: 'BIN (2)', oct: 'OCT (8)', dec: 'DEC (10)', hex: 'HEX (16)', minkm: 'min/km', minmi: 'min/mi', bps: 'bit/s', kbps: 'kbit/s', Mbps: 'Mbit/s', Gbps: 'Gbit/s', Bps: 'B/s', kBps: 'kB/s', MBps: 'MB/s', GBps: 'GB/s', MiBps: 'MiB/s' };
@@ -20,7 +20,7 @@
 
   const label = u => LABEL[u] || u;
   const isPace = u => Units.PACE_UNITS.includes(u);
-  const parse = (s, unit) => isPace(unit) ? Units.parseMinSec(s) : Number(String(s).replace(/\s/g, '').replace(',', '.'));
+  const parse = (s, unit) => isPace(unit) ? Units.parseMinSec(s) : Units.evalExpr(s);
   const fmt = (n, unit) => isPace(unit) ? Units.formatMinSec(n) : Units.format(n);
 
   function renderTabs() {
@@ -53,7 +53,7 @@
   function renderHint() {
     const textCat = !!Units.CATEGORIES[cat].text;
     $('value').inputMode = textCat ? 'text' : 'decimal';
-    const hint = textCat ? 'basesHint' : cat === 'pace' ? 'paceHint' : '';
+    const hint = textCat ? 'basesHint' : cat === 'pace' ? 'paceHint' : 'exprHint';
     $('hint').textContent = hint ? Core.t(hint) : '';
     $('hint').classList.toggle('hidden', !hint);
   }
@@ -103,9 +103,37 @@
     history.forEach(h => { const li = document.createElement('li'); li.textContent = h; ul.appendChild(li); });
   }
 
-  Core.init(DICT, () => { renderTabs(); update(); });
+  let favs = [];
+  try { favs = JSON.parse(Core.store('favs') || '[]'); } catch (e) { favs = []; }
+  function renderFavs() {
+    $('favLocked').classList.toggle('hidden', isPro);
+    const ul = $('favs'); ul.innerHTML = '';
+    if (!isPro) return;
+    const list = favs.map(k => Object.assign({ k }, Units.parseFavorite(k))).filter(x => x.cat);
+    if (!list.length) { const li = document.createElement('li'); li.className = 'muted'; li.textContent = Core.t('favEmpty'); ul.appendChild(li); return; }
+    list.forEach(f => {
+      const li = document.createElement('li');
+      const b = document.createElement('button');
+      b.className = 'fav'; b.textContent = `${Core.t(f.cat)}: ${label(f.from)} → ${label(f.to)}`;
+      b.addEventListener('click', () => {
+        cat = f.cat; Core.store('cat', cat); renderUnits(); $('from').value = f.from; $('to').value = f.to; lastFrom = f.from;
+        renderTabs(); update();
+      });
+      const x = document.createElement('button');
+      x.textContent = '✕'; x.setAttribute('aria-label', Core.t('favRemove'));
+      x.addEventListener('click', () => { favs = favs.filter(k => k !== f.k); Core.store('favs', JSON.stringify(favs)); renderFavs(); });
+      li.appendChild(b); li.appendChild(x); ul.appendChild(li);
+    });
+  }
+  $('fav').addEventListener('click', () => {
+    if (!isPro) { $('proBox').scrollIntoView({ behavior: 'smooth' }); return; }
+    favs = Units.addFavorite(favs, cat, $('from').value, $('to').value);
+    Core.store('favs', JSON.stringify(favs)); renderFavs();
+  });
+
+  Core.init(DICT, () => { renderTabs(); update(); renderFavs(); });
   if (!Units.CATEGORIES[cat] || Units.CATEGORIES[cat].pro) cat = 'length';
-  renderTabs(); renderUnits(); update(); renderHistory();
+  renderTabs(); renderUnits(); update(); renderHistory(); renderFavs();
   $('value').addEventListener('input', update);
   $('from').addEventListener('change', () => {
     /* Number bases: keep the same number when the input base changes. */
@@ -131,6 +159,6 @@
     isPro = owned;
     const saved = Core.store('cat');
     if (owned && saved && Units.CATEGORIES[saved]) { cat = saved; renderUnits(); }
-    renderTabs(); renderHistory(); update();
+    renderTabs(); renderHistory(); renderFavs(); update();
   });
 })();

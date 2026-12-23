@@ -95,6 +95,24 @@
     <p class="muted" style="margin:0" data-i18n="prHint">If A gives B, then C gives X.</p>
   </section>
   <section class="card">
+    <h2 class="t" data-i18n="chnTitle">Successive changes</h2>
+    <div class="row">
+      <div class="n"><label for="chnS" data-i18n="chnStart">Start value</label><input id="chnS" inputmode="decimal" value="100"></div>
+      <div class="n" style="flex:2"><label for="chnL" data-i18n="chnList">Changes in % (separated by spaces)</label><input id="chnL" value="+10 -5 +3" autocomplete="off"></div>
+    </div>
+    <p class="big" id="chnOut" aria-live="polite"></p>
+    <p class="muted" id="chnSteps" style="margin:0"></p>
+  </section>
+  <section class="card">
+    <h2 class="t"><span data-i18n="shTitle">Share of total</span> <span class="pro-badge">PRO</span></h2>
+    <label for="shL" data-i18n="shList">Values (one per line)</label>
+    <textarea id="shL" rows="4" spellcheck="false">250
+120
+80</textarea>
+    <table class="cg" id="shTable"></table>
+    <p class="muted" id="shOut" style="margin:6px 0 0"></p>
+  </section>
+  <section class="card">
     <h2 class="t"><span data-i18n="vatTitle">VAT / sales tax</span> <span class="pro-badge">PRO</span></h2>
     <div class="row">
       <div class="n"><label for="vatX" data-i18n="amount">Amount</label><input id="vatX" inputmode="decimal" value="100"></div>
@@ -153,7 +171,7 @@
   </section>
   <section class="card pro-box hidden" id="proBox">
     <h2 class="t" style="margin-bottom:6px" data-i18n="proTitle">Pro version</h2>
-    <p class="muted" data-i18n="proPitch">VAT and sales tax, tip and bill split, margin and markup, compound growth, average yearly growth (CAGR) and a history with CSV export.</p>
+    <p class="muted" data-i18n="proPitch">VAT and sales tax, tip and bill split, margin and markup, compound growth, average yearly growth (CAGR), share of total and a history with CSV export.</p>
     <button class="primary" id="proBuy" data-i18n="proBuy">Unlock Pro</button>
     <p class="muted" id="proStatus"></p>
   </section>

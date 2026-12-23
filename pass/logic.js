@@ -83,6 +83,64 @@
     if (/^(.)\1+$/.test(pw) || /(1234|abcd|qwer|password|parola|пароль)/i.test(pw)) b = Math.min(b, 20);
     return Math.round(b);
   }
+  /* Free 1.3: plain-language reasons why a password is easy to guess. Returns warning codes. */
+  const KEYROWS = ['qwertyuiop', 'asdfghjkl', 'zxcvbnm', 'йцукенгшщзхъ', 'фывапролджэ', 'ячсмитьбю', '1234567890'];
+  const COMMON = ['password', 'parola', 'пароль', 'admin', 'letmein', 'welcome', 'iloveyou', 'monkey', 'dragon', 'master', 'secret', 'login', 'qwerty', 'abc123', 'sunshine', 'princess', 'football', 'baseball', 'superman', 'batman', 'test', 'user', 'iubire', 'любовь'];
+  function hasRun(lower, n) {
+    for (let i = 0; i + n <= lower.length; i++) {
+      let up = true, down = true;
+      for (let j = 1; j < n; j++) {
+        const d = lower.charCodeAt(i + j) - lower.charCodeAt(i + j - 1);
+        if (d !== 1) up = false; if (d !== -1) down = false;
+      }
+      if (up || down) return true;
+    }
+    return false;
+  }
+  function weaknesses(pw) {
+    pw = String(pw); const out = [];
+    if (!pw) return out;
+    const lower = pw.toLowerCase(), len = [...pw].length;
+    if (len < 10) out.push('short');
+    if (/^\d+$/.test(pw)) out.push('onlyDigits');
+    else if (/^[a-zA-Z\u0400-\u04ff]+$/.test(pw)) out.push('onlyLetters');
+    if (/(.)\1\1/.test(pw)) out.push('repeat');
+    if (hasRun(lower, 4)) out.push('sequence');
+    if (KEYROWS.some(r => { for (let i = 0; i + 4 <= r.length; i++) { const c = r.slice(i, i + 4); if (lower.includes(c) || lower.includes([...c].reverse().join(''))) return true; } return false; })) out.push('keyboard');
+    if (/(19[4-9]\d|20[0-4]\d)/.test(pw) || /\b\d{1,2}[./-]\d{1,2}[./-]\d{2,4}\b/.test(pw)) out.push('year');
+    const plain = lower.replace(/[@4]/g, 'a').replace(/3/g, 'e').replace(/[1!]/g, 'i').replace(/0/g, 'o').replace(/[5$]/g, 's');
+    if (COMMON.some(w => plain.includes(w))) out.push('common');
+    return out;
+  }
+  /* Pro 1.3: generate from a pattern. L = A–Z, l = a–z, d = digit, s = symbol, a = any letter, x = any allowed character,
+     \ escapes the next character, everything else is copied as is. Respects noSimilar / exclude / symbolSet. */
+  function patternPools(o) {
+    const q = Object.assign({}, o);
+    const one = k => poolFor(k, q);
+    const letters = one('lower') + one('upper');
+    const any = letters + one('digits') + one('symbols');
+    return { L: one('upper'), l: one('lower'), d: one('digits'), s: one('symbols'), a: letters, x: any };
+  }
+  function patternTokens(pat) {
+    const t = []; const ch = [...String(pat || '')];
+    for (let i = 0; i < ch.length && t.length < 128; i++) {
+      if (ch[i] === '\\' && i + 1 < ch.length) { t.push({ lit: ch[++i] }); continue; }
+      t.push('Lldsax'.includes(ch[i]) ? { cls: ch[i] } : { lit: ch[i] });
+    }
+    return t;
+  }
+  function fromPattern(pat, o, rng) {
+    const P = patternPools(o || {});
+    return patternTokens(pat).map(x => {
+      if (x.lit != null) return x.lit;
+      if (!P[x.cls]) throw new Error('empty pool');
+      return pick(P[x.cls], rng);
+    }).join('');
+  }
+  function patternBits(pat, o) {
+    const P = patternPools(o || {});
+    return Math.round(patternTokens(pat).reduce((b, x) => b + (x.cls && P[x.cls].length > 1 ? Math.log2(P[x.cls].length) : 0), 0));
+  }
   function level(b) { return b < 40 ? 'weak' : b < 60 ? 'fair' : b < 80 ? 'strong' : 'veryStrong'; }
 
   /* ---- Pro ---- */
@@ -121,7 +179,7 @@
   }
   function bulk(kind, o, count, rng) {
     const n = Math.max(1, Math.min(500, count | 0 || 10)), out = [];
-    for (let i = 0; i < n; i++) out.push(kind === 'phrase' ? passphrase(o, rng) : kind === 'pin' ? pin(o.length, rng) : kind === 'pron' ? pronounceable(o.length, rng) : generate(o, rng));
+    for (let i = 0; i < n; i++) out.push(kind === 'phrase' ? passphrase(o, rng) : kind === 'pin' ? pin(o.length, rng) : kind === 'pron' ? pronounceable(o.length, rng) : kind === 'pattern' ? fromPattern(o.pattern, o, rng) : generate(o, rng));
     return out;
   }
   /* CSV with formula-injection guard (cells starting with = + - @ get a leading apostrophe). */
@@ -132,7 +190,7 @@
     }).join('\r\n') + '\r\n';
   }
 
-  const api = { SETS, cleanSymbols, genBits, generate, poolSize, bits, estimate, level, passphrase, passphraseBits, pin, pronounceable, bulk, toCsv, WORDS, randInt };
+  const api = { weaknesses, fromPattern, patternBits, patternTokens, SETS, cleanSymbols, genBits, generate, poolSize, bits, estimate, level, passphrase, passphraseBits, pin, pronounceable, bulk, toCsv, WORDS, randInt };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else global.PassGen = api;
 })(typeof window !== 'undefined' ? window : globalThis);
