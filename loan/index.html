@@ -70,7 +70,9 @@
       <div><span data-i18n="totInt">Total interest</span><b id="totInt"></b></div>
       <div><span data-i18n="totPaid">Total paid</span><b id="totPaid"></b></div>
       <div><span data-i18n="termLbl">Term</span><b id="termOut"></b></div>
+      <div><span data-i18n="earLbl">Effective yearly rate</span><b id="earOut"></b></div>
     </div>
+    <p class="muted" id="earNote" style="margin:6px 0 0"></p>
   </section>
   <section class="card">
     <h2 class="t" data-i18n="solveTitle">Payment ↔ term</h2>
@@ -121,6 +123,16 @@
     <p id="rcOut" aria-live="polite" style="margin:10px 0 0"></p>
   </section>
   <section class="card">
+    <h2 class="t"><span data-i18n="rfTitle">Refinancing</span> <span class="pro-badge">PRO</span></h2>
+    <div class="row">
+      <div class="n"><label for="rfMonth" data-i18n="rfMonth">After payment no.</label><input id="rfMonth" type="number" min="1" placeholder="60"></div>
+      <div class="n"><label for="rfRate" data-i18n="rfRate">New rate, % per year</label><input id="rfRate" inputmode="decimal" placeholder="5"></div>
+      <div class="n"><label for="rfTerm" data-i18n="rfTerm">New term, months (empty = months left)</label><input id="rfTerm" type="number" min="1"></div>
+      <div class="n"><label for="rfFee" data-i18n="rfFee">Refinancing costs</label><input id="rfFee" inputmode="decimal" placeholder="0"></div>
+    </div>
+    <div id="rfOut" aria-live="polite" style="margin:10px 0 0"></div>
+  </section>
+  <section class="card">
     <h2 class="t"><span data-i18n="schedTitle">Monthly payment schedule</span> <span class="pro-badge">PRO</span></h2>
     <p style="margin:0 0 8px"><button id="csv" data-i18n="csv">Save CSV</button></p>
     <div class="scroll tall"><table class="tb" id="schedTable"></table></div>
@@ -169,7 +181,7 @@
   </section>
   <section class="card pro-box hidden" id="proBox">
     <h2 class="t" style="margin-bottom:6px" data-i18n="proTitle">Pro version</h2>
-    <p class="muted" data-i18n="proPitch">Full monthly schedule with CSV export, amortization chart, extra payments, rate changes, comparing up to 3 offers and saved loans.</p>
+    <p class="muted" data-i18n="proPitch">Full monthly schedule with CSV export, amortization chart, extra payments, rate changes, refinancing, comparing up to 3 offers and saved loans.</p>
     <button class="primary" id="proBuy" data-i18n="proBuy">Unlock Pro</button>
     <p class="muted" id="proStatus"></p>
   </section>

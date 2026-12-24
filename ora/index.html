@@ -23,6 +23,9 @@
   .err .lbl { font-weight: 600; }
   .err .tools { display: flex; gap: 8px; margin-top: 6px; }
   .err .tools button { padding: 4px 10px; }
+  .err textarea.note { width: 100%; margin-top: 6px; min-height: 48px; }
+  .err .rel { margin: 6px 0 0; font-size: .85rem; }
+  .err .rel button { padding: 2px 8px; font-size: .85rem; }
   .locked { color: var(--muted); font-style: italic; }
   mark { background: color-mix(in srgb, var(--accent) 22%, transparent); color: inherit; border-radius: 3px; padding: 0 1px; }
   .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; align-items: center; }
@@ -56,7 +59,7 @@
   </section>
   <section class="card pro-box hidden" id="proBox">
     <h2 style="font-size:1rem;margin:0 0 6px" data-i18n="proTitle">Pro version</h2>
-    <p class="muted" data-i18n="proPitch">Causes and fixes for all 251 errors (207 more), favorites, copy as Markdown and copy all results as a Markdown table.</p>
+    <p class="muted" data-i18n="proPitch">Causes and fixes for all 251 errors (207 more), favorites, personal notes, copy as Markdown and copy all results as a Markdown table.</p>
     <button class="primary" id="proBuy" data-i18n="proBuy">Unlock Pro</button>
     <p class="muted" id="proStatus"></p>
   </section>

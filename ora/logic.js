@@ -69,7 +69,26 @@
     return ['| Code | Title | Cause | Fix |', '| --- | --- | --- | --- |']
       .concat(entries.map(e => `| ${c(e.code)} | ${c(e.title)} | ${c(e.cause)} | ${c(e.fix)} |`)).join('\n') + '\n';
   }
-  const OraLookup = { terms, highlight, addRecent, toMarkdownTable, codeOf, codesIn, search, toMarkdown, entry };
+  /* Free 1.3: related errors = most title words in common (ignoring short and very common words), then nearest code. */
+  const STOP = new Set(['with', 'from', 'that', 'this', 'than', 'into', 'does', 'have', 'when', 'name', 'must', 'more', 'only', 'invalid', 'error', 'cannot', 'not', 'the', 'for', 'and', 'too', 'was', 'are']);
+  function titleWords(t) { return new Set(norm(t).split(/[^a-z0-9_$#]+/).filter(w => w.length > 3 && !STOP.has(w))); }
+  function related(data, code, n) {
+    const all = data.map(entry), me = all.find(e => e.code === code);
+    if (!me) return [];
+    const mine = titleWords(me.title), num = +me.code.slice(4), pre = me.code.slice(0, 3);
+    return all.filter(e => e.code !== code).map(e => {
+      let sc = 0; for (const w of titleWords(e.title)) if (mine.has(w)) sc++;
+      return [sc, Math.abs(+e.code.slice(4) - num) + (e.code.startsWith(pre) ? 0 : 1e6), e];
+    }).filter(x => x[0] > 0).sort((a, b) => b[0] - a[0] || a[1] - b[1]).slice(0, n || 3).map(x => x[2].code);
+  }
+  /* Pro 1.3: personal notes { code: text }. Empty text removes the note; at most 2000 characters each. */
+  function setNote(notes, code, text) {
+    const o = Object.assign({}, notes), t = String(text || '').slice(0, 2000);
+    if (t.trim()) o[code] = t; else delete o[code];
+    return o;
+  }
+  function toMarkdownWithNote(e, note) { return toMarkdown(e) + (note && note.trim() ? `\nMy note: ${note.trim()}\n` : ''); }
+  const OraLookup = { related, setNote, toMarkdownWithNote, terms, highlight, addRecent, toMarkdownTable, codeOf, codesIn, search, toMarkdown, entry };
   if (typeof module !== 'undefined' && module.exports) module.exports = OraLookup;
   else global.OraLookup = OraLookup;
 })(typeof window !== 'undefined' ? window : globalThis);

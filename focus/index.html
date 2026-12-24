@@ -59,6 +59,7 @@
       <label style="display:flex;gap:8px;align-items:center;color:var(--text)"><input type="checkbox" id="sound" style="width:auto" checked> <span data-i18n="sound">Sound</span></label>
       <label style="display:flex;gap:8px;align-items:center;color:var(--text)"><input type="checkbox" id="autoStart" style="width:auto"> <span data-i18n="autoStart">Start next phase automatically</span></label>
     </div>
+    <p class="muted" style="text-align:center;margin:6px 0 0;font-size:.85rem" id="keysHint" data-i18n="keysHint">Keys: Space starts or pauses, R resets, S skips the phase.</p>
   </section>
   <section class="card">
     <h2 style="font-size:1rem;margin:0 0 8px" data-i18n="tasks">Tasks</h2>
@@ -94,11 +95,14 @@
   <section class="card">
     <h2 style="font-size:1rem;margin:0 0 8px"><span data-i18n="stats">Last 7 days</span> <span class="pro-badge">PRO</span></h2>
     <div class="bars" id="bars"></div>
+    <h3 style="font-size:.95rem;margin:10px 0 4px" data-i18n="sum30">Last 30 days</h3>
+    <p class="muted" id="sum" style="margin:0"></p>
+    <p class="muted" id="sumBest" style="margin:0"></p>
     <p><button id="csv" data-i18n="csv">Export CSV</button></p>
   </section>
   <section class="card pro-box hidden" id="proBox">
     <h2 style="font-size:1rem;margin:0 0 6px" data-i18n="proTitle">Pro version</h2>
-    <p class="muted" data-i18n="proPitch">Custom durations, ambient sounds while you focus, 7-day statistics and CSV export of statistics and tasks.</p>
+    <p class="muted" data-i18n="proPitch">Custom durations, ambient sounds while you focus, 7-day and 30-day statistics and CSV export of statistics and tasks.</p>
     <button class="primary" id="proBuy" data-i18n="proBuy">Unlock Pro</button>
     <p class="muted" id="proStatus"></p>
   </section>

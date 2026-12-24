@@ -50,6 +50,20 @@
     }
     return out;
   }
+  /* Pro 1.3: totals for the last n days: sessions, minutes, active days, average minutes per active day, best day. */
+  function summary(stats, today, n) {
+    const days = lastDays(stats, today, n);
+    const act = days.filter(d => d.sessions > 0);
+    const sessions = days.reduce((a, d) => a + d.sessions, 0), minutes = days.reduce((a, d) => a + d.minutes, 0);
+    const best = act.reduce((b, d) => (!b || d.minutes > b.minutes ? d : b), null);
+    return { sessions, minutes, activeDays: act.length, avg: act.length ? Math.round(minutes / act.length) : 0, best: best ? { day: best.day, minutes: best.minutes } : null };
+  }
+  /* Free 1.3: keyboard shortcuts. Returns the action for a key, or null (ignored while typing in a field). */
+  function shortcut(key, inField) {
+    if (inField) return null;
+    const k = String(key).toLowerCase();
+    return k === ' ' || k === 'spacebar' ? 'toggle' : k === 'r' ? 'reset' : k === 's' ? 'skip' : null;
+  }
   /* Daily goal in work sessions (free feature). */
   const GOAL_DEFAULT = 4, GOAL_LIMITS = [1, 16];
   function sanitizeGoal(g) {
@@ -123,7 +137,7 @@
     return out;
   }
 
-  const api = { TASK_MAX, TASK_LEN, addTask, toggleTask, removeTask, clearDone, creditTask, sanitizeTasks, tasksCSV, NOISES, fillNoise, DEFAULT_CFG, LIMITS, GOAL_DEFAULT, GOAL_LIMITS, sanitize, sanitizeGoal, streak, nextPhase, durationSec, fmt, dayKey, record, lastDays, toCSV };
+  const api = { summary, shortcut, TASK_MAX, TASK_LEN, addTask, toggleTask, removeTask, clearDone, creditTask, sanitizeTasks, tasksCSV, NOISES, fillNoise, DEFAULT_CFG, LIMITS, GOAL_DEFAULT, GOAL_LIMITS, sanitize, sanitizeGoal, streak, nextPhase, durationSec, fmt, dayKey, record, lastDays, toCSV };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else global.Focus = api;
 })(typeof window !== 'undefined' ? window : globalThis);
