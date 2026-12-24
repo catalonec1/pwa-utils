@@ -2,37 +2,37 @@
   'use strict';
   const SKU = 'pro';
   const DICT = {
-    ro: { appName: 'Calculator de credite', loanTitle: 'Credit', amount: 'Suma creditului', ratePct: 'Dobânda, % pe an', term: 'Termen', unit: 'Unitate', years: 'ani', months: 'luni', type: 'Rate', annuity: 'Egale (anuități)', linear: 'Descrescătoare (principal egal)', currency: 'Monedă (opțional)', curPh: '€, $, lei', totInt: 'Dobândă totală', totPaid: 'Total plătit', termLbl: 'Termen',
+    ro: { earLbl: 'Dobânda anuală efectivă', earNote: 'Dobânda din total: {p}%', rfTitle: 'Refinanțare', rfMonth: 'După rata nr.', rfRate: 'Dobânda nouă, % pe an', rfTerm: 'Termen nou, luni (gol = cât a rămas)', rfFee: 'Costuri de refinanțare', rfRes: 'Sold de refinanțat {b}. Rata lunară: {o} → {n}.', rfSave: 'Economisești {s} la dobândă după costuri; costurile se recuperează după {k}.', rfLose: 'Refinanțarea costă cu {s} mai mult decât creditul actual.', rfNone: 'Completează rata nr. și dobânda nouă.', appName: 'Calculator de credite', loanTitle: 'Credit', amount: 'Suma creditului', ratePct: 'Dobânda, % pe an', term: 'Termen', unit: 'Unitate', years: 'ani', months: 'luni', type: 'Rate', annuity: 'Egale (anuități)', linear: 'Descrescătoare (principal egal)', currency: 'Monedă (opțional)', curPh: '€, $, lei', totInt: 'Dobândă totală', totPaid: 'Total plătit', termLbl: 'Termen',
       solveTitle: 'Rată ↔ termen', solveMode: 'Află', solveTerm: 'termenul pentru o rată lunară', solveAmt: 'suma pentru o rată lunară', monthlyPay: 'Rata lunară', solveHint: 'Folosește suma, dobânda și termenul de mai sus (rate egale).', yearTitle: 'Rezumat pe ani',
       extraTitle: 'Plăți anticipate', recAmt: 'În plus în fiecare lună', fromMonth: 'Începând cu rata nr.', oneMonth: 'O singură dată: la rata nr.', oneAmt: 'Suma o singură dată', add: 'Adaugă', rcTitle: 'Schimbarea dobânzii (dobândă variabilă)', rcMonth: 'După rata nr.', rcRate: 'Dobânda nouă, % pe an', schedTitle: 'Graficul lunar de rambursare', csv: 'Salvează CSV',
       cmpTitle: 'Compară oferte', offerName: 'Numele ofertei', termYears: 'Termen, ani', fees: 'Comisioane inițiale', cmpHint: 'Folosește tipul de rate ales mai sus. Completează a treia ofertă doar dacă ai nevoie.', savedTitle: 'Credite salvate', saveName: 'Nume', saveNamePh: 'de ex. Apartament, mașină', save: 'Salvează creditul',
       affTitle: 'Cât pot împrumuta?', income: 'Venit net lunar', debts: 'Alte rate lunare la credite', share: 'Partea maximă din venit pentru rate, %', affHint: 'Folosește dobânda și termenul de mai sus (rate egale). Băncile aplică propriile reguli, deci este doar o estimare.', affRes: 'Rată de până la {p} pe lună · poți împrumuta aproximativ {x}', affNone: 'Celelalte rate folosesc deja toată partea din venit.', affEnter: 'Introdu venitul ca să vezi o estimare.',
       chartTitle: 'Graficul amortizării', chartHint: 'Bare: principalul și dobânda plătite în fiecare an. Linie: soldul rămas.', proOnly: 'Disponibil în Pro.',
-      proPitch: 'Graficul lunar complet cu export CSV, graficul amortizării, plăți anticipate, schimbarea dobânzii, comparația a până la 3 oferte și credite salvate.', disclaimer: 'Doar estimări, nu sunt sfaturi financiare. Ofertele reale pot diferi din cauza comisioanelor, asigurărilor, rotunjirilor și regulilor băncii.',
+      proPitch: 'Graficul lunar complet cu export CSV, graficul amortizării, plăți anticipate, schimbarea dobânzii, refinanțare, comparația a până la 3 oferte și credite salvate.', disclaimer: 'Doar estimări, nu sunt sfaturi financiare. Ofertele reale pot diferi din cauza comisioanelor, asigurărilor, rotunjirilor și regulilor băncii.',
       yearF: 'an|ani', monthF: 'lună|luni', payF: 'rată|rate', perMonth: '{x} pe lună', linNote: 'Prima rată {a}, ultima {b} (descrescătoare)', termRes: '{d} · {n}', invalid: 'Introdu o sumă > 0, dobânda ≥ 0 și un termen de cel mult 100 de ani.', solveTermRes: 'Achitat în {d} ({n})', solveAmtRes: 'Poți împrumuta până la {x}', tooLow: 'Rata nu acoperă nici dobânda lunară.',
       yrCol: 'An', paidCol: 'Plătit', princCol: 'Principal', intCol: 'Dobândă', extraCol: 'În plus', balCol: 'Sold', monthCol: 'Nr.', payCol: 'Rată', rateCol: 'Dobândă %', yearNote: 'Include plățile anticipate și schimbarea dobânzii.',
       extraRes: 'Economisești {s} la dobândă și termini cu {d} mai devreme ({n} mai puțin).', extraNone: 'Adaugă o plată lunară în plus sau una unică ca să vezi cât economisești.', oneItem: 'Rata nr. {m}: +{x}', remove: 'Șterge',
       rcRes: 'De la rata nr. {m}: {p} pe lună (acum {o}). Dobânda totală {s} cu {x}.', up: 'crește', down: 'scade', rcNone: 'Introdu luna și dobânda nouă ca să vezi efectul.',
       cmpPay: 'Rata lunară', cmpInt: 'Dobândă totală', cmpFee: 'Comisioane', cmpCost: 'Dobândă + comisioane', cmpEff: 'Rata anuală efectivă', cmpBest: 'Cea mai ieftină în total: {n}', emptySaved: 'Niciun credit salvat încă.', open: 'Deschide', del: 'Șterge', loanN: 'Credit {n}', bad: '—' },
-    en: { appName: 'Loan Calculator', loanTitle: 'Loan', amount: 'Loan amount', ratePct: 'Interest rate, % per year', term: 'Term', unit: 'Unit', years: 'years', months: 'months', type: 'Payments', annuity: 'Equal (annuity)', linear: 'Decreasing (equal principal)', currency: 'Currency (optional)', curPh: '€, $, lei', totInt: 'Total interest', totPaid: 'Total paid', termLbl: 'Term',
+    en: { earLbl: 'Effective yearly rate', earNote: 'Interest share of total paid: {p}%', rfTitle: 'Refinancing', rfMonth: 'After payment no.', rfRate: 'New rate, % per year', rfTerm: 'New term, months (empty = months left)', rfFee: 'Refinancing costs', rfRes: 'Balance to refinance {b}. Monthly payment: {o} → {n}.', rfSave: 'You save {s} in interest after costs; the costs are recovered after {k}.', rfLose: 'Refinancing costs {s} more than the current loan.', rfNone: 'Enter the payment no. and the new rate.', appName: 'Loan Calculator', loanTitle: 'Loan', amount: 'Loan amount', ratePct: 'Interest rate, % per year', term: 'Term', unit: 'Unit', years: 'years', months: 'months', type: 'Payments', annuity: 'Equal (annuity)', linear: 'Decreasing (equal principal)', currency: 'Currency (optional)', curPh: '€, $, lei', totInt: 'Total interest', totPaid: 'Total paid', termLbl: 'Term',
       solveTitle: 'Payment ↔ term', solveMode: 'Find', solveTerm: 'term for a monthly payment', solveAmt: 'loan amount for a monthly payment', monthlyPay: 'Monthly payment', solveHint: 'Uses the amount, rate and term above (equal payments).', yearTitle: 'Summary by year',
       extraTitle: 'Extra payments', recAmt: 'Extra every month', fromMonth: 'Starting with payment no.', oneMonth: 'One-off: at payment no.', oneAmt: 'One-off amount', add: 'Add', rcTitle: 'Rate change (variable rate)', rcMonth: 'After payment no.', rcRate: 'New rate, % per year', schedTitle: 'Monthly payment schedule', csv: 'Save CSV',
       cmpTitle: 'Compare offers', offerName: 'Offer name', termYears: 'Term, years', fees: 'Upfront fees', cmpHint: 'Uses the payment type chosen above. Fill the third offer only if you need it.', savedTitle: 'Saved loans', saveName: 'Name', saveNamePh: 'e.g. Apartment, car', save: 'Save current loan',
       affTitle: 'How much can I borrow?', income: 'Monthly net income', debts: 'Other loan payments per month', share: 'Max share of income for loans, %', affHint: 'Uses the rate and term above (equal payments). Lenders apply their own rules, so this is only an estimate.', affRes: 'Payment up to {p} a month · you could borrow about {x}', affNone: 'Your other payments already use the whole share of income.', affEnter: 'Enter your income to see an estimate.',
       chartTitle: 'Amortization chart', chartHint: 'Bars: principal and interest paid each year. Line: remaining balance.', proOnly: 'Available in Pro.',
-      proPitch: 'Full monthly schedule with CSV export, amortization chart, extra payments, rate changes, comparing up to 3 offers and saved loans.', disclaimer: 'Estimates only, not financial advice. Real offers can differ because of fees, insurance, rounding and lender rules.',
+      proPitch: 'Full monthly schedule with CSV export, amortization chart, extra payments, rate changes, refinancing, comparing up to 3 offers and saved loans.', disclaimer: 'Estimates only, not financial advice. Real offers can differ because of fees, insurance, rounding and lender rules.',
       yearF: 'year|years', monthF: 'month|months', payF: 'payment|payments', perMonth: '{x} a month', linNote: 'First payment {a}, last {b} (decreasing)', termRes: '{d} · {n}', invalid: 'Enter an amount > 0, a rate ≥ 0 and a term of up to 100 years.', solveTermRes: 'Repaid in {d} ({n})', solveAmtRes: 'You can borrow up to {x}', tooLow: 'The payment does not even cover the monthly interest.',
       yrCol: 'Year', paidCol: 'Paid', princCol: 'Principal', intCol: 'Interest', extraCol: 'Extra', balCol: 'Balance', monthCol: 'No.', payCol: 'Payment', rateCol: 'Rate %', yearNote: 'Includes your extra payments and the rate change.',
       extraRes: 'You save {s} in interest and finish {d} earlier ({n} fewer).', extraNone: 'Add a monthly extra or a one-off payment to see how much you save.', oneItem: 'Payment no. {m}: +{x}', remove: 'Remove',
       rcRes: 'From payment no. {m}: {p} a month (now {o}). Total interest {s} by {x}.', up: 'grows', down: 'drops', rcNone: 'Enter the month and the new rate to see the effect.',
       cmpPay: 'Monthly payment', cmpInt: 'Total interest', cmpFee: 'Fees', cmpCost: 'Interest + fees', cmpEff: 'Effective annual rate', cmpBest: 'Cheapest overall: {n}', emptySaved: 'No saved loans yet.', open: 'Open', del: 'Delete', loanN: 'Loan {n}', bad: '—' },
-    ru: { appName: 'Кредитный калькулятор', loanTitle: 'Кредит', amount: 'Сумма кредита', ratePct: 'Ставка, % годовых', term: 'Срок', unit: 'Единица', years: 'лет', months: 'месяцев', type: 'Платежи', annuity: 'Равные', linear: 'Убывающие', currency: 'Валюта (необязательно)', curPh: '€, $, ₽', totInt: 'Всего процентов', totPaid: 'Всего выплат', termLbl: 'Срок',
+    ru: { earLbl: 'Эффективная годовая ставка', earNote: 'Доля процентов в общей сумме: {p}%', rfTitle: 'Рефинансирование', rfMonth: 'После платежа №', rfRate: 'Новая ставка, % годовых', rfTerm: 'Новый срок, мес. (пусто = оставшийся)', rfFee: 'Расходы на рефинансирование', rfRes: 'Остаток для рефинансирования {b}. Ежемесячный платёж: {o} → {n}.', rfSave: 'Экономия на процентах после расходов: {s}; расходы окупаются через {k}.', rfLose: 'Рефинансирование обойдётся на {s} дороже текущего кредита.', rfNone: 'Укажите номер платежа и новую ставку.', appName: 'Кредитный калькулятор', loanTitle: 'Кредит', amount: 'Сумма кредита', ratePct: 'Ставка, % годовых', term: 'Срок', unit: 'Единица', years: 'лет', months: 'месяцев', type: 'Платежи', annuity: 'Равные', linear: 'Убывающие', currency: 'Валюта (необязательно)', curPh: '€, $, ₽', totInt: 'Всего процентов', totPaid: 'Всего выплат', termLbl: 'Срок',
       solveTitle: 'Платёж ↔ срок', solveMode: 'Найти', solveTerm: 'срок для ежемесячного платежа', solveAmt: 'сумму для ежемесячного платежа', monthlyPay: 'Ежемесячный платёж', solveHint: 'Используются сумма, ставка и срок выше (равные платежи).', yearTitle: 'Итоги по годам',
       extraTitle: 'Досрочные платежи', recAmt: 'Дополнительно каждый месяц', fromMonth: 'Начиная с платежа №', oneMonth: 'Разово: в платёж №', oneAmt: 'Разовая сумма', add: 'Добавить', rcTitle: 'Изменение ставки (плавающая ставка)', rcMonth: 'После платежа №', rcRate: 'Новая ставка, % годовых', schedTitle: 'Помесячный график платежей', csv: 'Сохранить CSV',
       cmpTitle: 'Сравнение предложений', offerName: 'Название', termYears: 'Срок, лет', fees: 'Разовые комиссии', cmpHint: 'Используется тип платежей, выбранный выше. Третье предложение заполняйте только при необходимости.', savedTitle: 'Сохранённые кредиты', saveName: 'Название', saveNamePh: 'напр. Квартира, машина', save: 'Сохранить кредит',
       affTitle: 'Сколько можно занять?', income: 'Чистый доход в месяц', debts: 'Другие платежи по кредитам в месяц', share: 'Максимальная доля дохода на кредиты, %', affHint: 'Используются ставка и срок выше (равные платежи). У банков свои правила, поэтому это лишь оценка.', affRes: 'Платёж до {p} в месяц · можно занять примерно {x}', affNone: 'Другие платежи уже занимают всю долю дохода.', affEnter: 'Введите доход, чтобы увидеть оценку.',
       chartTitle: 'График погашения', chartHint: 'Столбцы: основной долг и проценты за каждый год. Линия: остаток долга.', proOnly: 'Доступно в Pro.',
-      proPitch: 'Полный помесячный график с экспортом CSV, график погашения, досрочные платежи, изменение ставки, сравнение до 3 предложений и сохранённые кредиты.', disclaimer: 'Только оценка, не финансовая консультация. Реальные условия могут отличаться из-за комиссий, страховок, округлений и правил банка.',
+      proPitch: 'Полный помесячный график с экспортом CSV, график погашения, досрочные платежи, изменение ставки, рефинансирование, сравнение до 3 предложений и сохранённые кредиты.', disclaimer: 'Только оценка, не финансовая консультация. Реальные условия могут отличаться из-за комиссий, страховок, округлений и правил банка.',
       yearF: 'год|года|лет', monthF: 'месяц|месяца|месяцев', payF: 'платёж|платежа|платежей', perMonth: '{x} в месяц', linNote: 'Первый платёж {a}, последний {b} (убывающие)', termRes: '{d} · {n}', invalid: 'Введите сумму > 0, ставку ≥ 0 и срок не более 100 лет.', solveTermRes: 'Погашение за {d} ({n})', solveAmtRes: 'Можно занять до {x}', tooLow: 'Платёж не покрывает даже ежемесячные проценты.',
       yrCol: 'Год', paidCol: 'Выплачено', princCol: 'Основной долг', intCol: 'Проценты', extraCol: 'Досрочно', balCol: 'Остаток', monthCol: '№', payCol: 'Платёж', rateCol: 'Ставка %', yearNote: 'С учётом досрочных платежей и изменения ставки.',
       extraRes: 'Экономия на процентах {s}, кредит закрыт на {d} раньше (на {n} меньше).', extraNone: 'Добавьте ежемесячный или разовый досрочный платёж, чтобы увидеть экономию.', oneItem: 'Платёж № {m}: +{x}', remove: 'Удалить',
@@ -42,7 +42,7 @@
   const L = LoanCalc;
   const $ = id => document.getElementById(id);
   const v = id => L.num($(id).value);
-  const FIELDS = ['amt', 'rate', 'term', 'termUnit', 'type', 'cur', 'solveMode', 'solvePay', 'recAmt', 'recFrom', 'rcMonth', 'rcRate', 'income', 'debts', 'share'];
+  const FIELDS = ['amt', 'rate', 'term', 'termUnit', 'type', 'cur', 'solveMode', 'solvePay', 'recAmt', 'recFrom', 'rcMonth', 'rcRate', 'income', 'debts', 'share', 'rfMonth', 'rfRate', 'rfTerm', 'rfFee'];
   const OFFER = ['cName', 'cAmt', 'cRate', 'cYears', 'cFee'];
   let isPro = false, ones = [], saved = [], full = null;
   const load = (k, d) => { try { return JSON.parse(Core.store(k) || '') || d; } catch (e) { return d; } };
@@ -108,7 +108,7 @@
     full = null;
     if (!s) {
       $('payOut').textContent = Core.t('invalid');
-      ['payNote', 'totInt', 'totPaid', 'termOut', 'extraOut', 'rcOut'].forEach(id => { $(id).textContent = ''; });
+      ['payNote', 'totInt', 'totPaid', 'termOut', 'earOut', 'earNote', 'extraOut', 'rcOut'].forEach(id => { $(id).textContent = ''; });
       ['yearTable', 'schedTable'].forEach(id => { $(id).textContent = ''; });
       $('yearNote').textContent = '';
       solve(); afford(); drawChart(null); return;
@@ -119,6 +119,8 @@
     $('totInt').textContent = money(s.totalInterest);
     $('totPaid').textContent = money(s.totalPaid);
     $('termOut').textContent = Core.t('termRes', { d: dur(s.months), n: plural(s.months, 'payF') });
+    $('earOut').textContent = f(L.annualEffective(b.rate), 2) + '%';
+    $('earNote').textContent = s.totalPaid > 0 ? Core.t('earNote', { p: f(s.totalInterest / s.totalPaid * 100, 1) }) : '';
     solve(); afford();
 
     let shown = s, note = '';
@@ -246,10 +248,24 @@
       li.append(sp, op, del); ul.append(li);
     });
   }
-  function all() { main(); renderOnes(); compare(); renderSaved(); }
+  function refi() {
+    const out = $('rfOut'); out.textContent = '';
+    if (!isPro) return;
+    const m = v('rfMonth'), r = v('rfRate');
+    if (!Number.isFinite(m) || !Number.isFinite(r)) { out.textContent = Core.t('rfNone'); return; }
+    const t = v('rfTerm'), x = L.refinance(base(), { month: m, rate: r, months: Number.isFinite(t) ? t : 0, fee: v('rfFee') });
+    if (!x) { out.textContent = Core.t('bad'); return; }
+    const p1 = document.createElement('p'); p1.style.margin = '0';
+    p1.textContent = Core.t('rfRes', { b: money(x.balance), o: money(x.oldPayment), n: money(x.newPayment) });
+    const p2 = document.createElement('p'); p2.style.margin = '4px 0 0';
+    if (x.saving > 0) { p2.className = 'good'; p2.textContent = Core.t('rfSave', { s: money(x.saving), k: x.breakEven ? plural(x.breakEven, 'payF') : '—' }); }
+    else p2.textContent = Core.t('rfLose', { s: money(Math.abs(x.saving)) });
+    out.append(p1, p2);
+  }
+  function all() { main(); refi(); renderOnes(); compare(); renderSaved(); }
   function changed() { persist(); all(); }
   function lockPro() {
-    ['recAmt', 'recFrom', 'oneMonth', 'oneAmt', 'oneAdd', 'rcMonth', 'rcRate', 'csv', 'saveName', 'saveBtn'].concat(...[1, 2, 3].map(i => OFFER.map(k => k + i)))
+    ['recAmt', 'recFrom', 'oneMonth', 'oneAmt', 'oneAdd', 'rcMonth', 'rcRate', 'rfMonth', 'rfRate', 'rfTerm', 'rfFee', 'csv', 'saveName', 'saveBtn'].concat(...[1, 2, 3].map(i => OFFER.map(k => k + i)))
       .forEach(id => { $(id).disabled = !isPro; });
     all();
   }

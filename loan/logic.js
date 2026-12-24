@@ -103,6 +103,30 @@
     return out;
   }
 
+  /* Free 1.2: nominal yearly rate compounded monthly → effective yearly rate, percent (4 decimals). */
+  function annualEffective(rate) { return rate >= 0 && rate < 1000 ? Math.round((Math.pow(1 + rate / 1200, 12) - 1) * 1e6) / 1e4 : NaN; }
+  /* Pro 1.2: refinancing after payment no. `month`: the balance left is repaid at a new rate over `months` (default: the
+     months left), plus an upfront fee. Returns old vs new monthly payment, interest left on both, net saving and the
+     break-even payment (when the interest saved covers the fee), or null when the inputs make no sense. */
+  function refinance(o, r) {
+    const s = schedule(o);
+    if (!s || !r) return null;
+    const m = Math.floor(r.month), fee = r.fee > 0 ? +r.fee : 0;
+    if (!(m >= 1 && m < s.months)) return null;
+    const bal = s.rows[m - 1].balance, left = s.rows.slice(m);
+    const months = r.months >= 1 ? Math.floor(r.months) : left.length;
+    const ns = schedule({ principal: bal, rate: r.rate, months, type: o.type });
+    if (!ns) return null;
+    const oldInt = c2(left.reduce((a, x) => a + x.interest, 0));
+    let cumOld = 0, cumNew = 0, breakEven = fee === 0 ? 0 : null;
+    for (let i = 0; i < Math.max(left.length, ns.rows.length) && breakEven === null; i++) {
+      cumOld += left[i] ? left[i].interest : 0; cumNew += ns.rows[i] ? ns.rows[i].interest : 0;
+      if (cumOld - cumNew >= fee) breakEven = i + 1;
+    }
+    return { balance: bal, oldPayment: left[0].payment, newPayment: ns.rows[0].payment, oldMonths: left.length, newMonths: ns.months,
+      oldInterest: oldInt, newInterest: ns.totalInterest, fee, saving: c2(oldInt - ns.totalInterest - fee), breakEven };
+  }
+
   /* effective annual rate (incl. upfront fees), from the actual cash flows; percent */
   function effectiveRate(principal, fee, rows) {
     const net = principal - (fee || 0);
@@ -139,7 +163,7 @@
     return head + rows.map(r => [r.month, r.rate, r.payment.toFixed(2), r.interest.toFixed(2), r.principal.toFixed(2), r.extra.toFixed(2), r.balance.toFixed(2)].map(cell).join(',')).join('\r\n') + (rows.length ? '\r\n' : '');
   }
 
-  const LoanCalc = { MAX_MONTHS, c2, num, payment, termFor, principalFor, affordable, chartModel, schedule, yearly, effectiveRate, compare, toCsv };
+  const LoanCalc = { annualEffective, refinance, MAX_MONTHS, c2, num, payment, termFor, principalFor, affordable, chartModel, schedule, yearly, effectiveRate, compare, toCsv };
   if (typeof module !== 'undefined' && module.exports) module.exports = LoanCalc;
   else global.LoanCalc = LoanCalc;
 })(typeof window !== 'undefined' ? window : globalThis);

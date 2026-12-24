@@ -2,9 +2,9 @@
   'use strict';
   const SKU = 'pro';
   const DICT = {
-    ro: { appName: 'Ajutor erori ORA', qLabel: 'Cod de eroare, cuvinte sau un mesaj de eroare lipit', qPh: 'ORA-00942, 942, deadlock sau lipește: ORA-06512: at line 5 ...', favTitle: 'Favorite', proPitch: 'Cauze și soluții pentru toate cele 251 de erori (încă 207), favorite, copiere ca Markdown și copierea tuturor rezultatelor ca tabel Markdown.', recent: 'Recente:', clearRecent: 'Golește', copyTable: 'Copiază rezultatele ca tabel Markdown', note: 'Explicațiile sunt în engleză. Unealtă independentă, fără legătură cu Oracle.', cause: 'Cauza:', fix: 'Soluția:', proOnly: 'Cauza și soluția pentru această eroare sunt în Pro.', fav: '☆ Favorit', unfav: '★ Scoate', copyMd: 'Copiază Markdown', copied: 'Copiat', nRes: '{n} rezultate', none: 'Nu am găsit nimic. Încearcă un cod (942) sau alt cuvânt.', popular: 'Erori frecvente (gratuite):', noFav: 'Apasă ☆ la o eroare ca s-o păstrezi aici.', notListed: '{c} nu este încă în catalog.' },
-    en: { appName: 'ORA Error Helper', qLabel: 'Error code, words, or a pasted error stack', qPh: 'ORA-00942, 942, deadlock, or paste: ORA-06512: at line 5 ...', favTitle: 'Favorites', proPitch: 'Causes and fixes for all 251 errors (207 more), favorites, copy as Markdown and copy all results as a Markdown table.', recent: 'Recent:', clearRecent: 'Clear', copyTable: 'Copy results as Markdown table', note: 'Explanations are in English. Independent tool, not affiliated with Oracle.', cause: 'Cause:', fix: 'Fix:', proOnly: 'The cause and fix for this error are in Pro.', fav: '☆ Favorite', unfav: '★ Remove', copyMd: 'Copy Markdown', copied: 'Copied', nRes: '{n} results', none: 'Nothing found. Try a code (942) or another word.', popular: 'Common errors (free):', noFav: 'Press ☆ on an error to keep it here.', notListed: '{c} is not in the catalog yet.' },
-    ru: { appName: 'Справочник ошибок ORA', qLabel: 'Код ошибки, слова или вставленный текст ошибки', qPh: 'ORA-00942, 942, deadlock или вставьте: ORA-06512: at line 5 ...', favTitle: 'Избранное', proPitch: 'Причины и решения для всех 251 ошибок (ещё 207), избранное, копирование в Markdown и копирование всех результатов таблицей Markdown.', recent: 'Недавние:', clearRecent: 'Очистить', copyTable: 'Копировать результаты таблицей Markdown', note: 'Пояснения на английском. Независимый инструмент, не связан с Oracle.', cause: 'Причина:', fix: 'Решение:', proOnly: 'Причина и решение для этой ошибки — в Pro.', fav: '☆ В избранное', unfav: '★ Убрать', copyMd: 'Копировать Markdown', copied: 'Скопировано', nRes: 'Найдено: {n}', none: 'Ничего не найдено. Попробуйте код (942) или другое слово.', popular: 'Частые ошибки (бесплатно):', noFav: 'Нажмите ☆ у ошибки, чтобы сохранить её здесь.', notListed: '{c} пока нет в каталоге.' }
+    ro: { related: 'Erori înrudite:', note: 'Notiță', notePh: 'Notița ta despre această eroare (rămâne pe dispozitiv)', appName: 'Ajutor erori ORA', qLabel: 'Cod de eroare, cuvinte sau un mesaj de eroare lipit', qPh: 'ORA-00942, 942, deadlock sau lipește: ORA-06512: at line 5 ...', favTitle: 'Favorite', proPitch: 'Cauze și soluții pentru toate cele 251 de erori (încă 207), favorite, notițe personale, copiere ca Markdown și copierea tuturor rezultatelor ca tabel Markdown.', recent: 'Recente:', clearRecent: 'Golește', copyTable: 'Copiază rezultatele ca tabel Markdown', note: 'Explicațiile sunt în engleză. Unealtă independentă, fără legătură cu Oracle.', cause: 'Cauza:', fix: 'Soluția:', proOnly: 'Cauza și soluția pentru această eroare sunt în Pro.', fav: '☆ Favorit', unfav: '★ Scoate', copyMd: 'Copiază Markdown', copied: 'Copiat', nRes: '{n} rezultate', none: 'Nu am găsit nimic. Încearcă un cod (942) sau alt cuvânt.', popular: 'Erori frecvente (gratuite):', noFav: 'Apasă ☆ la o eroare ca s-o păstrezi aici.', notListed: '{c} nu este încă în catalog.' },
+    en: { related: 'Related errors:', note: 'Note', notePh: 'Your note about this error (stays on this device)', appName: 'ORA Error Helper', qLabel: 'Error code, words, or a pasted error stack', qPh: 'ORA-00942, 942, deadlock, or paste: ORA-06512: at line 5 ...', favTitle: 'Favorites', proPitch: 'Causes and fixes for all 251 errors (207 more), favorites, personal notes, copy as Markdown and copy all results as a Markdown table.', recent: 'Recent:', clearRecent: 'Clear', copyTable: 'Copy results as Markdown table', note: 'Explanations are in English. Independent tool, not affiliated with Oracle.', cause: 'Cause:', fix: 'Fix:', proOnly: 'The cause and fix for this error are in Pro.', fav: '☆ Favorite', unfav: '★ Remove', copyMd: 'Copy Markdown', copied: 'Copied', nRes: '{n} results', none: 'Nothing found. Try a code (942) or another word.', popular: 'Common errors (free):', noFav: 'Press ☆ on an error to keep it here.', notListed: '{c} is not in the catalog yet.' },
+    ru: { related: 'Похожие ошибки:', note: 'Заметка', notePh: 'Ваша заметка об этой ошибке (остаётся на устройстве)', appName: 'Справочник ошибок ORA', qLabel: 'Код ошибки, слова или вставленный текст ошибки', qPh: 'ORA-00942, 942, deadlock или вставьте: ORA-06512: at line 5 ...', favTitle: 'Избранное', proPitch: 'Причины и решения для всех 251 ошибок (ещё 207), избранное, личные заметки, копирование в Markdown и копирование всех результатов таблицей Markdown.', recent: 'Недавние:', clearRecent: 'Очистить', copyTable: 'Копировать результаты таблицей Markdown', note: 'Пояснения на английском. Независимый инструмент, не связан с Oracle.', cause: 'Причина:', fix: 'Решение:', proOnly: 'Причина и решение для этой ошибки — в Pro.', fav: '☆ В избранное', unfav: '★ Убрать', copyMd: 'Копировать Markdown', copied: 'Скопировано', nRes: 'Найдено: {n}', none: 'Ничего не найдено. Попробуйте код (942) или другое слово.', popular: 'Частые ошибки (бесплатно):', noFav: 'Нажмите ☆ у ошибки, чтобы сохранить её здесь.', notListed: '{c} пока нет в каталоге.' }
   };
   const L = OraLookup, DATA = ORA_DATA;
   const $ = id => document.getElementById(id);
@@ -30,6 +30,8 @@
     box.append(c);
   }
   try { favs = JSON.parse(Core.store('oraFavs') || '[]'); } catch (e) { favs = []; }
+  let notes = {}, openNote = null;
+  try { notes = JSON.parse(Core.store('oraNotes') || '{}') || {}; } catch (e) { notes = {}; }
 
   function card(e) {
     const d = document.createElement('div'); d.className = 'err';
@@ -50,9 +52,29 @@
     const cb = document.createElement('button');
     cb.textContent = Core.t('copyMd'); cb.disabled = !isPro;
     cb.addEventListener('click', async () => {
-      try { await navigator.clipboard.writeText(L.toMarkdown(e)); cb.textContent = Core.t('copied'); setTimeout(() => { cb.textContent = Core.t('copyMd'); }, 1200); } catch (err) { /* clipboard blocked */ }
+      try { await navigator.clipboard.writeText(L.toMarkdownWithNote(e, isPro ? notes[e.code] : '')); cb.textContent = Core.t('copied'); setTimeout(() => { cb.textContent = Core.t('copyMd'); }, 1200); } catch (err) { /* clipboard blocked */ }
     });
-    tools.append(fb, cb); d.append(tools);
+    const nb = document.createElement('button');
+    nb.textContent = Core.t('note') + (notes[e.code] ? ' ✎' : ''); nb.disabled = !isPro; nb.className = 'noteBtn';
+    nb.addEventListener('click', () => { openNote = openNote === e.code ? null : e.code; render(); });
+    tools.append(fb, cb, nb); d.append(tools);
+    if (isPro && (openNote === e.code || notes[e.code])) {
+      const ta = document.createElement('textarea'); ta.className = 'note'; ta.maxLength = 2000; ta.rows = 2;
+      ta.placeholder = Core.t('notePh'); ta.value = notes[e.code] || ''; ta.setAttribute('aria-label', Core.t('note') + ' ' + e.code);
+      ta.addEventListener('input', () => { notes = L.setNote(notes, e.code, ta.value); Core.store('oraNotes', JSON.stringify(notes)); });
+      d.append(ta);
+    }
+    const rel = L.related(DATA, e.code, 3);
+    if (rel.length) {
+      const r = document.createElement('p'); r.className = 'rel muted';
+      r.append(document.createTextNode(Core.t('related') + ' '));
+      for (const c of rel) {
+        const b = document.createElement('button'); b.textContent = c; b.className = 'relBtn';
+        b.addEventListener('click', () => { $('q').value = c; Core.store('oraQ', c); render(); window.scrollTo(0, 0); });
+        r.append(b, document.createTextNode(' '));
+      }
+      d.append(r);
+    }
     return d;
   }
   function render() {

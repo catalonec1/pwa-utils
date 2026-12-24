@@ -121,6 +121,18 @@ RO: Pro (cumpărare unică): durate proprii, zgomot ambiental în timpul concent
 RU: • Список задач: каждая завершённая сессия засчитывается текущей задаче; по желанию автоматический запуск следующего этапа
 RU: Pro (разовая покупка): свои длительности, фоновый шум во время фокуса, график за 7 дней и экспорт статистики и задач в CSV.
 
+**Update 1.3 — What's new:**
+EN: Free: keyboard shortcuts: Space starts or pauses, R resets, S skips the phase. Pro: 30-day summary with sessions, minutes, active days, average per active day and your best day.
+RO: Gratuit: scurtături de tastatură: Spațiu pornește sau oprește, R resetează, S sare etapa. Pro: rezumat pe 30 de zile cu sesiuni, minute, zile active, media pe zi activă și cea mai bună zi.
+RU: Бесплатно: горячие клавиши: Пробел — старт или пауза, R — сброс, S — пропустить этап. Pro: сводка за 30 дней: сессии, минуты, активные дни, среднее за активный день и лучший день.
+**Updated description lines (1.3):**
+EN: • Keyboard shortcuts: Space, R and S
+EN: Pro (one-time add-on): your own durations, ambient noise while you focus, a 7-day focus chart, a 30-day summary and CSV export of your statistics and tasks.
+RO: • Scurtături de tastatură: Spațiu, R și S
+RO: Pro (cumpărare unică): durate proprii, sunet ambiental în timpul concentrării, grafic pe 7 zile, rezumat pe 30 de zile și export CSV al statisticilor și sarcinilor.
+RU: • Горячие клавиши: Пробел, R и S
+RU: Pro (разовая покупка): свои длительности, фоновый шум во время фокуса, график за 7 дней, сводка за 30 дней и экспорт статистики и задач в CSV.
+
 ---
 
 ## 3. Stelar Text Toolbox (`text/`)
@@ -177,6 +189,18 @@ RO: • Păstrează sau elimină rândurile care conțin un cuvânt, adaugă pre
 RO: Pro (cumpărare unică): căutare și înlocuire cu regex și filtre de rânduri cu regex, compararea a două texte, Base64 (UTF-8), codare URL, formatare și compactare JSON, CSV ↔ JSON.
 RU: • Оставить или удалить строки со словом, префикс или суффикс к каждой строке
 RU: Pro (разовая покупка): поиск и замена по regex и фильтр строк по regex, сравнение двух текстов, Base64 (UTF-8), URL-кодирование, форматирование и сжатие JSON, CSV ↔ JSON.
+
+**Update 1.3 — What's new:**
+EN: Free: unwrap paragraphs (join the lines of each paragraph, keep paragraph breaks) and tOGGLE cASE. Pro: wrap lines at a width you choose (10 to 500 characters), keeping indentation.
+RO: Gratuit: unește rândurile din fiecare paragraf (paragrafele rămân separate) și iNVERSEAZĂ mAJUSCULELE. Pro: rupe rândurile la lățimea aleasă (10–500 de caractere), păstrând indentarea.
+RU: Бесплатно: склеивание строк внутри абзацев (абзацы сохраняются) и иНВЕРСИЯ рЕГИСТРА. Pro: перенос строк по заданной ширине (10–500 символов) с сохранением отступа.
+**Updated description lines (1.3):**
+EN: • Unwrap paragraphs and toggle case
+EN: Pro (one-time add-on): regex find and replace and regex line filters, wrap lines at a chosen width, compare two texts, Base64 encode/decode (UTF-8), URL encode/decode, JSON pretty-print and minify, CSV ↔ JSON.
+RO: • Unește rândurile din paragraf și inversează majusculele
+RO: Pro (cumpărare unică): căutare și înlocuire cu regex și filtre de rânduri cu regex, ruperea rândurilor la lățimea aleasă, compararea a două texte, Base64 (UTF-8), codare URL, JSON formatat și compact, CSV ↔ JSON.
+RU: • Склеивание строк абзаца и инверсия регистра
+RU: Pro (разовая покупка): поиск и замена по regex и фильтр строк по regex, перенос строк по заданной ширине, сравнение двух текстов, Base64 (UTF-8), URL-кодирование, форматирование и сжатие JSON, CSV ↔ JSON.
 
 ## 4. Stelar Password Generator (`pass/`)
 
@@ -413,6 +437,18 @@ RU: Pro (разовая покупка): причины и решения для
 
 **Pro add-on listing:** name „ORA Error Helper Pro”; EN: One-time purchase: causes and fixes for all 251 errors, favorites and copy as Markdown. RO: Cumpărare unică: cauze și soluții pentru toate cele 251 de erori, favorite și copiere ca Markdown. RU: Разовая покупка: причины и решения для всех 251 ошибок, избранное и копирование в Markdown.
 
+**Update 1.3 — What's new:**
+EN: Free: every error now shows up to 3 related errors (similar title words), one tap to open. Pro: write your own note on any error; it stays on your device and is added when you copy as Markdown.
+RO: Gratuit: fiecare eroare arată acum până la 3 erori înrudite (cuvinte asemănătoare în titlu), deschise dintr-o atingere. Pro: scrii o notiță proprie la orice eroare; rămâne pe dispozitiv și se adaugă când copiezi ca Markdown.
+RU: Бесплатно: у каждой ошибки теперь до 3 похожих ошибок (похожие слова в названии), открываются одним касанием. Pro: личная заметка к любой ошибке; хранится на устройстве и добавляется при копировании в Markdown.
+**Updated description lines (1.3):**
+EN: • Up to 3 related errors for each error, one tap away
+EN: Pro (one-time add-on): causes and fixes for all 251 errors, favorites, personal notes, copy as Markdown and copy all results as a Markdown table.
+RO: • Până la 3 erori înrudite pentru fiecare eroare, la o atingere
+RO: Pro (cumpărare unică): cauze și soluții pentru toate cele 251 de erori, favorite, notițe personale, copiere ca Markdown și copierea tuturor rezultatelor ca tabel Markdown.
+RU: • До 3 похожих ошибок для каждой ошибки, в одно касание
+RU: Pro (разовая покупка): причины и решения для всех 251 ошибок, избранное, личные заметки, копирование в Markdown и копирование всех результатов таблицей Markdown.
+
 ## 8. Stelar Loan Calculator (`loan/`)
 
 **EN — short description:** Loan and mortgage payments, total interest, term and yearly summary. Works offline.
@@ -469,6 +505,18 @@ RO: • Cât pot împrumuta: o estimare din venit, celelalte rate și partea din
 RO: Pro (cumpărare unică): graficul lunar complet cu export CSV, graficul amortizării pe ani, plăți anticipate (unice și lunare) cu dobânda economisită și termenul scurtat, schimbarea dobânzii după o lună aleasă, comparația a până la 3 oferte cu comisioane și credite salvate.
 RU: • Сколько можно занять: оценка по доходу, другим платежам по кредитам и допустимой доле дохода
 RU: Pro (разовая покупка): полный помесячный график с экспортом CSV, график погашения по годам, досрочные платежи (разовые и ежемесячные) с экономией на процентах и сокращением срока, изменение ставки после выбранного месяца, сравнение до 3 предложений с комиссиями и сохранённые кредиты.
+
+**Update 1.2 — What's new:**
+EN: Free: the effective yearly rate (the nominal rate compounded monthly) and the share of interest in the total you pay. Pro: refinancing: after a chosen payment, see the balance, the new monthly payment, the interest saved after costs and after how many payments the costs are recovered.
+RO: Gratuit: dobânda anuală efectivă (dobânda nominală capitalizată lunar) și cât din totalul plătit e dobândă. Pro: refinanțare: după rata aleasă vezi soldul, rata lunară nouă, dobânda economisită după costuri și după câte rate se recuperează costurile.
+RU: Бесплатно: эффективная годовая ставка (номинальная ставка с ежемесячной капитализацией) и доля процентов в общей сумме платежей. Pro: рефинансирование: после выбранного платежа — остаток, новый ежемесячный платёж, экономия на процентах после расходов и через сколько платежей расходы окупаются.
+**Updated description lines (1.2):**
+EN: • Effective yearly rate and the share of interest in the total paid
+EN: Pro (one-time add-on): full monthly payment schedule with CSV export, amortization chart by year, extra payments (one-off and monthly) with interest saved and shorter term, rate change after a chosen month, refinancing with break-even, comparing up to 3 offers including fees, and saved loans.
+RO: • Dobânda anuală efectivă și ponderea dobânzii în totalul plătit
+RO: Pro (cumpărare unică): graficul lunar complet cu export CSV, graficul amortizării pe ani, plăți anticipate (unice și lunare) cu dobânda economisită și termen mai scurt, schimbarea dobânzii după o lună aleasă, refinanțare cu pragul de recuperare, comparația a până la 3 oferte cu comisioane și credite salvate.
+RU: • Эффективная годовая ставка и доля процентов в общей сумме
+RU: Pro (разовая покупка): полный помесячный график с экспортом CSV, график погашения по годам, досрочные платежи (разовые и ежемесячные) с экономией и сокращением срока, изменение ставки после выбранного месяца, рефинансирование с точкой окупаемости, сравнение до 3 предложений с комиссиями и сохранённые кредиты.
 
 ## 8. Stelar Color Converter
 

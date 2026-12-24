@@ -39,6 +39,9 @@
       .replace(/&nbsp;/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&'),
     // v1.1: amestecă rândurile, sortează după lungime
     shuffleLines: (t, rnd = Math.random) => { const a = lines(t); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a.join('\n'); },
+    // v1.3: unește rândurile din paragraf (păstrează paragrafele) și inversează majusculele
+    unwrap: t => String(t).split(/\n\s*\n/).map(p => p.split(/\r\n|\r|\n/).map(l => l.trim()).filter(Boolean).join(' ')).filter(Boolean).join('\n\n'),
+    toggleCase: t => [...String(t)].map(c => { const u = c.toLocaleUpperCase(), l = c.toLocaleLowerCase(); return c === u ? l : u; }).join(''),
     sortLength: t => lines(t).map((l, i) => [l, i]).sort((a, b) => [...a[0]].length - [...b[0]].length || a[1] - b[1]).map(x => x[0]).join('\n')
   };
   const FREE = Object.keys(ops);
@@ -149,7 +152,23 @@
   }
   function diffText(a, b) { return diffLines(a, b).map(d => d.op + ' ' + d.line).join('\n'); }
 
-  const api = { stats, ops, FREE, pro, PRO: Object.keys(pro), regexReplace, parseCsv, filterLines, affixLines, diffLines, diffText };
+  /* Pro 1.3: hard-wraps every paragraph at `width` characters, breaking at spaces; words longer than the width stay whole.
+     Keeps existing line breaks and leading indentation. */
+  function wrapLines(t, width) {
+    const w = Math.max(10, Math.min(500, width | 0 || 80));
+    return lines(t).map(line => {
+      const ind = (/^[ \t]*/.exec(line) || [''])[0], words = line.slice(ind.length).split(/[ \t]+/).filter(Boolean);
+      if (!words.length) return line.trim() === '' ? '' : line;
+      const out = []; let cur = ind;
+      for (const word of words) {
+        if (cur.length > ind.length && [...cur].length + 1 + [...word].length > w) { out.push(cur); cur = ind + word; }
+        else cur += (cur.length > ind.length ? ' ' : '') + word;
+      }
+      out.push(cur);
+      return out.join('\n');
+    }).join('\n');
+  }
+  const api = { wrapLines, stats, ops, FREE, pro, PRO: Object.keys(pro), regexReplace, parseCsv, filterLines, affixLines, diffLines, diffText };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else global.TextTools = api;
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -1714,3 +1714,63 @@ test('dates 1.3: Easter dates and public holidays (Pro)', () => {
   assert.deepEqual(DC.publicHolidays('xx', 2026), []);
   assert.equal(DC.workdaysBetween(DC.parse('2026-04-09'), DC.parse('2026-04-14'), ro, true), 2);
 });
+
+/* ---- Lot 4b: Focus 1.3, Text 1.3, ORA 1.3, Loan 1.2 ---- */
+test('focus 1.3: keyboard shortcuts and 30-day summary (Pro)', () => {
+  assert.equal(F.shortcut(' ', false), 'toggle');
+  assert.equal(F.shortcut('R', false), 'reset');
+  assert.equal(F.shortcut('s', false), 'skip');
+  assert.equal(F.shortcut('s', true), null);
+  assert.equal(F.shortcut('x', false), null);
+  const now = new Date(2026, 11, 24, 10).getTime();
+  const k = d => F.dayKey(new Date(2026, 11, 24 - d, 12));
+  const stats = { [k(0)]: { sessions: 2, minutes: 50 }, [k(3)]: { sessions: 4, minutes: 100 }, [k(29)]: { sessions: 1, minutes: 25 }, [k(30)]: { sessions: 9, minutes: 225 } };
+  assert.deepEqual(F.summary(stats, now, 30), { sessions: 7, minutes: 175, activeDays: 3, avg: 58, best: { day: k(3), minutes: 100 } });
+  assert.deepEqual(F.summary({}, now, 30), { sessions: 0, minutes: 0, activeDays: 0, avg: 0, best: null });
+});
+
+test('text 1.3: unwrap, toggle case (free), wrap lines (Pro)', () => {
+  assert.equal(T.ops.unwrap('a\nb\n\n c\nd \n\n\n'), 'a b\n\nc d');
+  assert.equal(T.ops.toggleCase('Hello Șț Б'), 'hELLO șȚ б');
+  assert.ok(T.FREE.includes('unwrap') && T.FREE.includes('toggleCase'));
+  assert.equal(T.wrapLines('the quick brown fox jumps', 10), 'the quick\nbrown fox\njumps');
+  assert.equal(T.wrapLines('  indented text that wraps here', 14), '  indented\n  text that\n  wraps here');
+  assert.equal(T.wrapLines('supercalifragilistic word', 10), 'supercalifragilistic\nword');
+  assert.equal(T.wrapLines('a b\n\nc', 10), 'a b\n\nc');
+  assert.equal(T.wrapLines('x '.repeat(60).trim(), 0).split('\n')[0].length, 79);
+});
+
+test('ora 1.3: related errors (free) and notes (Pro)', () => {
+  const rel = OL.related(OD, 'ORA-00001', 3);
+  assert.equal(rel.length, 3);
+  assert.ok(rel.every(c => /^(ORA|PLS)-\d{5}$/.test(c) && c !== 'ORA-00001'));
+  assert.ok(OL.related(OD, 'PLS-00201', 3).every(c => c.startsWith('PLS-')));
+  assert.deepEqual(OL.related(OD, 'ORA-99999', 3), []);
+  let n = OL.setNote({}, 'ORA-00942', 'check synonyms');
+  assert.deepEqual(n, { 'ORA-00942': 'check synonyms' });
+  n = OL.setNote(n, 'ORA-00942', '  ');
+  assert.deepEqual(n, {});
+  assert.equal(OL.setNote({}, 'X', 'a'.repeat(3000)).X.length, 2000);
+  const e = OL.entry(OD.find(r => r[0] === 'ORA-00942'));
+  assert.match(OL.toMarkdownWithNote(e, 'mine'), /\nMy note: mine\n$/);
+  assert.equal(OL.toMarkdownWithNote(e, ''), OL.toMarkdown(e));
+});
+
+test('loan 1.2: effective yearly rate (free) and refinancing (Pro)', () => {
+  close(LN.annualEffective(6.5), 6.6972);
+  assert.equal(LN.annualEffective(0), 0);
+  assert.ok(Number.isNaN(LN.annualEffective(-1)));
+  const o = { principal: 200000, rate: 6.5, months: 300, type: 'annuity' };
+  const r = LN.refinance(o, { month: 60, rate: 5, fee: 2000 });
+  assert.equal(r.balance, LN.schedule(o).rows[59].balance);
+  assert.equal(r.oldMonths, 240); assert.equal(r.newMonths, 240);
+  assert.equal(r.newPayment, LN.payment(r.balance, 5, 240));
+  close(r.saving, r.oldInterest - r.newInterest - 2000, 1e-6);
+  assert.ok(r.saving > 30000 && r.breakEven > 0 && r.breakEven < 24);
+  const worse = LN.refinance(o, { month: 60, rate: 7 });
+  assert.ok(worse.saving < 0);
+  assert.equal(LN.refinance(o, { month: 60, rate: 5, months: 120 }).newMonths, 120);
+  assert.equal(LN.refinance(o, { month: 300, rate: 5 }), null);
+  assert.equal(LN.refinance(o, { month: 0, rate: 5 }), null);
+  assert.equal(LN.refinance(Object.assign({}, o, { principal: 0 }), { month: 5, rate: 5 }), null);
+});
