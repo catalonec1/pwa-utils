@@ -1774,3 +1774,75 @@ test('loan 1.2: effective yearly rate (free) and refinancing (Pro)', () => {
   assert.equal(LN.refinance(o, { month: 0, rate: 5 }), null);
   assert.equal(LN.refinance(Object.assign({}, o, { principal: 0 }), { month: 5, rate: 5 }), null);
 });
+
+/* ---- Lot 4c: Color, JSON, Picker, Regex 1.2 ---- */
+test('color 1.2: mixing (free) and contrast fix (Pro)', () => {
+  const p = CL.parse;
+  assert.equal(CL.toHex(CL.mixOklab(p('red'), p('blue'), 0)), '#ff0000');
+  assert.equal(CL.toHex(CL.mixOklab(p('red'), p('blue'), 100)), '#0000ff');
+  assert.equal(CL.toHex(CL.mixOklab(p('#000000'), p('#ffffff'), 50)), CL.toHex(CL.mixOklab(p('#ffffff'), p('#000000'), 50)));
+  assert.equal(CL.toHex(CL.mixOklab(p('red'), p('blue'), 250)), '#0000ff');
+  for (const [f, b] of [['#777777', '#ffffff'], ['#3d5afe', '#1e1e1e'], ['#ffcc00', '#ffffff']]) {
+    for (const t of [4.5, 7]) { const r = CL.fixContrast(p(f), p(b), t); assert.ok(r && CL.contrast(r.color, p(b)).ratio >= t, f + ' ' + t); }
+  }
+  const same = CL.fixContrast(p('#000000'), p('#ffffff'), 7);
+  assert.equal(same.changed, false);
+  assert.equal(CL.fixContrast(p('#808080'), p('#808080'), 7), null);
+  const y = CL.fixContrast(p('#ffcc00'), p('#ffffff'), 4.5);
+  assert.ok(Math.abs(CL.toOklch(y.color).h - CL.toOklch(p('#ffcc00')).h) < 8);
+});
+
+test('json 1.2: search (free) and JSON Schema (Pro)', () => {
+  const v = { users: [{ id: 1, name: 'Ana', email: 'ana@x.ro', tags: ['a'] }, { id: 2.5, name: 'Ion', city: null }], ok: true };
+  const r = JF.find(v, 'AN');
+  assert.deepEqual(r.hits.map(h => h.path), ['$.users[0].name', '$.users[0].email']);
+  assert.equal(JF.find(v, 'name').total, 2);
+  assert.ok(JF.find(v, 'name').hits.every(h => h.key));
+  assert.equal(JF.find(v, '').total, 0);
+  assert.equal(JF.find({ a: Array.from({ length: 300 }, () => 'x') }, 'x', 200).hits.length, 200);
+  const s = JSON.parse(JF.toJsonSchema(v));
+  assert.equal(s.$schema, 'https://json-schema.org/draft/2020-12/schema');
+  assert.deepEqual(s.required, ['users', 'ok']);
+  const it = s.properties.users.items;
+  assert.equal(it.properties.id.type, 'number');
+  assert.deepEqual(it.required, ['id', 'name']);
+  assert.equal(it.properties.tags.items.type, 'string');
+  assert.equal(JSON.parse(JF.toJsonSchema([1, 2])).items.type, 'integer');
+  assert.deepEqual(JSON.parse(JF.toJsonSchema({ a: [1, 'x', null] })).properties.a.items.type, ['integer', 'string', 'null']);
+});
+
+test('picker 1.2: playing cards (free) and Secret Santa (Pro)', () => {
+  const d = RP.newDeck();
+  assert.equal(d.length, 52); assert.equal(new Set(d).size, 52);
+  let r = RP.drawCards(null, 5);
+  assert.equal(r.cards.length, 5); assert.equal(r.left, 47);
+  const seen = new Set(r.cards);
+  r = RP.drawCards(r.deck, 47);
+  r.cards.forEach(c => seen.add(c));
+  assert.equal(seen.size, 52); assert.equal(r.left, 0);
+  r = RP.drawCards(r.deck, 2);
+  assert.equal(r.left, 50); assert.ok(r.reshuffled);
+  assert.ok(RP.isRed('Q♥') && !RP.isRed('10♣'));
+  for (let i = 0; i < 50; i++) {
+    const s = RP.secretSanta(['Ana', 'Ion', 'Maria', 'Dan', 'Eva'], 'Ana + Ion\nmaria + DAN');
+    assert.equal(s.length, 5);
+    assert.ok(s.every(([a, b]) => a !== b));
+    assert.equal(new Set(s.map(x => x[1])).size, 5);
+    assert.ok(!s.some(([a, b]) => (a === 'Ana' && b === 'Ion') || (a === 'Ion' && b === 'Ana') || (a === 'Maria' && b === 'Dan') || (a === 'Dan' && b === 'Maria')));
+  }
+  assert.equal(RP.secretSanta(['Ana', 'Ion'], 'Ana + Ion'), null);
+  assert.equal(RP.secretSanta(['Ana'], ''), null);
+});
+
+test('regex 1.2: escape literal (free) and split (Pro)', () => {
+  const s = 'a.b*c (1+2) [x] $5 ^ | \\ / {3} - é';
+  const e = RX.escapeLiteral(s);
+  assert.ok(new RegExp('^' + e + '$').test(s));
+  assert.ok(new RegExp('^' + e + '$', 'u').test(s));
+  assert.ok(!new RegExp('^' + RX.escapeLiteral('a.b') + '$').test('axb'));
+  const split = (p, f, t) => RX.splitByMatches(t, RX.findMatches(RX.compile(p, f).re, t).matches);
+  assert.deepEqual(split(',\\s*', 'g', 'a, b,,c'), 'a, b,,c'.split(/,\s*/));
+  assert.deepEqual(split('', 'g', 'abc'), ['a', 'b', 'c']);
+  assert.deepEqual(split('x', 'g', 'abc'), ['abc']);
+  assert.deepEqual(split(',', '', 'a,b,c'), ['a', 'b,c']);
+});

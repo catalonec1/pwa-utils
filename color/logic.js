@@ -180,6 +180,42 @@
     return 'linear-gradient(' + ang + 'deg, ' + stops + ')';
   }
 
+  /* ---- Free 1.2: amestec a două culori, în OKLab (w = 0..100, partea culorii a doua) ---- */
+  function mixOklab(a, b, w) {
+    const t = clamp(Number.isFinite(+w) ? +w : 50, 0, 100) / 100, A = toOklab(a), B = toOklab(b);
+    return fix(fromOklab({ L: A.L + (B.L - A.L) * t, a: A.a + (B.a - A.a) * t, b: A.b + (B.b - A.b) * t }));
+  }
+  /* ---- Pro 1.2: cea mai apropiată culoare de text care atinge contrastul cerut față de fundal.
+     Păstrează nuanța și croma (OKLCH) și schimbă doar luminozitatea, spre închis sau spre deschis, cât mai puțin. ---- */
+  function fixContrast(fg, bg, target) {
+    const t = target || 4.5;
+    if (contrast(fg, bg).ratio >= t) return { color: fix(fg), changed: false };
+    const o = toOklch(fg);
+    /* fromOklch taie la marginile sRGB; o culoare e în gamă dacă se întoarce la aceeași croma */
+    const inGamut = (L, C) => { const back = toOklab(fromOklch({ L, C, h: o.h })), want = { a: C * Math.cos(o.h * Math.PI / 180), b: C * Math.sin(o.h * Math.PI / 180) }; return Math.hypot(back.L - L, back.a - want.a, back.b - want.b) < 0.002; };
+    /* culoarea cu luminozitatea L și croma cea mai apropiată de cea inițială care încape în sRGB (nuanța rămâne) */
+    const at = L => {
+      if (inGamut(L, o.C)) return fix(fromOklch({ L, C: o.C, h: o.h }));
+      let lo = 0, hi = o.C;
+      for (let i = 0; i < 24; i++) { const mid = (lo + hi) / 2; if (inGamut(L, mid)) lo = mid; else hi = mid; }
+      return fix(fromOklch({ L, C: lo, h: o.h }));
+    };
+    const ok = L => contrast(at(L), bg).ratio >= t;
+    const best = [];
+    for (const end of [0, 1]) {
+      if (!ok(end)) continue;
+      let lo = o.L, hi = end;
+      for (let i = 0; i < 40; i++) { const mid = (lo + hi) / 2; if (ok(mid)) hi = mid; else lo = mid; }
+      /* rotunjit la HEX, culoarea trebuie să treacă în continuare: împinge puțin spre capăt dacă e nevoie */
+      let c = parse(toHex(at(hi)));
+      for (let k = 0; k < 60 && contrast(c, bg).ratio < t; k++) { hi += (end - o.L > 0 ? 1 : -1) * 0.002; hi = clamp(hi, 0, 1); c = parse(toHex(at(hi))); }
+      if (contrast(c, bg).ratio >= t) best.push({ c, d: Math.abs(hi - o.L) });
+    }
+    if (!best.length) return null;
+    best.sort((x, y) => x.d - y.d);
+    return { color: best[0].c, changed: toHex(best[0].c) !== toHex(fg) };
+  }
+
   /* ---- Pro: culoarea dintr-o imagine (media pe un pătrat de (2r+1)², ignoră pixelii transparenți) ---- */
   function sampleAt(data, w, h, x, y, r) {
     x = Math.floor(x); y = Math.floor(y); r = r == null ? 1 : r;
@@ -215,7 +251,7 @@
     return `/** tailwind.config.js */\nmodule.exports = {\n  theme: {\n    extend: {\n      colors: {\n${body}${body ? '\n' : ''}      }\n    }\n  }\n};\n`;
   }
 
-  const ColorLogic = { NAMES, parse, format, FREE, PRO, toHex, toHsl, fromHsl, toHwb, fromHwb, toCmyk, fromCmyk, toOklab, toOklch, fromOklch, toLab, fromLab, luminance, contrast, nearestName, SCHEMES, palette, simulate, CVD: Object.keys(CVD), slug, exportCss, exportJson, exportTailwind, GRAD_TYPES, blendOklab, gradientCss, sampleAt };
+  const ColorLogic = { mixOklab, fixContrast, NAMES, parse, format, FREE, PRO, toHex, toHsl, fromHsl, toHwb, fromHwb, toCmyk, fromCmyk, toOklab, toOklch, fromOklch, toLab, fromLab, luminance, contrast, nearestName, SCHEMES, palette, simulate, CVD: Object.keys(CVD), slug, exportCss, exportJson, exportTailwind, GRAD_TYPES, blendOklab, gradientCss, sampleAt };
   if (typeof module !== 'undefined' && module.exports) module.exports = ColorLogic;
   else global.ColorLogic = ColorLogic;
 })(typeof window !== 'undefined' ? window : globalThis);

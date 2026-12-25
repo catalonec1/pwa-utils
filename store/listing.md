@@ -569,6 +569,19 @@ RO: Pro (cumpărare unică): selector de culori din imaginile tale (procesate pe
 RU: • Генератор CSS-градиентов: линейный, радиальный или конический, с предпросмотром и кнопкой копирования
 RU: Pro (разовая покупка): выбор цвета из ваших изображений (обработка на устройстве), генератор палитр (комплементарная, аналоговая, триада, тетрада, светлые и тёмные оттенки), ближайший из 148 именованных цветов CSS, OKLCH и LAB, сохранённые палитры с экспортом в CSS-переменные, JSON или конфигурацию Tailwind и просмотр для дальтонизма (протанопия, дейтеранопия, тританопия).
 
+**Update 1.2 — What's new:**
+EN: Free: mix the current color with a second one in OKLab, with a percentage slider, a live swatch and a button to use the result. Pro: readable text fix: when a text color fails WCAG contrast, get the closest color with the same hue that passes AA (4.5:1) and AAA (7:1), and apply it with one click.
+RO: Gratuit: amestecă culoarea curentă cu a doua în OKLab, cu procent reglabil, mostră live și buton pentru a folosi rezultatul. Pro: corectarea textului greu de citit: când culoarea textului nu trece contrastul WCAG, primești cea mai apropiată culoare cu aceeași nuanță care trece AA (4,5:1) și AAA (7:1) și o aplici dintr-un click.
+RU: Бесплатно: смешивание текущего цвета со вторым в OKLab, с ползунком процента, образцом и кнопкой для применения результата. Pro: исправление нечитаемого текста: если цвет текста не проходит контраст WCAG, вы получаете ближайший цвет того же оттенка, который проходит AA (4,5:1) и AAA (7:1), и применяете его одним щелчком.
+
+**Updated description lines (1.2):**
+EN: • Mix two colors in OKLab with a percentage slider
+EN: Pro (one-time add-on): text colors fixed for WCAG AA and AAA contrast, color picker from your own images (processed on your device), palette generator (complementary, analogous, triadic, tetradic, tints and shades), nearest of the 148 CSS named colors, OKLCH and LAB output, saved palettes with export as CSS variables, JSON or Tailwind config, and colorblindness previews (protanopia, deuteranopia, tritanopia).
+RO: • Amestecul a două culori în OKLab, cu procent reglabil
+RO: Pro (cumpărare unică): culori de text corectate pentru contrastul WCAG AA și AAA, selector de culori din imaginile tale (procesate pe dispozitiv), generator de palete (complementară, analogă, triadică, tetradică, nuanțe deschise și închise), cea mai apropiată dintre cele 148 de culori CSS numite, OKLCH și LAB, palete salvate cu export ca variabile CSS, JSON sau configurație Tailwind și previzualizare pentru daltonism (protanopie, deuteranopie, tritanopie).
+RU: • Смешивание двух цветов в OKLab с ползунком процента
+RU: Pro (разовая покупка): цвета текста, исправленные под контраст WCAG AA и AAA, выбор цвета из ваших изображений (обработка на устройстве), генератор палитр (комплементарная, аналоговая, триада, тетрада, светлые и тёмные оттенки), ближайший из 148 именованных цветов CSS, OKLCH и LAB, сохранённые палитры с экспортом в CSS-переменные, JSON или конфигурацию Tailwind и просмотр для дальтонизма (протанопия, дейтеранопия, тританопия).
+
 ## 8. Stelar JSON Formatter (`json/`)
 
 **EN — short description:** Validate JSON with the exact error line and column, format, minify and browse it as a tree. Offline.
@@ -619,6 +632,19 @@ RO: • Vizualizarea structurii: fiecare cale cu tipurile ei și cheile opționa
 RO: Pro (cumpărare unică): interogări JSONPath cu wildcard, căutare recursivă și filtre, conversie JSON ↔ YAML și JSON ↔ CSV, interfețe TypeScript din JSON, compararea a două documente JSON (căi adăugate, eliminate și modificate), escape și unescape pentru șiruri JSON, fragmente salvate.
 RU: • Структура: каждый путь с типами и необязательными ключами
 RU: Pro (разовая покупка): запросы JSONPath с подстановками, рекурсивным поиском и фильтрами, конвертация JSON ↔ YAML и JSON ↔ CSV, интерфейсы TypeScript из JSON, сравнение двух JSON (добавленные, удалённые и изменённые пути), экранирование строк JSON, сохранённые фрагменты.
+
+**Update 1.2 — What's new:**
+EN: Free: search inside the JSON for a key or a value and get the JSONPath of every match. Pro: generate a JSON Schema (draft 2020-12) from the document, with types, required keys and array items.
+RO: Gratuit: caută în JSON o cheie sau o valoare și primești calea JSONPath a fiecărei potriviri. Pro: generează o schemă JSON Schema (draft 2020-12) din document, cu tipuri, chei obligatorii și elementele listelor.
+RU: Бесплатно: поиск ключа или значения внутри JSON с путём JSONPath для каждого совпадения. Pro: создание JSON Schema (draft 2020-12) из документа с типами, обязательными ключами и элементами массивов.
+
+**Updated description lines (1.2):**
+EN: • Search keys and values, with the JSONPath of every match
+EN: Pro (one-time add-on): JSONPath queries with wildcards, recursive search and filters, JSON ↔ YAML and JSON ↔ CSV conversion, JSON to TypeScript interfaces and JSON Schema, compare two JSON documents (added, removed and changed paths), escape and unescape JSON strings, saved snippets.
+RO: • Căutare în chei și valori, cu calea JSONPath a fiecărei potriviri
+RO: Pro (cumpărare unică): interogări JSONPath cu wildcard, căutare recursivă și filtre, conversie JSON ↔ YAML și JSON ↔ CSV, interfețe TypeScript și JSON Schema din JSON, compararea a două documente JSON (căi adăugate, eliminate și modificate), escape și unescape pentru șiruri JSON, fragmente salvate.
+RU: • Поиск по ключам и значениям с путём JSONPath для каждого совпадения
+RU: Pro (разовая покупка): запросы JSONPath с подстановками, рекурсивным поиском и фильтрами, конвертация JSON ↔ YAML и JSON ↔ CSV, интерфейсы TypeScript и JSON Schema из JSON, сравнение двух JSON (добавленные, удалённые и изменённые пути), экранирование строк JSON, сохранённые фрагменты.
 
 ## 8. Stelar Random Picker (`pick/`)
 
@@ -677,6 +703,19 @@ RU: Pro (разовая покупка): деление списка на рав
 
 **Pro add-on listing:** name „Random Picker Pro”; EN: One-time purchase: balanced teams and groups, weighted picks, remove picked names, saved lists and a history with CSV export. RO: Cumpărare unică: echipe și grupe echilibrate, alegere cu ponderi, scoaterea numelor alese, liste salvate și istoric cu export CSV. RU: Разовая покупка: равные команды и группы, выбор с весами, удаление выбранных, сохранённые списки и история с экспортом CSV.
 
+**Update 1.2 — What's new:**
+EN: Free: playing cards: draw 1 to 10 cards from a shuffled 52-card deck that remembers what is left, with a reshuffle button. Pro: Secret Santa: random gift pairs from the list, nobody draws themselves, with exclusions such as couples (“Ana + Ion”).
+RO: Gratuit: cărți de joc: extrage 1–10 cărți dintr-un pachet amestecat de 52, care ține minte câte au rămas, cu buton de reamestecare. Pro: Secret Santa: perechi de cadouri aleatorii din listă, nimeni nu se extrage pe sine, cu excluderi, de exemplu cupluri („Ana + Ion”).
+RU: Бесплатно: игральные карты: вытяните от 1 до 10 карт из перемешанной колоды в 52 карты, которая помнит остаток, с кнопкой перетасовки. Pro: Тайный Санта: случайные пары для подарков из списка, никто не вытягивает себя, с исключениями, например для пар («Ana + Ion»).
+
+**Updated description lines (1.2):**
+EN: • Playing cards: draw from a shuffled 52-card deck that remembers what is left
+EN: Pro (one-time add-on): Secret Santa pairs with exclusions, split a list into balanced teams or groups, tournament brackets, weighted picks, remove picked names (for classrooms and raffles), saved lists and a history of results with CSV export.
+RO: • Cărți de joc: extragere dintr-un pachet amestecat de 52, care ține minte câte au rămas
+RO: Pro (cumpărare unică): perechi Secret Santa cu excluderi, împărțire în echipe sau grupe echilibrate, turnee eliminatorii, alegere cu ponderi, scoaterea numelor alese (pentru clase și tombole), liste salvate și istoric al rezultatelor cu export CSV.
+RU: • Игральные карты: вытягивание из перемешанной колоды в 52 карты, которая помнит остаток
+RU: Pro (разовая покупка): пары для Тайного Санты с исключениями, деление списка на равные команды или группы, турнирные сетки, выбор с весами, удаление выбранных (для класса и розыгрышей), сохранённые списки и история результатов с экспортом CSV.
+
 ## 8. Stelar Regex Tester (`regex/`)
 
 **EN — short description:** Test JavaScript regular expressions offline: live matches, capture groups and clear errors.
@@ -730,6 +769,19 @@ RU: • Шпаргалка по элементам regex; щелчок вста�
 RU: Pro (разовая покупка): предпросмотр замены с $1 и $<имя>, объяснение шаблона простым языком по каждому элементу, фрагменты кода для JavaScript, Python, Java, C# и PL/SQL, библиотека из 34 готовых шаблонов (email, URL, IPv4, даты, время, телефоны, UUID и другие), сохранённые шаблоны, тест-кейсы, которые должны или не должны совпадать, и экспорт совпадений в CSV или JSON.
 
 **Pro add-on listing:** name „Regex Tester Pro”; EN: One-time purchase: replace preview, plain-language pattern explanation, 34 ready-made patterns, saved patterns, test cases and CSV/JSON export. RO: Cumpărare unică: previzualizare înlocuire, explicația modelului pe înțeles, 34 de modele gata făcute, modele salvate, cazuri de test și export CSV/JSON. RU: Разовая покупка: предпросмотр замены, объяснение шаблона простым языком, 34 готовых шаблона, сохранённые шаблоны, тест-кейсы и экспорт CSV/JSON.
+
+**Update 1.2 — What's new:**
+EN: Free: turn any exact text into a regex part, with every special character escaped, and insert it into the pattern. Pro: split preview: see the pieces String.split would return with the current pattern, numbered, with empty pieces marked, and copy them as JSON.
+RO: Gratuit: transformă orice text exact într-o bucată de regex, cu toate caracterele speciale escapate, și o inserezi în model. Pro: previzualizarea împărțirii: vezi bucățile pe care le-ar întoarce String.split cu modelul curent, numerotate, cu cele goale marcate, și le copiezi ca JSON.
+RU: Бесплатно: превращение любого точного текста в часть регулярного выражения с экранированием всех спецсимволов и вставкой в шаблон. Pro: предпросмотр разбиения: части, которые вернёт String.split с текущим шаблоном, пронумерованные, с отметкой пустых, и копирование в JSON.
+
+**Updated description lines (1.2):**
+EN: • Exact text to regex: escape special characters and insert into the pattern
+EN: Pro (one-time add-on): split preview with JSON copy, replace preview with $1 and $<name>, plain-language explanation of the pattern token by token, code snippets for JavaScript, Python, Java, C# and PL/SQL, a library of 34 ready-made patterns (email, URL, IPv4, dates, times, phone numbers, UUID and more), saved patterns, test cases that must or must not match, and export of matches as CSV or JSON.
+RO: • Text exact în regex: escaparea caracterelor speciale și inserarea în model
+RO: Pro (cumpărare unică): previzualizarea împărțirii cu copiere JSON, previzualizarea înlocuirii cu $1 și $<nume>, explicația pe înțeles a modelului, token cu token, fragmente de cod pentru JavaScript, Python, Java, C# și PL/SQL, bibliotecă de 34 de modele gata făcute (email, URL, IPv4, date, ore, numere de telefon, UUID și altele), modele salvate, cazuri de test care trebuie sau nu trebuie să se potrivească și export al potrivirilor în CSV sau JSON.
+RU: • Точный текст в regex: экранирование спецсимволов и вставка в шаблон
+RU: Pro (разовая покупка): предпросмотр разбиения с копированием в JSON, предпросмотр замены с $1 и $<имя>, объяснение шаблона простым языком по каждому элементу, фрагменты кода для JavaScript, Python, Java, C# и PL/SQL, библиотека из 34 готовых шаблонов (email, URL, IPv4, даты, время, телефоны, UUID и другие), сохранённые шаблоны, тест-кейсы, которые должны или не должны совпадать, и экспорт совпадений в CSV или JSON.
 
 ## 8. Stelar Hash Generator (`hash/`)
 

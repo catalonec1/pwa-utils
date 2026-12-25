@@ -58,6 +58,9 @@
   .grOut code { flex: 1; min-width: 0; overflow-wrap: anywhere; font-size: .9rem; }
   #imgWrap canvas { max-width: 100%; height: auto; cursor: crosshair; border-radius: 8px; border: 1px solid var(--border); margin-top: 10px; }
   input[type="file"] { padding: 6px; }
+  .fxRow, .mxRow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 4px 0; }
+  .fxSw { display: inline-block; width: 22px; height: 22px; border-radius: 6px; border: 1px solid var(--border); vertical-align: middle; }
+  .fxSw.big { width: 34px; height: 34px; }
 </style>
 </head>
 <body>
@@ -92,6 +95,8 @@
     <div class="preview" id="preview"><p class="lg" data-i18n="sampleLarge">Large text 24px</p><p data-i18n="sampleNormal">Normal body text is easier to read with enough contrast.</p></div>
     <p class="big" style="margin:4px 0 0" id="ratio" aria-live="polite"></p>
     <div class="badges" id="badges"></div>
+    <h3 class="t" style="font-size:.95rem;margin:12px 0 4px"><span data-i18n="fxTitle">Readable text on this background</span> <span class="pro-badge">PRO</span></h3>
+    <div id="fix"></div>
   </section>
   <section class="card">
     <h2 class="t" data-i18n="grTitle">CSS gradient</h2>
@@ -104,6 +109,15 @@
     <label class="ck"><input type="checkbox" id="grSmooth"> <span data-i18n="grSmooth">Smooth midpoints (OKLab), no gray middle</span></label>
     <div class="gradPrev" id="grPrev"></div>
     <div class="grOut"><code id="grCss"></code><button id="grCopy" class="sm" data-i18n="copy">Copy</button></div>
+  </section>
+  <section class="card">
+    <h2 class="t" data-i18n="mxTitle">Mix two colors</h2>
+    <div class="row">
+      <div class="pick"><div><label for="mxTo" data-i18n="mxWith">With color (starts from the current color)</label><input id="mxTo" spellcheck="false" autocomplete="off" value="#ffffff"></div><input type="color" id="mxToPick" value="#ffffff" data-i18n-aria="mxWith" aria-label="With color"></div>
+      <div><label for="mxPct"><span data-i18n="mxPct">Share of the second color</span>: <b id="mxPctVal">50%</b></label><input id="mxPct" type="range" min="0" max="100" step="5" value="50"></div>
+    </div>
+    <div class="mxRow"><span class="fxSw" id="mxSwA"></span> + <span class="fxSw" id="mxSwB"></span> = <span class="fxSw big" id="mxSw"></span> <code id="mxHex"></code>
+      <button id="mxCopy" class="sm" data-i18n="copy">Copy</button> <button id="mxUse" class="sm" data-i18n="mxUse">Use as current color</button></div>
   </section>
   <section class="card">
     <h2 class="t"><span data-i18n="imgTitle">Pick a color from an image</span> <span class="pro-badge">PRO</span></h2>
@@ -145,7 +159,7 @@
   </section>
   <section class="card pro-box hidden" id="proBox">
     <h2 class="t" style="margin-bottom:6px" data-i18n="proTitle">Pro version</h2>
-    <p class="muted" data-i18n="proPitch">Color picker from your own images, palette generator, nearest CSS color name, OKLCH and LAB, saved palettes with CSS, JSON and Tailwind export, and colorblindness previews.</p>
+    <p class="muted" data-i18n="proPitch">Color picker from your own images, text colors fixed for AA and AAA contrast, palette generator, nearest CSS color name, OKLCH and LAB, saved palettes with CSS, JSON and Tailwind export, and colorblindness previews.</p>
     <button class="primary" id="proBuy" data-i18n="proBuy">Unlock Pro</button>
     <p class="muted" id="proStatus"></p>
   </section>

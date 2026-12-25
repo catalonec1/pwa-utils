@@ -568,6 +568,52 @@
     return decls.join('\n\n') + '\n';
   }
 
+  /* ---- Free 1.2: caută un text în chei și valori; întoarce căile, cel mult `limit` ---- */
+  function find(root, q, limit) {
+    const needle = String(q || '').trim().toLowerCase(), lim = limit || 200, out = [];
+    if (!needle) return { hits: out, total: 0 };
+    let total = 0;
+    (function walk(v, p, key) {
+      const k = kindOf(v);
+      const keyHit = key != null && String(key).toLowerCase().includes(needle);
+      const valHit = k !== 'object' && k !== 'array' && String(v).toLowerCase().includes(needle);
+      if (keyHit || valHit) { total++; if (out.length < lim) out.push({ path: p, key: keyHit, value: k === 'object' || k === 'array' ? null : v, kind: k }); }
+      if (k === 'array') v.forEach((x, i) => walk(x, pathKey(p, i), null));
+      else if (k === 'object') Object.keys(v).forEach(n => walk(v[n], pathKey(p, n), n));
+    })(root, '$', null);
+    return { hits: out, total };
+  }
+
+  /* ---- Pro 1.2: JSON Schema (2020-12) dedusă din date: tipuri, proprietăți obligatorii, elemente de liste ---- */
+  function toJsonSchema(root, title) {
+    function schemaOf(vals) {
+      const kinds = [], objs = [], arrs = [];
+      let ints = 0, nums = 0;
+      for (const v of vals) {
+        const k = kindOf(v);
+        if (k === 'number') { if (Number.isInteger(v)) ints++; else nums++; }
+        else if (!kinds.includes(k)) kinds.push(k);
+        if (k === 'object') objs.push(v); else if (k === 'array') arrs.push(v);
+      }
+      const types = [];
+      if (nums) types.push('number'); else if (ints) types.push('integer');
+      for (const k of ['string', 'boolean', 'null', 'object', 'array']) if (kinds.includes(k)) types.push(k);
+      const sc = {};
+      if (types.length) sc.type = types.length === 1 ? types[0] : types;
+      if (objs.length) {
+        const keys = [];
+        for (const o of objs) for (const k of Object.keys(o)) if (!keys.includes(k)) keys.push(k);
+        sc.properties = {};
+        for (const k of keys) sc.properties[k] = schemaOf(objs.filter(o => Object.prototype.hasOwnProperty.call(o, k)).map(o => o[k]));
+        const req = keys.filter(k => objs.every(o => Object.prototype.hasOwnProperty.call(o, k)));
+        if (req.length) sc.required = req;
+      }
+      if (arrs.length) { const items = [].concat(...arrs); if (items.length) sc.items = schemaOf(items); }
+      return sc;
+    }
+    return JSON.stringify(Object.assign({ $schema: 'https://json-schema.org/draft/2020-12/schema', title: title || 'Root' }, schemaOf([root])), null, 2) + '\n';
+  }
+
   /* ---- Pro: escape ---- */
   const escapeString = t => JSON.stringify(String(t));
   function unescapeString(t) {
@@ -576,7 +622,7 @@
     return JSON.parse(s);
   }
 
-  const api = { check, lineCol, format, minify, sortDeep, stats, pathKey, tokens, query, queryValue, diff, diffText, flatten, toCSV, fromCSV, parseCSV, toYAML, fromYAML, escapeString, unescapeString, typeSummary, toTypeScript };
+  const api = { check, lineCol, format, minify, sortDeep, stats, pathKey, tokens, query, queryValue, diff, diffText, flatten, toCSV, fromCSV, parseCSV, toYAML, fromYAML, escapeString, unescapeString, typeSummary, toTypeScript, find, toJsonSchema };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else global.JsonFmt = api;
 })(typeof window !== 'undefined' ? window : globalThis);

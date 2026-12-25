@@ -59,6 +59,8 @@
   .cheat code { flex: 0 0 auto; min-width: 6.5em; color: var(--accent); font-weight: 600; }
   #codeOut { white-space: pre; overflow: auto; border: 1px solid var(--border); border-radius: 10px; padding: 9px 11px; background: var(--bg); margin: 8px 0 0; font: .88rem ui-monospace, Consolas, monospace; min-height: 44px; }
   ul.warn { margin: 6px 0 0; padding-left: 20px; color: var(--warn); font-size: .9rem; }
+  ol.sp { margin: 0; padding-left: 1.6em; max-height: 220px; overflow: auto; font-family: ui-monospace, Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+  #escOut { overflow-wrap: anywhere; }
 </style>
 </head>
 <body>
@@ -98,6 +100,18 @@
     <p class="muted" style="margin:6px 0 0" data-i18n="cheatHint">Click an item to insert it into the expression at the cursor.</p>
     <div class="cheat" id="cheat"></div>
   </details>
+  <section class="card">
+    <h2 class="t" data-i18n="escTitle">Exact text in a regex</h2>
+    <label for="escIn" data-i18n="escLabel">Text to match exactly (special characters are escaped)</label>
+    <input id="escIn" spellcheck="false" autocomplete="off" placeholder="price (USD): $9.99?">
+    <div class="tools" style="margin-top:8px"><code id="escOut" class="mono"></code><button id="escIns" data-i18n="escIns">Insert into the expression</button></div>
+  </section>
+  <section class="card">
+    <h2 class="t"><span data-i18n="spTitle">Split the text</span> <span class="pro-badge">PRO</span> <span class="muted" id="spN"></span></h2>
+    <p class="muted" style="margin:0 0 6px" data-i18n="spHint">The pieces of the text between the matches, like String.split.</p>
+    <ol id="spOut" class="sp"></ol>
+    <div class="tools"><button id="spCopy" data-i18n="spCopy">Copy as JSON</button></div>
+  </section>
   <section class="card">
     <h2 class="t"><span data-i18n="replTitle">Replace preview</span> <span class="pro-badge">PRO</span></h2>
     <label for="repl" data-i18n="replLabel">Replace with ($1, $&lt;name&gt;, $&amp; = whole match)</label>
@@ -148,7 +162,7 @@
   </section>
   <section class="card pro-box hidden" id="proBox">
     <h2 class="t" style="margin-bottom:6px" data-i18n="proTitle">Pro version</h2>
-    <p class="muted" data-i18n="proPitch">Replace preview, plain-language explanation, code snippets for JavaScript, Python, Java, C# and PL/SQL, 34 ready-made patterns, saved patterns, test cases and CSV/JSON export.</p>
+    <p class="muted" data-i18n="proPitch">Replace preview, splitting text by the pattern, plain-language explanation, code snippets for JavaScript, Python, Java, C# and PL/SQL, 34 ready-made patterns, saved patterns, test cases and CSV/JSON export.</p>
     <button class="primary" id="proBuy" data-i18n="proBuy">Unlock Pro</button>
     <p class="muted" id="proStatus"></p>
   </section>

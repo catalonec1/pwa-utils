@@ -29,6 +29,7 @@
   .grid3 .card { margin: 0; }
   .grid3 + * { margin-top: 14px; }
   .chips { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 8px; }
+  .chips span.red { color: #d32f2f; }
   .chips span { min-width: 2.2em; padding: 4px 6px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); font-weight: 700; text-align: center; font-variant-numeric: tabular-nums; }
   .center { text-align: center; }
   .coin { display: inline-block; }
@@ -124,6 +125,15 @@
     <div class="bracket" id="brOut"></div>
   </section>
 
+  <section class="card">
+    <h2 class="t"><span data-i18n="ssTitle">Secret Santa</span> <span class="pro-badge">PRO</span></h2>
+    <p class="muted" style="margin:0 0 8px" data-i18n="ssHint">Uses the names in the list. Everyone gives to someone, nobody to themselves.</p>
+    <label for="ssEx" data-i18n="ssEx">Pairs that must not draw each other</label>
+    <textarea id="ssEx" rows="2" spellcheck="false" placeholder="Ana + Ion"></textarea>
+    <div class="btns"><button class="primary" id="ssGo" data-i18n="ssGo">Draw pairs</button></div>
+    <div id="ssOut" aria-live="polite"></div>
+  </section>
+
   <div class="grid3">
     <section class="card center">
       <h2 class="t" data-i18n="coinTitle">Coin flip</h2>
@@ -152,6 +162,15 @@
       <p class="res" id="numOut" aria-live="polite"></p>
     </section>
     <section class="card center">
+      <h2 class="t" data-i18n="cardsTitle">Playing cards</h2>
+      <div class="row">
+        <div><label for="cardsN" data-i18n="cardsN">How many cards</label><input id="cardsN" type="number" min="1" max="52" value="1"></div>
+      </div>
+      <p style="margin:10px 0 0"><button class="primary" id="cardsBtn" data-i18n="draw">Draw</button> <button id="deckNew" data-i18n="reshuffle">Shuffle the deck</button></p>
+      <div class="chips cards" id="cardsOut" aria-live="polite"></div>
+      <p class="muted" id="deckInfo" style="margin:6px 0 0"></p>
+    </section>
+    <section class="card center">
       <h2 class="t" data-i18n="quickTitle">Quick decision</h2>
       <button class="primary" id="ynBtn" data-i18n="yesNo">Yes or no?</button>
       <p class="res" id="ynOut" aria-live="polite"></p>
@@ -176,7 +195,7 @@
 
   <section class="card pro-box hidden" id="proBox">
     <h2 class="t" style="margin-bottom:6px" data-i18n="proTitle">Pro version</h2>
-    <p class="muted" data-i18n="proPitch">Teams and groups, tournament brackets, weighted picks, remove picked names (for classrooms and raffles), saved lists and a history with CSV export.</p>
+    <p class="muted" data-i18n="proPitch">Teams and groups, tournament brackets, Secret Santa with exclusions, weighted picks, remove picked names (for classrooms and raffles), saved lists and a history with CSV export.</p>
     <button class="primary" id="proBuy" data-i18n="proBuy">Unlock Pro</button>
     <p class="muted" id="proStatus"></p>
   </section>

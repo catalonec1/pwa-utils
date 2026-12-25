@@ -107,6 +107,13 @@
   </section>
 
   <section class="card">
+    <h2 class="t" data-i18n="fdTitle">Search in JSON</h2>
+    <input id="fdQ" spellcheck="false" autocomplete="off" data-i18n-ph="fdPh" placeholder="Text to find in keys and values" aria-label="Search">
+    <p class="msg muted" id="fdMsg" aria-live="polite"></p>
+    <pre id="fdOut"></pre>
+  </section>
+
+  <section class="card">
     <h2 class="t"><span data-i18n="qTitle">Query (JSONPath)</span> <span class="pro-badge">PRO</span></h2>
     <input id="qPath" class="mono" spellcheck="false" autocomplete="off" value="$" aria-label="JSONPath">
     <p class="muted" style="margin:6px 0 0" data-i18n="qHint">Examples: $.items[*].name · $..id · items[0] · items[-1] · $['a key'] · items[?(@.status=='active')]</p>
@@ -120,7 +127,7 @@
     <p class="muted" style="margin:0 0 8px" data-i18n="cvHint">Uses the text in the editor above. For YAML or CSV to JSON, paste YAML or CSV there. TypeScript interfaces are inferred from the values in the data.</p>
     <div class="tools" style="margin-top:0">
       <select id="cvMode" data-i18n-aria="cvTitle" aria-label="Convert">
-        <option value="json2yaml">JSON → YAML</option><option value="yaml2json">YAML → JSON</option><option value="json2csv">JSON → CSV</option><option value="csv2json">CSV → JSON</option><option value="json2ts">JSON → TypeScript</option>
+        <option value="json2yaml">JSON → YAML</option><option value="yaml2json">YAML → JSON</option><option value="json2csv">JSON → CSV</option><option value="csv2json">CSV → JSON</option><option value="json2ts">JSON → TypeScript</option><option value="json2schema">JSON → JSON Schema</option>
       </select>
       <button class="primary" id="cvRun" data-i18n="convert">Convert</button>
       <button id="cvCopy" data-i18n="copy">Copy</button>
@@ -160,7 +167,7 @@
 
   <section class="card pro-box hidden" id="proBox">
     <h2 class="t" style="margin-bottom:6px" data-i18n="proTitle">Pro version</h2>
-    <p class="muted" data-i18n="proPitch">JSONPath query with filters, JSON ↔ YAML and JSON ↔ CSV, TypeScript interfaces from JSON, compare two documents, escape and unescape strings, saved snippets.</p>
+    <p class="muted" data-i18n="proPitch">JSONPath query with filters, JSON ↔ YAML and JSON ↔ CSV, TypeScript interfaces and JSON Schema from JSON, compare two documents, escape and unescape strings, saved snippets.</p>
     <button class="primary" id="proBuy" data-i18n="proBuy">Unlock Pro</button>
     <p class="muted" id="proStatus"></p>
   </section>
