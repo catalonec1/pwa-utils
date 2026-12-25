@@ -154,6 +154,39 @@
     return out;
   }
 
+  /* ---- Free 1.2: cărți de joc. Pachetul de 52 e amestecat o dată; tragi fără repetare până se termină. ---- */
+  const SUITS = ['♠', '♥', '♦', '♣'], RANKS = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'];
+  function newDeck(src) { const d = []; for (const s of SUITS) for (const r of RANKS) d.push(r + s); return shuffle(d, src); }
+  function drawCards(deck, n, src) {
+    let d = Array.isArray(deck) && deck.length ? deck.slice() : newDeck(src), reshuffled = !(Array.isArray(deck) && deck.length);
+    const out = [], k = Math.max(1, Math.min(52, Math.floor(n) || 1));
+    for (let i = 0; i < k; i++) { if (!d.length) { d = newDeck(src); reshuffled = true; } out.push(d.pop()); }
+    return { cards: out, deck: d, left: d.length, reshuffled };
+  }
+  function isRed(card) { return /[♥♦]$/.test(card); }
+
+  /* ---- Pro 1.2: Secret Santa. Fiecare dăruiește cuiva, nimeni sie însuși, perechile excluse nu se trag.
+     Rândurile de excludere: „Ana + Ion” (în ambele sensuri). Întoarce [[de la, pentru]] sau null dacă e imposibil. ---- */
+  function parseExclusions(text) {
+    const set = new Set();
+    String(text || '').split(/\r?\n/).forEach(l => {
+      const p = l.split(/\s*[+,;]\s*/).map(x => x.trim()).filter(Boolean);
+      for (let i = 0; i < p.length; i++) for (let j = 0; j < p.length; j++) if (i !== j) set.add(p[i].toLowerCase() + '\u0000' + p[j].toLowerCase());
+    });
+    return set;
+  }
+  function secretSanta(names, exclusions, src) {
+    const list = [...new Set((names || []).map(x => String(x).trim()).filter(Boolean))];
+    if (list.length < 2) return null;
+    const ex = exclusions instanceof Set ? exclusions : parseExclusions(exclusions);
+    const bad = (a, b) => a === b || ex.has(a.toLowerCase() + '\u0000' + b.toLowerCase());
+    for (let t = 0; t < 5000; t++) {
+      const r = shuffle(list, src);
+      if (list.every((g, i) => !bad(g, r[i]))) return list.map((g, i) => [g, r[i]]);
+    }
+    return null;
+  }
+
   function cell(v) {
     let s = String(v);
     if (/^[=+\-@]/.test(s) && !/^-?\d/.test(s)) s = "'" + s;
@@ -163,7 +196,7 @@
     return 'time,type,result\r\n' + rows.map(h => [h.time, h.type, h.result].map(cell).join(',')).join('\r\n') + (rows.length ? '\r\n' : '');
   }
 
-  const RandomPick = { limit, randInt, randRange, shuffle, parseList, pick, coin, dice, yesNo, rps, rpsWinner, teams, bracket, bracketRounds, bracketPick, bracketRandom, champion, toCsv, cryptoSource };
+  const RandomPick = { newDeck, drawCards, isRed, parseExclusions, secretSanta, limit, randInt, randRange, shuffle, parseList, pick, coin, dice, yesNo, rps, rpsWinner, teams, bracket, bracketRounds, bracketPick, bracketRandom, champion, toCsv, cryptoSource };
   if (typeof module !== 'undefined' && module.exports) module.exports = RandomPick;
   else global.RandomPick = RandomPick;
 })(typeof window !== 'undefined' ? window : globalThis);

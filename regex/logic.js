@@ -269,7 +269,19 @@
     ['keyValue', ['key = value lines', 'Rânduri cheie = valoare', 'Строки ключ = значение'], '^\\s*([\\w.-]+)\\s*=\\s*(.*?)\\s*$', 'gm', 'host = localhost\nport=5432\n# comment\ndb.name = shop']
   ].map(([id, name, p, f, sample]) => ({ id, name: { en: name[0], ro: name[1], ru: name[2] }, p, f, sample }));
 
-  const RegexLogic = { FLAGS, MAX, cleanFlags, compile, findMatches, lines, runTests, run, explain, groupNames, cell, toCsv, toJson, LIB, CHEAT, LANGS, codeSnippet };
+  /* Free 1.2: escapes literal text so it matches as is. */
+  function escapeLiteral(t) { return String(t).replace(/[.*+?^${}()|[\]\\\/]/g, '\\$&'); }
+  /* Pro 1.2: the pieces of the text between the matches (like String.split, without the captured groups). */
+  function splitByMatches(text, matches) {
+    text = String(text); const out = []; let pos = 0;
+    for (const m of matches || []) {
+      if (m.t === '' && (m.i === 0 || m.i >= text.length)) continue;
+      out.push(text.slice(pos, m.i)); pos = m.i + m.t.length;
+    }
+    out.push(text.slice(pos));
+    return out;
+  }
+  const RegexLogic = { escapeLiteral, splitByMatches, FLAGS, MAX, cleanFlags, compile, findMatches, lines, runTests, run, explain, groupNames, cell, toCsv, toJson, LIB, CHEAT, LANGS, codeSnippet };
   if (typeof module !== 'undefined' && module.exports) module.exports = RegexLogic;
   else global.RegexLogic = RegexLogic;
 })(typeof window !== 'undefined' ? window : globalThis);
