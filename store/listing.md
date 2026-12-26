@@ -834,6 +834,19 @@ RU: Pro (разовая покупка): хеши файлов любого ра
 
 **Pro add-on listing:** name „Stelar Hash Generator Pro”; EN: One-time purchase: hash and verify files of any size, SHA256SUMS lists, HMAC with a secret key and batch hashing with CSV export. RO: Cumpărare unică: hash și verificare pentru fișiere de orice mărime, liste SHA256SUMS, HMAC cu cheie secretă și hash pe loturi cu export CSV. RU: Разовая покупка: хеш и проверка файлов любого размера, списки SHA256SUMS, HMAC с секретным ключом и пакетное хеширование с экспортом CSV.
 
+**Update 1.2 — What's new:**
+EN: Free: hash text with the line endings you need (LF or CRLF, as in a file saved on Windows) and with spaces trimmed, so the hash matches the file. Pro: PBKDF2 key derivation (HMAC-SHA-256, SHA-512 or SHA-1) with a salt, iterations and key length, a random salt button and the key in a stored form ready to copy.
+RO: Gratuit: hash pentru text cu sfârșitul de rând de care ai nevoie (LF sau CRLF, ca într-un fișier salvat pe Windows) și cu spațiile tăiate, ca hash-ul să se potrivească cu fișierul. Pro: derivare de cheie PBKDF2 (HMAC-SHA-256, SHA-512 sau SHA-1) cu salt, iterații și lungimea cheii, buton pentru salt aleatoriu și cheia într-o formă de stocare gata de copiat.
+RU: Бесплатно: хеш текста с нужными концами строк (LF или CRLF, как в файле, сохранённом в Windows) и с обрезанными пробелами, чтобы хеш совпал с файлом. Pro: получение ключа PBKDF2 (HMAC-SHA-256, SHA-512 или SHA-1) с солью, числом итераций и длиной ключа, кнопкой случайной соли и ключом в форме для хранения, готовой к копированию.
+
+**Updated description lines (1.2):**
+EN: • Line endings (LF or CRLF) and trimmed spaces, so a text hash matches the file
+EN: Pro (one-time add-on): hash files of any size (drag and drop, read in pieces with progress; files never leave your device), compare two files side by side, verify files against a pasted checksum, a .sha256 file or a SHA256SUMS list, HMAC-SHA-256/384/512 with a secret key, PBKDF2 key derivation, and batch hashing of many lines with CSV export.
+RO: • Sfârșit de rând (LF sau CRLF) și spații tăiate, ca hash-ul textului să se potrivească cu fișierul
+RO: Pro (cumpărare unică): hash pentru fișiere de orice mărime (trage și plasează, citire pe bucăți cu progres; fișierele nu părăsesc dispozitivul), compararea a două fișiere, verificarea după un checksum lipit, un fișier .sha256 sau o listă SHA256SUMS, HMAC-SHA-256/384/512 cu cheie secretă, derivare de cheie PBKDF2 și hash pe loturi de linii cu export CSV.
+RU: • Концы строк (LF или CRLF) и обрезка пробелов, чтобы хеш текста совпал с файлом
+RU: Pro (разовая покупка): хеш файлов любого размера (перетаскивание, чтение частями с прогрессом; файлы не покидают устройство), сравнение двух файлов, проверка по вставленной контрольной сумме, файлу .sha256 или списку SHA256SUMS, HMAC-SHA-256/384/512 с секретным ключом, получение ключа PBKDF2 и пакетное хеширование строк с экспортом CSV.
+
 ## 8. Stelar Habit Tracker
 
 **EN — short description:** Simple offline habit tracker: daily check-off, streaks, week view and a month heat map.
@@ -885,6 +898,19 @@ RU: Pro (разовая покупка): неограниченное число
 
 **Pro add-on listing:** name „Habit Tracker Pro”; EN: One-time purchase: unlimited habits, weekday or N-per-week schedules, daily notes, statistics, backup, CSV export, colors and emoji. RO: Cumpărare unică: obiceiuri nelimitate, anumite zile sau de N ori pe săptămână, notițe zilnice, statistici, copie de siguranță, export CSV, culori și emoji. RU: Разовая покупка: неограниченные привычки, дни недели или N раз в неделю, заметки, статистика, резервная копия, экспорт CSV, цвета и эмодзи.
 
+**Update 1.2 — What's new:**
+EN: Free: a week review under the week view: how many planned check-offs you did, for each habit and in total, for the week shown. Pro: pause for vacation or illness: mark a whole period (up to 92 days) as skipped for one habit or all of them, and remove it again with one click; streaks are kept.
+RO: Gratuit: bilanțul săptămânii sub vederea săptămânii: câte bifări planificate ai făcut, pe fiecare obicei și în total, pentru săptămâna afișată. Pro: pauză pentru concediu sau boală: marchezi o perioadă întreagă (până la 92 de zile) ca sărită pentru un obicei sau pentru toate și o ștergi la loc dintr-un click; seriile rămân.
+RU: Бесплатно: итог недели под видом недели: сколько запланированных отметок выполнено, по каждой привычке и всего, для показанной недели. Pro: пауза на отпуск или болезнь: отметьте весь период (до 92 дней) как пропуск для одной привычки или для всех и уберите его одним щелчком; серии сохраняются.
+
+**Updated description lines (1.2):**
+EN: • Week review: planned check-offs done, per habit and in total
+EN: Pro (one-time add-on): unlimited habits, habits on specific weekdays or N times per week, a monthly goal for each habit, a year heat map, a note for each day, vacation pauses that keep your streaks, statistics (completion per habit per month, best day of the week), backup to a JSON file and restore, CSV export, a color and an emoji for each habit.
+RO: • Bilanțul săptămânii: bifările planificate făcute, pe obicei și în total
+RO: Pro (cumpărare unică): obiceiuri nelimitate, obiceiuri în anumite zile ale săptămânii sau de N ori pe săptămână, un obiectiv lunar pentru fiecare obicei, harta anului, o notiță pentru fiecare zi, pauze de concediu care păstrează seriile, statistici (procentul pe obicei pe lună, cea mai bună zi a săptămânii), copie de siguranță în fișier JSON și restaurare, export CSV, o culoare și un emoji pentru fiecare obicei.
+RU: • Итог недели: выполненные запланированные отметки по каждой привычке и всего
+RU: Pro (разовая покупка): неограниченное число привычек, привычки по определённым дням недели или N раз в неделю, цель на месяц для каждой привычки, тепловая карта года, заметка на каждый день, паузы на отпуск с сохранением серий, статистика (выполнение по привычке за месяц, лучший день недели), резервная копия в файл JSON и восстановление, экспорт CSV, цвет и эмодзи для каждой привычки.
+
 ---
 
 ## 15. Stelar SQL Formatter (`sql/`)
@@ -935,6 +961,19 @@ Pro (разовая покупка): отступы в блоках PL/SQL (DECL
 EN: New free option for long lists (columns, SET, ORDER BY): fill each line up to 80, 100 or 120 characters instead of one item per line. Pro: compare two versions of a statement; both are formatted the same way first, so only real changes are shown.
 RO: Opțiune gratuită nouă pentru liste lungi (coloane, SET, ORDER BY): umple fiecare rând până la 80, 100 sau 120 de caractere în loc de un element pe rând. Pro: compară două variante ale unei instrucțiuni; ambele sunt formatate la fel înainte, deci se văd doar schimbările reale.
 RU: Новая бесплатная настройка для длинных списков (столбцы, SET, ORDER BY): заполнять строку до 80, 100 или 120 символов вместо одного элемента на строку. Pro: сравнение двух версий запроса; обе сначала форматируются одинаково, поэтому видны только реальные изменения.
+
+**Update 1.2 — What's new:**
+EN: Free: tables used: the list of tables and views the SQL reads or changes, marked read, write or both (WITH names and DUAL are left out). Pro: fill in bind variables: type a value for each :variable and get SQL you can run in a console; numbers stay as they are, text is quoted, NULL and DATE literals are kept.
+RO: Gratuit: tabele folosite: lista tabelelor și view-urilor pe care SQL-ul le citește sau le modifică, marcate citire, scriere sau ambele (numele din WITH și DUAL nu apar). Pro: completarea variabilelor bind: scrii o valoare pentru fiecare :variabilă și primești SQL de rulat în consolă; numerele rămân cum sunt, textul primește ghilimele, NULL și literalii DATE se păstrează.
+RU: Бесплатно: используемые таблицы: список таблиц и представлений, которые SQL читает или изменяет, с отметкой чтение, запись или и то и другое (имена из WITH и DUAL не показываются). Pro: подстановка bind-переменных: введите значение для каждой :переменной и получите SQL для запуска в консоли; числа остаются как есть, текст берётся в кавычки, NULL и литералы DATE сохраняются.
+
+**Updated description lines (1.2):**
+EN: • Tables used by the SQL, marked read or write
+EN: Pro (one-time add-on): PL/SQL block indentation (DECLARE/BEGIN/EXCEPTION/END, IF, loops, CASE, procedures, functions, packages, triggers), identifier case, aligned AS aliases, split a script into statements (; and / terminators), copy as a Java, C#, Python or PL/SQL string with bind-variable hints, fill in bind variables with values, compare two versions of a statement, and saved snippets.
+RO: • Tabelele folosite de SQL, marcate citire sau scriere
+RO: Pro (cumpărare unică): indentarea blocurilor PL/SQL (DECLARE/BEGIN/EXCEPTION/END, IF, bucle, CASE, proceduri, funcții, pachete, triggere), majuscule pentru identificatori, aliasuri AS aliniate, împărțirea scriptului în instrucțiuni (; și /), copiere ca șir Java, C#, Python sau PL/SQL cu indicii pentru variabilele bind, completarea variabilelor bind cu valori, compararea a două variante ale unei instrucțiuni și fragmente salvate.
+RU: • Таблицы, используемые SQL, с отметкой чтение или запись
+RU: Pro (разовая покупка): отступы в блоках PL/SQL (DECLARE/BEGIN/EXCEPTION/END, IF, циклы, CASE, процедуры, функции, пакеты, триггеры), регистр идентификаторов, выравнивание псевдонимов AS, разбиение скрипта на команды (; и /), копирование строкой для Java, C#, Python или PL/SQL с подсказками по bind-переменным, подстановка значений bind-переменных, сравнение двух версий команды и сохранённые фрагменты.
 
 ## 16. Stelar Timestamp Converter (`time/`)
 

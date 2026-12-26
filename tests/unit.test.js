@@ -1846,3 +1846,74 @@ test('regex 1.2: escape literal (free) and split (Pro)', () => {
   assert.deepEqual(split('x', 'g', 'abc'), ['abc']);
   assert.deepEqual(split(',', '', 'a,b,c'), ['a', 'b,c']);
 });
+
+/* ---- Lot 4d: Hash, Habit, SQL 1.2 ---- */
+test('hash 1.2: line endings and trim (free), PBKDF2 (Pro)', async () => {
+  assert.equal(HK.normalizeText('a\nb\n', { eol: 'crlf' }), 'a\r\nb\r\n');
+  assert.equal(HK.normalizeText('a\r\nb\rc', { eol: 'lf' }), 'a\nb\nc');
+  assert.equal(HK.normalizeText('a\r\nb', { eol: 'crlf' }), 'a\r\nb');
+  assert.equal(HK.normalizeText('  x \n', { trim: true }), 'x');
+  assert.equal(HK.normalizeText('a  \nb\t', { trimLines: true }), 'a\nb');
+  assert.equal(HK.eolKind('a\r\nb'), 'crlf'); assert.equal(HK.eolKind('a\nb\r\nc'), 'mixed'); assert.equal(HK.eolKind('x'), 'none');
+  const u = HK.utf8, hex = b => HK.toHex(b);
+  // RFC 7914 §11 (PBKDF2-HMAC-SHA-256) și RFC 6070 (SHA-1)
+  assert.equal(hex(await HK.pbkdf2('sha256', u('passwd'), u('salt'), 1, 64)), '55ac046e56e3089fec1691c22544b605f94185216dde0465e68b9d57c20dacbc49ca9cccf179b645991664b39d77ef317c71b845b1e30bd509112041d3a19783');
+  assert.equal(hex(await HK.pbkdf2('sha1', u('password'), u('salt'), 4096, 20)), '4b007901b765489abead49d926f721d065a429c1');
+  assert.equal(hex(HK.pbkdf2Sync('sha1', u('password'), u('salt'), 4096, 20)), '4b007901b765489abead49d926f721d065a429c1');
+  assert.equal(hex(HK.pbkdf2Sync('sha256', u('passwd'), u('salt'), 1, 64)), '55ac046e56e3089fec1691c22544b605f94185216dde0465e68b9d57c20dacbc49ca9cccf179b645991664b39d77ef317c71b845b1e30bd509112041d3a19783');
+  assert.equal(hex(await HK.pbkdf2('sha512', u(''), u('s'), 2, 16)), hex(HK.pbkdf2Sync('sha512', u(''), u('s'), 2, 16)));
+  await assert.rejects(HK.pbkdf2('md5', u('p'), u('s'), 1, 16));
+  await assert.rejects(HK.pbkdf2('sha256', u('p'), u('s'), 0, 16));
+  await assert.rejects(HK.pbkdf2('sha256', u('p'), u('s'), 1, 2000));
+  assert.equal(HK.pbkdf2String('sha256', 1000, u('abc'), u('xyz')), 'pbkdf2-sha256$1000$YWJj$eHl6');
+});
+
+test('habit 1.2: week review (free) and vacation pause (Pro)', () => {
+  const hs = () => [
+    { id: 'a', name: 'Read', created: '2026-12-01', done: { '2026-12-14': 1, '2026-12-15': 1, '2026-12-16': 1 }, skip: { '2026-12-17': 1 } },
+    { id: 'b', name: 'Gym', created: '2026-12-01', sched: { t: 'times', n: 3 }, done: { '2026-12-14': 1, '2026-12-18': 1, '2026-12-19': 1, '2026-12-20': 1 } },
+    { id: 'c', name: 'Piano', created: '2026-12-01', sched: { t: 'days', d: [1, 3] }, done: { '2026-12-14': 1 } }
+  ];
+  const r = H.weekReview(hs(), '2026-12-18', '2026-12-26');
+  assert.equal(r.from, '2026-12-14'); assert.equal(r.to, '2026-12-20');
+  assert.deepEqual(r.items.map(x => [x.name, x.done, x.target]), [['Read', 3, 6], ['Gym', 3, 3], ['Piano', 1, 2]]);
+  assert.equal(r.done, 7); assert.equal(r.target, 11);
+  const cur = H.weekReview(hs(), '2026-12-23', '2026-12-23'); // miercuri: doar zilele până azi
+  assert.deepEqual(cur.items.map(x => x.target), [3, 3, 2]); // Piano: luni și miercuri
+  const fresh = H.weekReview([{ id: 'n', name: 'New', created: '2026-12-26', done: {} }], '2026-12-26', '2026-12-26');
+  assert.deepEqual(fresh.items.map(x => x.target), [1]);
+  assert.equal(H.weekReview([], '2026-12-26', '2026-12-26').rate, null);
+  const d = hs();
+  assert.deepEqual(H.skipRange(d, ['a'], '2026-12-14', '2026-12-20'), { ok: true, n: 3, days: 7 });
+  assert.ok(H.isDone(d[0], '2026-12-14') && H.isSkip(d[0], '2026-12-18'));
+  assert.equal(H.skipRange(d, null, '2026-12-21', '2026-12-22').n, 6);
+  assert.equal(H.skipRange(d, ['a'], '2026-12-14', '2026-12-22', true).n, 6);
+  assert.equal(H.skipRange(d, null, '2026-12-22', '2026-12-21').err, 'range');
+  assert.equal(H.skipRange(d, null, '2026-01-01', '2026-06-01').err, 'long');
+  assert.equal(H.skipRange(d, null, 'x', '2026-06-01').ok, false);
+  const s = H.streaks({ id: 'z', created: '2026-12-01', done: { '2026-12-01': 1, '2026-12-02': 1, '2026-12-10': 1 } }, '2026-12-10');
+  assert.equal(s.current, 1);
+  const z = { id: 'z', created: '2026-12-01', done: { '2026-12-01': 1, '2026-12-02': 1, '2026-12-10': 1 } };
+  H.skipRange([z], null, '2026-12-03', '2026-12-09');
+  assert.equal(H.streaks(z, '2026-12-10').current, 3);
+});
+
+test('sql 1.2: tables used (free) and bind values (Pro)', () => {
+  const t = q => SQ.tablesUsed(q).map(x => x.name + (x.read && x.write ? '±' : x.write ? '*' : ''));
+  assert.deepEqual(t('with x as (select * from hr.emp e), y as (select 1 from dual) select * from x a, locations l join departments d on d.id = a.d where a.id in (select id from bonus)'), ['bonus', 'departments', 'hr.emp', 'locations']);
+  assert.deepEqual(t('insert into audit_log (a) select a from staging@remote s'), ['audit_log*', 'staging@remote']);
+  assert.deepEqual(t('update orders o set x = 1 where exists (select 1 from orders_hist)'), ['orders*', 'orders_hist']);
+  assert.deepEqual(t('delete from tmp_t; delete old_t where 1=1; truncate table x1'), ['old_t*', 'tmp_t*', 'x1*']);
+  assert.deepEqual(t('merge into tgt t using src s on (t.id = s.id) when matched then update set t.v = s.v'), ['src', 'tgt*']);
+  assert.deepEqual(t('insert all into t1 (a) values (1) into t2 (b) values (2) select * from dual'), ['t1*', 't2*']);
+  assert.deepEqual(t('begin select count(*) into l_n from emp; select x bulk collect into l_t from dept; end;'), ['dept', 'emp']);
+  assert.deepEqual(t('select * from emp for update; -- from fake\nupdate emp set a = 1'), ['emp±']);
+  assert.deepEqual(t('select * from table(f(:x)) t join emp e using (id)'), ['emp']);
+  assert.deepEqual(t('select 1 from dual'), []);
+  assert.deepEqual(SQ.bindNames("select * from t where a = :id and b = :Name and c = :ID and d = ':no' -- :x"), ['id', 'Name']);
+  assert.deepEqual(SQ.bindNames('begin :new.id := :seq; end;'), ['seq']);
+  const r = SQ.fillBinds('select * from t where a = :id and b = :Name and c = :ID and d = :x', { ID: '42', name: "O'Neil" });
+  assert.equal(r.sql, "select * from t where a = 42 and b = 'O''Neil' and c = 42 and d = :x");
+  assert.equal(r.replaced, 3);
+  assert.equal(SQ.literal('null'), 'NULL'); assert.equal(SQ.literal('-1.5e3'), '-1.5e3'); assert.equal(SQ.literal("date '2026-01-02'"), "DATE '2026-01-02'"); assert.equal(SQ.literal('007a'), "'007a'");
+});
