@@ -64,8 +64,12 @@
       <label class="chk" for="fmt"><span data-i18n="output">Output</span>
         <select id="fmt"><option value="hex">Hex</option><option value="base64">Base64</option></select></label>
       <label class="chk"><input type="checkbox" id="upper"> <span data-i18n="upper">Uppercase</span></label>
+      <label class="chk" for="eol"><span data-i18n="eolLabel">Line endings</span>
+        <select id="eol"><option value="lf">LF (Unix, macOS)</option><option value="crlf">CRLF (Windows)</option></select></label>
+      <label class="chk"><input type="checkbox" id="trim"> <span data-i18n="trimLabel">Trim spaces</span></label>
       <span class="muted" id="bytes"></span>
     </div>
+    <p class="muted" id="eolInfo" style="margin:6px 0 0"></p>
     <ul class="hl" id="hashes"></ul>
   </section>
   <section class="card">
@@ -124,6 +128,24 @@
     <ul class="hl"><li><span class="alg" id="hmacName">HMAC</span><code id="hmacOut"></code><button id="hmacCopy" data-i18n="copy">Copy</button></li></ul>
   </section>
   <section class="card">
+    <h2 class="t"><span data-i18n="kdTitle">PBKDF2 key derivation</span> <span class="pro-badge">PRO</span></h2>
+    <p class="muted" style="margin:0 0 8px" data-i18n="kdHint">Derives a key from the text above as the password, with a salt and many iterations. Nothing is saved.</p>
+    <div class="row">
+      <div style="flex:2 1 200px"><label for="kdSalt" data-i18n="kdSalt">Salt</label><input id="kdSalt" spellcheck="false" autocomplete="off"></div>
+      <div><label for="kdSaltFmt" data-i18n="kdSaltIs">Salt is</label><select id="kdSaltFmt"><option value="text" data-i18n="keyText">text</option><option value="hex">hex</option></select></div>
+      <div style="flex:0 0 auto;align-self:end"><button id="kdSaltGen" data-i18n="kdSaltGen">Random salt</button></div>
+    </div>
+    <div class="row" style="margin-top:8px">
+      <div><label for="kdAlg" data-i18n="algorithm">Algorithm</label><select id="kdAlg"><option value="sha256">PBKDF2-HMAC-SHA-256</option><option value="sha512">PBKDF2-HMAC-SHA-512</option><option value="sha1">PBKDF2-HMAC-SHA-1</option></select></div>
+      <div><label for="kdIter" data-i18n="kdIter">Iterations</label><input id="kdIter" type="number" min="1" max="5000000" value="600000"></div>
+      <div><label for="kdLen" data-i18n="kdLen">Key length (bytes)</label><input id="kdLen" type="number" min="1" max="1024" value="32"></div>
+      <div style="flex:0 0 auto;align-self:end"><button class="primary" id="kdRun" data-i18n="kdRun">Derive key</button></div>
+    </div>
+    <p class="muted" id="kdMsg" aria-live="polite" style="margin:8px 0 0"></p>
+    <ul class="hl"><li><span class="alg" data-i18n="kdKey">Key</span><code id="kdOut"></code><button id="kdCopy" data-i18n="copy">Copy</button></li>
+      <li><span class="alg" data-i18n="kdStr">Stored form</span><code id="kdStrOut"></code><button id="kdStrCopy" data-i18n="copy">Copy</button></li></ul>
+  </section>
+  <section class="card">
     <h2 class="t"><span data-i18n="batchTitle">Batch: one hash per line</span> <span class="pro-badge">PRO</span></h2>
     <textarea id="batch" class="in" spellcheck="false" data-i18n-ph="batchPh" placeholder="One value per line"></textarea>
     <div class="opts">
@@ -135,7 +157,7 @@
   </section>
   <section class="card pro-box hidden" id="proBox">
     <h2 class="t" style="margin-bottom:6px" data-i18n="proTitle">Pro version</h2>
-    <p class="muted" data-i18n="proPitch">Hash and verify files of any size, compare two files side by side, checksum lists, HMAC with a secret key and batch hashing with CSV export.</p>
+    <p class="muted" data-i18n="proPitch">Hash and verify files of any size, compare two files side by side, checksum lists, HMAC with a secret key, PBKDF2 key derivation and batch hashing with CSV export.</p>
     <button class="primary" id="proBuy" data-i18n="proBuy">Unlock Pro</button>
     <p class="muted" id="proStatus"></p>
   </section>

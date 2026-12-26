@@ -57,6 +57,13 @@
   .days { display: flex; gap: 4px; flex-wrap: wrap; }
   .days label { display: flex; align-items: center; gap: 3px; margin: 0; padding: 4px 7px; border: 1px solid var(--border); border-radius: 8px; color: var(--text); }
   .days input { width: auto; }
+  .rv { margin-top: 10px; border-top: 1px solid var(--border); padding-top: 8px; }
+  .rv h3 { font-size: .95rem; margin: 0 0 6px; }
+  .rv .bar { height: 6px; border-radius: 3px; background: var(--border); overflow: hidden; flex: 1 1 60px; max-width: 140px; }
+  .rv .bar i { display: block; height: 100%; background: var(--hc, var(--accent)); }
+  .rv li { display: flex; align-items: center; gap: 8px; font-size: .88rem; padding: 2px 0; }
+  .rv li .nm { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .rv ul { list-style: none; padding: 0; margin: 0; }
   ul.list { list-style: none; padding: 0; margin: 10px 0 0; }
   ul.list li { display: flex; align-items: center; gap: 8px; padding: 6px 0; border-bottom: 1px solid var(--border); }
   ul.list li button { padding: 4px 9px; font-size: .85rem; }
@@ -107,6 +114,18 @@
       <span class="nav"><button id="wPrev" data-i18n-aria="prev" aria-label="Previous">‹</button><button id="wNext" data-i18n-aria="next" aria-label="Next">›</button></span></h2>
     <div class="wk" id="week"></div>
     <p class="muted" style="margin:8px 0 0;font-size:.85rem" data-i18n="skipHint">Tap a day: ✓ done, again: – skipped (keeps the streak), again: empty.</p>
+    <div class="rv" id="review"></div>
+  </section>
+  <section class="card">
+    <h2 class="t"><span data-i18n="vacTitle">Pause: vacation or illness</span> <span class="pro-badge">PRO</span></h2>
+    <p class="muted" style="margin:0 0 8px" data-i18n="vacHint">Mark a whole period as skipped at once. Your streaks are kept and the days do not count as missed.</p>
+    <div class="row">
+      <div class="n"><label for="vHabit" data-i18n="habit">Habit</label><select id="vHabit"></select></div>
+      <div class="n"><label for="vFrom" data-i18n="vacFrom">From</label><input id="vFrom" type="date"></div>
+      <div class="n"><label for="vTo" data-i18n="vacTo">To</label><input id="vTo" type="date"></div>
+    </div>
+    <p class="row" style="margin:8px 0 0"><button class="primary" id="vSkip" data-i18n="vacSkip">Mark as skipped</button><button id="vClear" data-i18n="vacClear">Remove skipped days</button></p>
+    <p class="muted" id="vMsg" aria-live="polite" style="margin:8px 0 0"></p>
   </section>
   <section class="card">
     <h2 class="t" data-i18n="habitsTitle">Habits</h2>
@@ -174,7 +193,7 @@
   </section>
   <section class="card pro-box hidden" id="proBox">
     <h2 class="t" style="margin-bottom:6px" data-i18n="proTitle">Pro version</h2>
-    <p class="muted" data-i18n="proPitch">Unlimited habits, specific weekdays or N times per week, monthly goals, a year heat map, notes for each day, statistics, backup and CSV export, colors and emoji.</p>
+    <p class="muted" data-i18n="proPitch">Unlimited habits, specific weekdays or N times per week, monthly goals, a year heat map, notes for each day, vacation pauses, statistics, backup and CSV export, colors and emoji.</p>
     <button class="primary" id="proBuy" data-i18n="proBuy">Unlock Pro</button>
     <p class="muted" id="proStatus"></p>
   </section>

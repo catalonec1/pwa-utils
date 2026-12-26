@@ -206,7 +206,50 @@
     return ['date,habit,done,note'].concat(rows.map(r => [r[0], r[2], r[3], r[4]].map(csvCell).join(','))).join('\r\n') + '\r\n';
   }
 
-  const HabitLogic = { FREE_LIMIT, key, dayNum, fromDay, valid, addDays, diff, dow, weekStart, monthDays, addMonths, monthGrid, sched, scheduled, isDone, isSkip, toggle, toggleSkip, cycle, weekSkips, start, weekCount, streaks, dueToday, summary, dayRate, level, monthStats, weekdayRates, goal, monthCount, goalProgress, yearGrid, yearSummary, canAdd, newId, normalize, exportJson, importJson, toCsv };
+
+  /* ---- 1.2 gratuit: bilanțul săptămânii (luni–duminică) ---- */
+  /* target = cât era planificat (fără zilele sărite, înainte de start sau după azi); done = bifări în săptămână până azi */
+  function weekReview(habits, k, today) {
+    const w = weekStart(k), items = [];
+    let done = 0, target = 0;
+    for (const h of habits) {
+      const s = sched(h), from = start(h, today);
+      let d = 0, t = 0, open = 0;
+      for (let i = 0; i < 7; i++) {
+        const day = addDays(w, i);
+        if (day > today) continue;
+        if (isDone(h, day)) d++;
+        if (day < from || isSkip(h, day)) continue;
+        open++;
+        if (s.t !== 'times' && scheduled(h, day)) t++;
+      }
+      if (s.t === 'times') t = Math.min(s.n, open);
+      if (!t) continue; // nimic planificat în săptămâna asta
+      const got = Math.min(d, t); // bifările în plus nu urcă peste 100%
+      items.push({ id: h.id, name: h.name, done: got, target: t });
+      done += got; target += t;
+    }
+    return { from: w, to: addDays(w, 6), items, done, target, rate: target ? done / target : null };
+  }
+
+  /* ---- 1.2 Pro: concediu / pauză: marchează un interval ca sărit pentru obiceiurile alese ---- */
+  const RANGE_MAX = 92;
+  function skipRange(habits, ids, from, to, clear) {
+    if (!valid(from) || !valid(to) || to < from) return { ok: false, err: 'range' };
+    if (diff(from, to) + 1 > RANGE_MAX) return { ok: false, err: 'long' };
+    const set = new Set(ids || habits.map(h => h.id));
+    let n = 0;
+    for (const h of habits) {
+      if (!set.has(h.id)) continue;
+      for (let k = from; k <= to; k = addDays(k, 1)) {
+        if (clear) { if (h.skip && h.skip[k]) { delete h.skip[k]; n++; } }
+        else if (!isDone(h, k) && !(h.skip && h.skip[k])) { h.skip = h.skip || {}; h.skip[k] = 1; n++; }
+      }
+    }
+    return { ok: true, n, days: diff(from, to) + 1 };
+  }
+
+  const HabitLogic = { FREE_LIMIT, key, dayNum, fromDay, valid, addDays, diff, dow, weekStart, monthDays, addMonths, monthGrid, sched, scheduled, isDone, isSkip, toggle, toggleSkip, cycle, weekSkips, start, weekCount, streaks, dueToday, summary, dayRate, level, monthStats, weekdayRates, goal, monthCount, goalProgress, yearGrid, yearSummary, canAdd, newId, normalize, exportJson, importJson, toCsv, weekReview, skipRange, RANGE_MAX };
   if (typeof module !== 'undefined' && module.exports) module.exports = HabitLogic;
   else global.HabitLogic = HabitLogic;
 })(typeof window !== 'undefined' ? window : globalThis);

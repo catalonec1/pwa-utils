@@ -714,7 +714,96 @@
     return parts.join('\n\n');
   }
 
-  const SqlFormatter = { tokenize, lex, split, statements, classify, format, wrapLists, diffLines, compare, highlight, toCode, KW, FN };
+
+  /* ---- 1.2 gratuit: tabelele folosite (citite / scrise) ---- */
+  const TBL_STOP = new Set(['WHERE', 'ON', 'USING', 'JOIN', 'INNER', 'LEFT', 'RIGHT', 'FULL', 'OUTER', 'CROSS', 'NATURAL', 'GROUP', 'ORDER', 'HAVING', 'UNION', 'MINUS', 'INTERSECT', 'EXCEPT', 'CONNECT', 'START', 'FETCH', 'OFFSET', 'FOR', 'SET', 'VALUES', 'SELECT', 'WITH', 'PARTITION', 'PIVOT', 'UNPIVOT', 'MODEL', 'WINDOW', 'LIMIT', 'RETURNING', 'LOG', 'WHEN', 'AS', 'SAMPLE']);
+  function tablesUsed(src) {
+    const T = tokenize(src).filter(t => t.type !== 'lcomment' && t.type !== 'bcomment');
+    const U = i => (T[i] && T[i].type === 'word' ? T[i].text.toUpperCase() : (T[i] && T[i].type === 'quoted' ? null : T[i] && T[i].text));
+    const isName = i => T[i] && (T[i].type === 'word' || T[i].type === 'quoted');
+    const ctes = new Set(), map = new Map();
+    for (let i = 0; i < T.length; i++) { // nume CTE: WITH x AS ( … ), y AS (
+      if (isName(i) && U(i + 1) === 'AS' && T[i + 2] && T[i + 2].text === '(' && (U(i - 1) === 'WITH' || (T[i - 1] && T[i - 1].text === ','))) ctes.add(T[i].text.replace(/"/g, '').toUpperCase());
+    }
+    function readName(i) { // schema.tabel@dblink
+      if (!isName(i)) return null;
+      let name = T[i].text, j = i + 1;
+      while (T[j] && T[j].text === '.' && isName(j + 1)) { name += '.' + T[j + 1].text; j += 2; }
+      if (T[j] && T[j].text === '@' && isName(j + 1)) { name += '@' + T[j + 1].text; j += 2; }
+      return { name, next: j };
+    }
+    function add(name, write) {
+      const key = name.replace(/"/g, '').toUpperCase();
+      if (ctes.has(key) || key === 'DUAL') return;
+      const e = map.get(key) || { name, read: false, write: false };
+      if (write) e.write = true; else e.read = true;
+      map.set(key, e);
+    }
+    let multi = false; // INSERT ALL / FIRST: mai multe INTO după paranteze
+    for (let i = 0; i < T.length; i++) {
+      if (T[i].text === ';') multi = false;
+      const w = T[i].type === 'word' ? T[i].text.toUpperCase() : '';
+      if (!w) continue;
+      const prev = U(i - 1);
+      if ((w === 'ALL' || w === 'FIRST') && prev === 'INSERT') multi = true;
+      let write = false, list = false;
+      if (w === 'JOIN') { /* citire */ }
+      else if (w === 'FROM') { write = prev === 'DELETE'; list = !write; }
+      else if (w === 'INTO') { if (!['INSERT', 'MERGE', 'ALL', 'FIRST'].includes(prev) && !(multi && prev === ')')) continue; write = true; } // nu SELECT … INTO variabilă
+      else if (w === 'UPDATE') { if (prev === 'FOR' || prev === 'KEY' || prev === 'ON') continue; write = true; }
+      else if (w === 'USING') { if (!map.size) continue; }
+      else if (w === 'TABLE') { if (!['TRUNCATE', 'DROP', 'ALTER', 'LOCK', 'CREATE'].includes(prev) && !(U(i - 2) === 'CREATE' || U(i - 3) === 'CREATE')) continue; write = true; }
+      else if (w === 'DELETE') { if (isName(i + 1) && U(i + 1) !== 'FROM') { const r = readName(i + 1); if (r) add(r.name, true); } continue; }
+      else continue;
+      if (w === 'USING' && !(U(i + 1) && T[i + 1].text !== '(' && isName(i + 1))) continue;
+      let j = i + 1;
+      if (w === 'TABLE' && U(j) === 'IF') j += 2; // IF EXISTS / IF NOT EXISTS
+      if (w === 'TABLE' && U(j) === 'EXISTS') j++;
+      for (;;) {
+        if (!T[j] || T[j].text === '(') break; // subinterogare sau funcție de tabel
+        if (T[j].type === 'word' && TBL_STOP.has(U(j)) || T[j].type === 'word' && U(j) === 'LATERAL' || U(j) === 'ONLY') break;
+        const r = readName(j); if (!r) break;
+        if (T[r.next] && T[r.next].text === '(' && w !== 'INTO' && w !== 'TABLE') break; // funcție
+        add(r.name, write);
+        j = r.next;
+        if (isName(j) && !(T[j].type === 'word' && TBL_STOP.has(U(j)))) j++; // alias
+        if (U(j) === 'AS' && isName(j + 1)) j += 2;
+        if (list && T[j] && T[j].text === ',') { j++; continue; }
+        break;
+      }
+    }
+    return [...map.values()].sort((a, b) => a.name.toUpperCase() < b.name.toUpperCase() ? -1 : 1);
+  }
+
+  /* ---- 1.2 Pro: variabile de legare înlocuite cu valori (pentru rulare în consolă) ---- */
+  const isBindTok = (T, i) => T[i].type === 'bind' && !(/^:(new|old)$/i.test(T[i].text) && T[i + 1] && T[i + 1].text === '.'); // :new.x / :old.x din triggere nu sunt variabile
+  function bindNames(src) {
+    const T = tokenize(src), seen = new Map();
+    for (let i = 0; i < T.length; i++) if (isBindTok(T, i)) { const k = T[i].text.toUpperCase(); if (!seen.has(k)) seen.set(k, T[i].text.slice(1)); }
+    return [...seen.values()];
+  }
+  function literal(v) {
+    const s = String(v);
+    if (/^\s*null\s*$/i.test(s)) return 'NULL';
+    if (/^[+-]?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(s.trim())) return s.trim();
+    if (/^\s*(date|timestamp)\s*'[^']*'\s*$/i.test(s)) return s.trim().replace(/^(\w+)/, m => m.toUpperCase());
+    return "'" + s.replace(/'/g, "''") + "'";
+  }
+  /* values: { NUME: 'valoare' } (fără „:”, nume nesensibile la majuscule); o valoare lipsă sau goală lasă variabila neschimbată */
+  function fillBinds(src, values) {
+    const T = tokenize(src), V = {};
+    for (const k in values || {}) V[k.toUpperCase()] = values[k];
+    let out = '', pos = 0, n = 0;
+    for (let i = 0; i < T.length; i++) {
+      if (!isBindTok(T, i)) continue;
+      const v = V[T[i].text.slice(1).toUpperCase()];
+      if (v == null || v === '') continue;
+      out += src.slice(pos, T[i].start) + literal(v); pos = T[i].end; n++;
+    }
+    return { sql: out + src.slice(pos), replaced: n };
+  }
+
+  const SqlFormatter = { tokenize, lex, split, statements, classify, format, wrapLists, diffLines, compare, highlight, toCode, tablesUsed, bindNames, fillBinds, literal, KW, FN };
   if (typeof module !== 'undefined' && module.exports) module.exports = SqlFormatter;
   else global.SqlFormatter = SqlFormatter;
 })(typeof window !== 'undefined' ? window : globalThis);

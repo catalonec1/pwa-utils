@@ -2,15 +2,15 @@
   'use strict';
   const SKU = 'pro';
   const DICT = {
-    ro: { appName: 'Generator de hash', textLabel: 'Text pentru hash', textPh: 'Scrie sau lipește text', output: 'Format', upper: 'Majuscule', bytes: '{n} octeți (UTF-8)', cmpTitle: 'Compară cu un hash așteptat', cmpPh: 'Lipește hash-ul pe care îl aștepți', cmpMatch: '✓ Se potrivește: {alg}', cmpNo: '✗ Nu se potrivește (pare {alg})', cmpUnknown: 'Nu arată ca un hash cunoscut (hex sau Base64).',
+    ro: { appName: 'Generator de hash', eolLabel: 'Sfârșit de rând', trimLabel: 'Taie spațiile', eolHint: 'Caseta folosește sfârșit de rând LF. Un fișier salvat pe Windows are de obicei CRLF: alege CRLF ca să obții același hash.', eolNorm: 'Hash-ul se calculează pe textul ajustat.', kdTitle: 'Derivare de cheie PBKDF2', kdHint: 'Derivă o cheie din textul de mai sus folosit ca parolă, cu salt și multe iterații. Nu se salvează nimic.', kdSalt: 'Salt', kdSaltIs: 'Saltul este', kdSaltGen: 'Salt aleatoriu', kdIter: 'Iterații', kdLen: 'Lungimea cheii (octeți)', kdRun: 'Derivă cheia', kdKey: 'Cheie', kdStr: 'Formă stocată', kdBusy: 'Se calculează…', kdDone: 'Gata în {s} s.', kdBadIter: 'Iterațiile trebuie să fie între 1 și 5 000 000.', kdBadLen: 'Lungimea trebuie să fie între 1 și 1024 de octeți.', kdBadSalt: 'Saltul nu este hex valid.', kdNoSalt: 'Adaugă un salt (sau apasă „Salt aleatoriu”).', textLabel: 'Text pentru hash', textPh: 'Scrie sau lipește text', output: 'Format', upper: 'Majuscule', bytes: '{n} octeți (UTF-8)', cmpTitle: 'Compară cu un hash așteptat', cmpPh: 'Lipește hash-ul pe care îl aștepți', cmpMatch: '✓ Se potrivește: {alg}', cmpNo: '✗ Nu se potrivește (pare {alg})', cmpUnknown: 'Nu arată ca un hash cunoscut (hex sau Base64).',
       fileTitle: 'Hash și verificare pentru fișiere', dropHint: 'Trage fișierele aici sau apasă pentru a alege. Fișierele sunt citite pe acest dispozitiv și nu sunt încărcate nicăieri.', algorithm: 'Algoritm', stop: 'Oprește', csv: 'Salvează CSV', sumsLabel: 'Checksum așteptat (opțional)', sumsPh: 'Lipește un hash, o linie .sha256 sau conținutul SHA256SUMS', hashing: 'Se calculează {name}… {p}%', fileOk: '✓ Se potrivește cu {alg} așteptat', fileBad: '✗ NU se potrivește cu {alg} așteptat', fileNoEntry: 'Nu există checksum așteptat pentru acest fișier', stopped: 'Oprit', readErr: 'Fișierul nu a putut fi citit', sumsLoaded: 'Checksum-uri încărcate din {name}',
-      hmacTitle: 'HMAC', hmacHint: 'Semnează textul de mai sus cu o cheie secretă. Cheia nu este salvată.', key: 'Cheie secretă', keyIs: 'Cheia este', keyText: 'text', badHex: 'Cheia nu este hex valid.', batchTitle: 'Lot: câte un hash pe linie', batchPh: 'O valoare pe linie', batchCount: '{n} linii', proPitch: 'Hash și verificare pentru fișiere de orice mărime, compararea a două fișiere, liste de checksum-uri, HMAC cu cheie secretă și hash pe loturi cu export CSV.', note: 'MD5, SHA-1 și CRC32 sunt bune pentru a găsi descărcări deteriorate, nu pentru securitate. Folosește SHA-256 sau mai puternic.', tokTitle: 'UUID și token-uri aleatorii', tokKind: 'Tip', tokHex: 'Token hex', tokB64: 'Token Base64URL', tokBytes: 'Lungime', tokCount: 'Câte', tokGen: 'Generează', tokCopyAll: 'Copiază tot', tokHint: 'Create cu generatorul securizat de numere aleatorii al dispozitivului. Token-urile nu sunt salvate.', twoTitle: 'Compară două fișiere', twoA: 'Primul fișier: trage-l aici sau apasă', twoB: 'Al doilea fișier: trage-l aici sau apasă', twoSame: '✓ Fișierele sunt identice ({alg} egal)', twoDiff: '✗ Fișierele sunt diferite ({alg} diferit)', twoDiffSize: '✗ Fișierele sunt diferite ({alg} diferit, mărimea diferă cu {n})' },
-    en: { appName: 'Hash Generator', textLabel: 'Text to hash', textPh: 'Type or paste text', output: 'Output', upper: 'Uppercase', bytes: '{n} bytes (UTF-8)', cmpTitle: 'Compare with an expected hash', cmpPh: 'Paste the hash you expect', cmpMatch: '✓ Match: {alg}', cmpNo: '✗ No match (looks like {alg})', cmpUnknown: 'Not a recognised hash (hex or Base64).',
+      hmacTitle: 'HMAC', hmacHint: 'Semnează textul de mai sus cu o cheie secretă. Cheia nu este salvată.', key: 'Cheie secretă', keyIs: 'Cheia este', keyText: 'text', badHex: 'Cheia nu este hex valid.', batchTitle: 'Lot: câte un hash pe linie', batchPh: 'O valoare pe linie', batchCount: '{n} linii', proPitch: 'Hash și verificare pentru fișiere de orice mărime, compararea a două fișiere, liste de checksum-uri, HMAC cu cheie secretă, derivare de cheie PBKDF2 și hash pe loturi cu export CSV.', note: 'MD5, SHA-1 și CRC32 sunt bune pentru a găsi descărcări deteriorate, nu pentru securitate. Folosește SHA-256 sau mai puternic.', tokTitle: 'UUID și token-uri aleatorii', tokKind: 'Tip', tokHex: 'Token hex', tokB64: 'Token Base64URL', tokBytes: 'Lungime', tokCount: 'Câte', tokGen: 'Generează', tokCopyAll: 'Copiază tot', tokHint: 'Create cu generatorul securizat de numere aleatorii al dispozitivului. Token-urile nu sunt salvate.', twoTitle: 'Compară două fișiere', twoA: 'Primul fișier: trage-l aici sau apasă', twoB: 'Al doilea fișier: trage-l aici sau apasă', twoSame: '✓ Fișierele sunt identice ({alg} egal)', twoDiff: '✗ Fișierele sunt diferite ({alg} diferit)', twoDiffSize: '✗ Fișierele sunt diferite ({alg} diferit, mărimea diferă cu {n})' },
+    en: { appName: 'Hash Generator', eolLabel: 'Line endings', trimLabel: 'Trim spaces', eolHint: 'This box uses LF line endings. A file saved on Windows usually has CRLF: choose CRLF to get the same hash.', eolNorm: 'The hash is made from the adjusted text.', kdTitle: 'PBKDF2 key derivation', kdHint: 'Derives a key from the text above as the password, with a salt and many iterations. Nothing is saved.', kdSalt: 'Salt', kdSaltIs: 'Salt is', kdSaltGen: 'Random salt', kdIter: 'Iterations', kdLen: 'Key length (bytes)', kdRun: 'Derive key', kdKey: 'Key', kdStr: 'Stored form', kdBusy: 'Working…', kdDone: 'Done in {s} s.', kdBadIter: 'Iterations must be between 1 and 5,000,000.', kdBadLen: 'The length must be between 1 and 1024 bytes.', kdBadSalt: 'The salt is not valid hex.', kdNoSalt: 'Add a salt (or press “Random salt”).', textLabel: 'Text to hash', textPh: 'Type or paste text', output: 'Output', upper: 'Uppercase', bytes: '{n} bytes (UTF-8)', cmpTitle: 'Compare with an expected hash', cmpPh: 'Paste the hash you expect', cmpMatch: '✓ Match: {alg}', cmpNo: '✗ No match (looks like {alg})', cmpUnknown: 'Not a recognised hash (hex or Base64).',
       fileTitle: 'Hash and verify files', dropHint: 'Drop files here or click to choose. Files are read on this device and never uploaded.', algorithm: 'Algorithm', stop: 'Stop', csv: 'Save CSV', sumsLabel: 'Expected checksum (optional)', sumsPh: 'Paste a hash, a .sha256 line or SHA256SUMS contents', hashing: 'Hashing {name}… {p}%', fileOk: '✓ Matches the expected {alg}', fileBad: '✗ Does NOT match the expected {alg}', fileNoEntry: 'No expected checksum for this file', stopped: 'Stopped', readErr: 'The file could not be read', sumsLoaded: 'Checksums loaded from {name}',
-      hmacTitle: 'HMAC', hmacHint: 'Signs the text above with a secret key. The key is not saved.', key: 'Secret key', keyIs: 'Key is', keyText: 'text', badHex: 'The key is not valid hex.', batchTitle: 'Batch: one hash per line', batchPh: 'One value per line', batchCount: '{n} lines', proPitch: 'Hash and verify files of any size, compare two files side by side, checksum lists, HMAC with a secret key and batch hashing with CSV export.', note: 'MD5, SHA-1 and CRC32 are fine for spotting damaged downloads, not for security. Use SHA-256 or stronger.', tokTitle: 'Random UUID and tokens', tokKind: 'Type', tokHex: 'Hex token', tokB64: 'Base64URL token', tokBytes: 'Length', tokCount: 'How many', tokGen: 'Generate', tokCopyAll: 'Copy all', tokHint: "Made with your device's secure random number generator. Tokens are not saved.", twoTitle: 'Compare two files', twoA: 'First file: drop it here or click', twoB: 'Second file: drop it here or click', twoSame: '✓ The files are identical (same {alg})', twoDiff: '✗ The files are different ({alg} differs)', twoDiffSize: '✗ The files are different ({alg} differs, sizes differ by {n})' },
-    ru: { appName: 'Генератор хешей', textLabel: 'Текст для хеширования', textPh: 'Введите или вставьте текст', output: 'Формат', upper: 'Заглавные', bytes: '{n} байт (UTF-8)', cmpTitle: 'Сравнить с ожидаемым хешем', cmpPh: 'Вставьте ожидаемый хеш', cmpMatch: '✓ Совпадает: {alg}', cmpNo: '✗ Не совпадает (похоже на {alg})', cmpUnknown: 'Не похоже на известный хеш (hex или Base64).',
+      hmacTitle: 'HMAC', hmacHint: 'Signs the text above with a secret key. The key is not saved.', key: 'Secret key', keyIs: 'Key is', keyText: 'text', badHex: 'The key is not valid hex.', batchTitle: 'Batch: one hash per line', batchPh: 'One value per line', batchCount: '{n} lines', proPitch: 'Hash and verify files of any size, compare two files side by side, checksum lists, HMAC with a secret key, PBKDF2 key derivation and batch hashing with CSV export.', note: 'MD5, SHA-1 and CRC32 are fine for spotting damaged downloads, not for security. Use SHA-256 or stronger.', tokTitle: 'Random UUID and tokens', tokKind: 'Type', tokHex: 'Hex token', tokB64: 'Base64URL token', tokBytes: 'Length', tokCount: 'How many', tokGen: 'Generate', tokCopyAll: 'Copy all', tokHint: "Made with your device's secure random number generator. Tokens are not saved.", twoTitle: 'Compare two files', twoA: 'First file: drop it here or click', twoB: 'Second file: drop it here or click', twoSame: '✓ The files are identical (same {alg})', twoDiff: '✗ The files are different ({alg} differs)', twoDiffSize: '✗ The files are different ({alg} differs, sizes differ by {n})' },
+    ru: { appName: 'Генератор хешей', eolLabel: 'Концы строк', trimLabel: 'Обрезать пробелы', eolHint: 'В этом поле концы строк LF. Файл, сохранённый в Windows, обычно использует CRLF: выберите CRLF, чтобы получить тот же хеш.', eolNorm: 'Хеш считается по исправленному тексту.', kdTitle: 'Получение ключа PBKDF2', kdHint: 'Получает ключ из текста выше как пароля, с солью и множеством итераций. Ничего не сохраняется.', kdSalt: 'Соль', kdSaltIs: 'Соль —', kdSaltGen: 'Случайная соль', kdIter: 'Итерации', kdLen: 'Длина ключа (байт)', kdRun: 'Получить ключ', kdKey: 'Ключ', kdStr: 'Форма для хранения', kdBusy: 'Вычисление…', kdDone: 'Готово за {s} с.', kdBadIter: 'Число итераций — от 1 до 5 000 000.', kdBadLen: 'Длина — от 1 до 1024 байт.', kdBadSalt: 'Соль — не корректный hex.', kdNoSalt: 'Добавьте соль (или нажмите «Случайная соль»).', textLabel: 'Текст для хеширования', textPh: 'Введите или вставьте текст', output: 'Формат', upper: 'Заглавные', bytes: '{n} байт (UTF-8)', cmpTitle: 'Сравнить с ожидаемым хешем', cmpPh: 'Вставьте ожидаемый хеш', cmpMatch: '✓ Совпадает: {alg}', cmpNo: '✗ Не совпадает (похоже на {alg})', cmpUnknown: 'Не похоже на известный хеш (hex или Base64).',
       fileTitle: 'Хеш и проверка файлов', dropHint: 'Перетащите файлы сюда или нажмите, чтобы выбрать. Файлы читаются на этом устройстве и никуда не загружаются.', algorithm: 'Алгоритм', stop: 'Стоп', csv: 'Сохранить CSV', sumsLabel: 'Ожидаемая контрольная сумма (необязательно)', sumsPh: 'Вставьте хеш, строку .sha256 или содержимое SHA256SUMS', hashing: 'Вычисляется {name}… {p}%', fileOk: '✓ Совпадает с ожидаемым {alg}', fileBad: '✗ НЕ совпадает с ожидаемым {alg}', fileNoEntry: 'Нет ожидаемой суммы для этого файла', stopped: 'Остановлено', readErr: 'Не удалось прочитать файл', sumsLoaded: 'Контрольные суммы загружены из {name}',
-      hmacTitle: 'HMAC', hmacHint: 'Подписывает текст выше секретным ключом. Ключ не сохраняется.', key: 'Секретный ключ', keyIs: 'Ключ', keyText: 'текст', badHex: 'Ключ — не корректный hex.', batchTitle: 'Пакет: хеш для каждой строки', batchPh: 'Одно значение на строку', batchCount: 'Строк: {n}', proPitch: 'Хеш и проверка файлов любого размера, сравнение двух файлов, списки контрольных сумм, HMAC с секретным ключом и пакетное хеширование с экспортом CSV.', note: 'MD5, SHA-1 и CRC32 подходят для поиска повреждённых загрузок, но не для защиты. Используйте SHA-256 или надёжнее.', tokTitle: 'Случайные UUID и токены', tokKind: 'Тип', tokHex: 'Hex-токен', tokB64: 'Токен Base64URL', tokBytes: 'Длина', tokCount: 'Сколько', tokGen: 'Сгенерировать', tokCopyAll: 'Копировать все', tokHint: 'Создаются защищённым генератором случайных чисел устройства. Токены не сохраняются.', twoTitle: 'Сравнить два файла', twoA: 'Первый файл: перетащите сюда или нажмите', twoB: 'Второй файл: перетащите сюда или нажмите', twoSame: '✓ Файлы одинаковые ({alg} совпадает)', twoDiff: '✗ Файлы разные ({alg} не совпадает)', twoDiffSize: '✗ Файлы разные ({alg} не совпадает, размер отличается на {n})' }
+      hmacTitle: 'HMAC', hmacHint: 'Подписывает текст выше секретным ключом. Ключ не сохраняется.', key: 'Секретный ключ', keyIs: 'Ключ', keyText: 'текст', badHex: 'Ключ — не корректный hex.', batchTitle: 'Пакет: хеш для каждой строки', batchPh: 'Одно значение на строку', batchCount: 'Строк: {n}', proPitch: 'Хеш и проверка файлов любого размера, сравнение двух файлов, списки контрольных сумм, HMAC с секретным ключом, получение ключа PBKDF2 и пакетное хеширование с экспортом CSV.', note: 'MD5, SHA-1 и CRC32 подходят для поиска повреждённых загрузок, но не для защиты. Используйте SHA-256 или надёжнее.', tokTitle: 'Случайные UUID и токены', tokKind: 'Тип', tokHex: 'Hex-токен', tokB64: 'Токен Base64URL', tokBytes: 'Длина', tokCount: 'Сколько', tokGen: 'Сгенерировать', tokCopyAll: 'Копировать все', tokHint: 'Создаются защищённым генератором случайных чисел устройства. Токены не сохраняются.', twoTitle: 'Сравнить два файла', twoA: 'Первый файл: перетащите сюда или нажмите', twoB: 'Второй файл: перетащите сюда или нажмите', twoSame: '✓ Файлы одинаковые ({alg} совпадает)', twoDiff: '✗ Файлы разные ({alg} не совпадает)', twoDiffSize: '✗ Файлы разные ({alg} не совпадает, размер отличается на {n})' }
   };
   const H = HashKit;
   const $ = id => document.getElementById(id);
@@ -40,8 +40,14 @@
   }
 
   /* ---- text (gratuit) ---- */
+  const textValue = () => H.normalizeText($('text').value, { eol: $('eol').value, trim: $('trim').checked });
+  function eolInfo() { // valoarea unui textarea are mereu LF
+    const raw = $('text').value, changed = raw && textValue() !== raw;
+    $('eolInfo').textContent = [/\n/.test(raw) && $('eol').value === 'lf' ? Core.t('eolHint') : '', changed ? Core.t('eolNorm') : ''].filter(Boolean).join(' ');
+  }
   async function hashText() {
-    const seq = ++textSeq, bytes = H.utf8($('text').value);
+    const seq = ++textSeq, bytes = H.utf8(textValue());
+    eolInfo();
     const res = {};
     for (const a of H.ALGS) res[a] = await H.digest(a, bytes);
     if (seq !== textSeq) return;
@@ -136,8 +142,31 @@
     if (!isPro) { out.textContent = ''; return; }
     const key = $('hmacKeyFmt').value === 'hex' ? H.fromHex($('hmacKey').value) : H.utf8($('hmacKey').value);
     if (!key) { out.textContent = Core.t('badHex'); return; }
-    const r = await H.hmac(alg, key, H.utf8($('text').value));
+    const r = await H.hmac(alg, key, H.utf8(textValue()));
     if (seq === hmacSeq) out.textContent = fmt(r);
+  }
+
+  /* ---- PBKDF2 (Pro) ---- */
+  let kdSeq = 0, kdRes = '', kdStr = '';
+  function kdClear() { kdSeq++; kdRes = kdStr = ''; $('kdOut').textContent = ''; $('kdStrOut').textContent = ''; $('kdMsg').textContent = ''; $('kdRun').disabled = !isPro; }
+  async function kdRun() {
+    if (!isPro) return;
+    const iter = Math.floor(+$('kdIter').value), len = Math.floor(+$('kdLen').value), alg = $('kdAlg').value;
+    const salt = $('kdSaltFmt').value === 'hex' ? H.fromHex($('kdSalt').value) : H.utf8($('kdSalt').value);
+    kdClear();
+    if (!salt) { $('kdMsg').textContent = Core.t('kdBadSalt'); return; }
+    if (!salt.length) { $('kdMsg').textContent = Core.t('kdNoSalt'); return; }
+    if (!(iter >= 1 && iter <= H.PBKDF2_MAX)) { $('kdMsg').textContent = Core.t('kdBadIter'); return; }
+    if (!(len >= 1 && len <= 1024)) { $('kdMsg').textContent = Core.t('kdBadLen'); return; }
+    const seq = kdSeq, t0 = performance.now();
+    $('kdMsg').textContent = Core.t('kdBusy'); $('kdRun').disabled = true;
+    try {
+      const dk = await H.pbkdf2(alg, H.utf8(textValue()), salt, iter, len);
+      if (seq !== kdSeq) return;
+      kdRes = fmt(dk); kdStr = H.pbkdf2String(alg, iter, salt, dk);
+      $('kdOut').textContent = kdRes; $('kdStrOut').textContent = kdStr;
+      $('kdMsg').textContent = Core.t('kdDone', { s: new Intl.NumberFormat(Core.lang, { maximumFractionDigits: 2 }).format((performance.now() - t0) / 1000) });
+    } finally { if (seq === kdSeq) $('kdRun').disabled = !isPro; }
   }
 
   /* ---- lot (Pro) ---- */
@@ -204,7 +233,7 @@
   }
 
   function all() { renderText(); compare(); renderFiles(); hmac(); batch(); renderTwo(); }
-  const PRO_IDS = ['fileA', 'fileB', 'twoAlg', 'files', 'fileAlg', 'fileCsv', 'fileClear', 'fileStop', 'sums', 'hmacKey', 'hmacKeyFmt', 'hmacAlg', 'hmacCopy', 'batch', 'batchAlg', 'batchCsv'];
+  const PRO_IDS = ['fileA', 'fileB', 'twoAlg', 'files', 'fileAlg', 'fileCsv', 'fileClear', 'fileStop', 'sums', 'hmacKey', 'hmacKeyFmt', 'hmacAlg', 'hmacCopy', 'batch', 'batchAlg', 'batchCsv', 'kdSalt', 'kdSaltFmt', 'kdSaltGen', 'kdAlg', 'kdIter', 'kdLen', 'kdRun', 'kdCopy', 'kdStrCopy'];
   function lockPro() {
     PRO_IDS.forEach(id => { $(id).disabled = !isPro; });
     for (const id of ['drop', 'dropA', 'dropB']) $(id).setAttribute('aria-disabled', String(!isPro));
@@ -213,13 +242,14 @@
 
   /* ---- pornire ---- */
   for (const id of ['fileAlg', 'batchAlg', 'twoAlg']) for (const a of H.ALGS) { const o = el('option', null, H.NAMES[a]); o.value = a; $(id).append(o); }
-  const keep = { text: 'hashText', expected: 'hashCmp', fmt: 'hashFmt', batch: 'hashBatch', fileAlg: 'hashFileAlg', batchAlg: 'hashBatchAlg', twoAlg: 'hashTwoAlg', hmacAlg: 'hashHmacAlg' };
+  const keep = { eol: 'hashEol', kdAlg: 'hashKdAlg', kdIter: 'hashKdIter', text: 'hashText', expected: 'hashCmp', fmt: 'hashFmt', batch: 'hashBatch', fileAlg: 'hashFileAlg', batchAlg: 'hashBatchAlg', twoAlg: 'hashTwoAlg', hmacAlg: 'hashHmacAlg' };
   for (const id in keep) {
     const v = Core.store(keep[id]);
     if (v != null) $(id).value = v;
     if ($(id).tagName === 'SELECT' && $(id).selectedIndex < 0) $(id).selectedIndex = 0;
   }
   $('upper').checked = Core.store('hashUpper') === '1';
+  $('trim').checked = Core.store('hashTrim') === '1';
   const save = id => Core.store(keep[id], $(id).value);
   function upd() { $('upper').disabled = $('fmt').value === 'base64'; }
 
@@ -244,9 +274,19 @@
   }
   $('twoAlg').addEventListener('change', () => { save('twoAlg'); renderTwo(); hashTwo('A'); hashTwo('B'); });
   upd(); lockPro(); hashText();
-  $('text').addEventListener('input', () => { save('text'); hashText(); });
+  $('text').addEventListener('input', () => { save('text'); kdClear(); hashText(); });
+  $('eol').addEventListener('change', () => { save('eol'); kdClear(); hashText(); });
+  $('trim').addEventListener('change', () => { Core.store('hashTrim', $('trim').checked ? '1' : '0'); kdClear(); hashText(); });
+  for (const id of ['kdSalt', 'kdSaltFmt', 'kdLen']) $(id).addEventListener('input', kdClear);
+  for (const id of ['kdAlg', 'kdIter']) $(id).addEventListener('change', () => { save(id); kdClear(); });
+  $('kdSaltGen').addEventListener('click', () => { if (!isPro) return; $('kdSaltFmt').value = 'hex'; $('kdSalt').value = H.toHex(H.randomBytes(16)); kdClear(); });
+  $('kdRun').addEventListener('click', kdRun);
+  for (const [b, get] of [['kdCopy', () => kdRes], ['kdStrCopy', () => kdStr]]) $(b).addEventListener('click', async () => {
+    if (!get()) return;
+    try { await navigator.clipboard.writeText(get()); $(b).textContent = Core.t('copied'); setTimeout(() => { $(b).textContent = Core.t('copy'); }, 1200); } catch (e) { /* fără clipboard */ }
+  });
   $('expected').addEventListener('input', () => { save('expected'); compare(); });
-  for (const id of ['fmt', 'upper']) $(id).addEventListener('change', () => { save('fmt'); Core.store('hashUpper', $('upper').checked ? '1' : '0'); upd(); all(); });
+  for (const id of ['fmt', 'upper']) $(id).addEventListener('change', () => { save('fmt'); Core.store('hashUpper', $('upper').checked ? '1' : '0'); upd(); kdClear(); all(); });
   $('fileAlg').addEventListener('change', () => { save('fileAlg'); renderFiles(); run(); });
   $('sums').addEventListener('input', sumsChanged);
   $('files').addEventListener('change', e => { addFiles([...e.target.files]); e.target.value = ''; });

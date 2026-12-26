@@ -315,7 +315,51 @@
     return { same: toHex(a.res[alg]) === toHex(b.res[alg]), sizeDiff: b.size - a.size };
   }
 
-  const HashKit = { ALGS, NAMES, SIZE, createHasher, hashBytes, digest, hmac, hmacSync, utf8, toHex, toBase64, fromHex, format, algOfHex, parseSums, entryFor, compare, batch, toCsv, randomBytes, uuid4, toBase64Url, tokens, compareFiles };
+
+  /* ---- 1.2 gratuit: același text, aceleași octeți (spații la capete, sfârșit de rând) ---- */
+  /* eol: keep | lf | crlf; trim: taie spațiile de la începutul și sfârșitul textului; trimLines: și de la capătul fiecărui rând */
+  function normalizeText(text, o) {
+    o = o || {};
+    let t = String(text == null ? '' : text);
+    if (o.eol === 'lf') t = t.replace(/\r\n?/g, '\n');
+    else if (o.eol === 'crlf') t = t.replace(/\r\n?/g, '\n').replace(/\n/g, '\r\n');
+    if (o.trimLines) t = t.split(/(\r\n|\n|\r)/).map((x, i) => i % 2 ? x : x.replace(/[ \t]+$/, '')).join('');
+    if (o.trim) t = t.trim();
+    return t;
+  }
+  function eolKind(text) {
+    const t = String(text || ''), crlf = (t.match(/\r\n/g) || []).length, lf = (t.match(/\n/g) || []).length - crlf, cr = (t.match(/\r(?!\n)/g) || []).length;
+    const kinds = [crlf && 'crlf', lf && 'lf', cr && 'cr'].filter(Boolean);
+    return kinds.length > 1 ? 'mixed' : kinds[0] || 'none';
+  }
+
+  /* ---- 1.2 Pro: PBKDF2 (RFC 8018) cu HMAC-SHA ---- */
+  const PBKDF2_MAX = 5000000;
+  function pbkdf2Sync(alg, pass, salt, iter, len) {
+    const hl = SIZE[alg], out = new Uint8Array(len);
+    for (let blk = 1, pos = 0; pos < len; blk++) {
+      const s1 = new Uint8Array(salt.length + 4); s1.set(salt); s1[salt.length] = blk >>> 24; s1[salt.length + 1] = (blk >>> 16) & 255; s1[salt.length + 2] = (blk >>> 8) & 255; s1[salt.length + 3] = blk & 255;
+      let u = hmacSync(alg, pass, s1); const t = Uint8Array.from(u);
+      for (let i = 1; i < iter; i++) { u = hmacSync(alg, pass, u); for (let j = 0; j < hl; j++) t[j] ^= u[j]; }
+      out.set(t.subarray(0, Math.min(hl, len - pos)), pos); pos += hl;
+    }
+    return out;
+  }
+  async function pbkdf2(alg, pass, salt, iter, len) {
+    if (!SUBTLE[alg]) throw new RangeError('alg');
+    if (!Number.isInteger(iter) || iter < 1 || iter > PBKDF2_MAX) throw new RangeError('iterations');
+    if (!Number.isInteger(len) || len < 1 || len > 1024) throw new RangeError('length');
+    const s = subtle();
+    if (s && pass.length) {
+      const k = await s.importKey('raw', pass, 'PBKDF2', false, ['deriveBits']);
+      return new Uint8Array(await s.deriveBits({ name: 'PBKDF2', hash: SUBTLE[alg], salt, iterations: iter }, k, len * 8));
+    }
+    return pbkdf2Sync(alg, pass, salt, iter, len);
+  }
+  /* format PHC-like folosit de multe biblioteci: pbkdf2-sha256$iterații$salt_b64$hash_b64 */
+  function pbkdf2String(alg, iter, salt, dk) { return 'pbkdf2-' + alg + '$' + iter + '$' + toBase64(salt).replace(/=+$/, '') + '$' + toBase64(dk).replace(/=+$/, ''); }
+
+  const HashKit = { ALGS, NAMES, SIZE, createHasher, hashBytes, digest, hmac, hmacSync, utf8, toHex, toBase64, fromHex, format, algOfHex, parseSums, entryFor, compare, batch, toCsv, randomBytes, uuid4, toBase64Url, tokens, compareFiles, normalizeText, eolKind, pbkdf2, pbkdf2Sync, pbkdf2String, PBKDF2_MAX };
   if (typeof module !== 'undefined' && module.exports) module.exports = HashKit;
   else global.HashKit = HashKit;
 })(typeof window !== 'undefined' ? window : globalThis);

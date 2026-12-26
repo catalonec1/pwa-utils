@@ -32,6 +32,10 @@
   .chk { display: flex; gap: 8px; align-items: center; font-size: .95rem; color: var(--text); margin: 0; }
   .chk input { width: auto; }
   #note { margin: 8px 0 0; color: var(--warn); }
+  ul.tbl li { display: flex; gap: 8px; align-items: center; justify-content: space-between; padding: 4px 0; border-bottom: 1px solid var(--border); }
+  ul.tbl code { overflow-wrap: anywhere; }
+  .binds { display: grid; grid-template-columns: minmax(80px, max-content) minmax(0, 1fr); gap: 6px 10px; align-items: center; }
+  .binds code { font-size: .85rem; overflow-wrap: anywhere; }
   ol.stm { margin: 0; padding-left: 22px; }
   ol.stm li { padding: 6px 0; border-bottom: 1px solid var(--border); }
   ol.stm .row1 { display: flex; gap: 8px; align-items: center; justify-content: space-between; }
@@ -82,6 +86,11 @@
     <p class="muted hidden" id="note"></p>
   </section>
   <section class="card">
+    <h2 class="t" data-i18n="tbTitle">Tables used</h2>
+    <p class="muted" style="margin:0 0 8px" data-i18n="tbHint">Tables and views the SQL reads or changes. WITH names and DUAL are left out.</p>
+    <ul class="plain tbl" id="tables"></ul>
+  </section>
+  <section class="card">
     <h2 class="t"><span data-i18n="proOpts">PL/SQL and advanced options</span> <span class="pro-badge">PRO</span></h2>
     <div class="row">
       <label class="chk"><input type="checkbox" id="plsql" checked> <span data-i18n="plsqlOpt">Indent PL/SQL blocks</span></label>
@@ -105,6 +114,14 @@
     <pre class="code small" id="code" style="margin-top:10px"></pre>
   </section>
   <section class="card">
+    <h2 class="t"><span data-i18n="bdTitle">Fill in bind variables</span> <span class="pro-badge">PRO</span></h2>
+    <p class="muted" style="margin:0 0 8px" data-i18n="bdHint">Type a value for each :variable to get SQL you can run in a console. Numbers stay as they are, text is quoted, NULL and DATE '…' are kept. Empty fields leave the variable.</p>
+    <div class="binds" id="binds"></div>
+    <div class="ed-h" style="margin-top:8px"><span class="muted" id="bdSum" aria-live="polite"></span>
+      <span class="btns"><button id="bdCopy" data-i18n="copy">Copy</button></span></div>
+    <pre class="code small" id="bdOut"></pre>
+  </section>
+  <section class="card">
     <h2 class="t"><span data-i18n="cmpTitle">Compare two versions</span> <span class="pro-badge">PRO</span></h2>
     <label for="cmpSrc" data-i18n="cmpLabel">Second SQL, compared with the input above after formatting both the same way</label>
     <textarea id="cmpSrc" spellcheck="false" autocomplete="off"></textarea>
@@ -121,7 +138,7 @@
   </section>
   <section class="card pro-box hidden" id="proBox">
     <h2 class="t" style="margin-bottom:6px" data-i18n="proTitle">Pro version</h2>
-    <p class="muted" data-i18n="proPitch">PL/SQL block indentation, identifier case, aligned aliases, splitting a script into statements, copy as a Java, C#, Python or PL/SQL string with bind hints, comparing two versions, and saved snippets.</p>
+    <p class="muted" data-i18n="proPitch">PL/SQL block indentation, identifier case, aligned aliases, splitting a script into statements, copy as a Java, C#, Python or PL/SQL string with bind hints, filling in bind variables, comparing two versions, and saved snippets.</p>
     <button class="primary" id="proBuy" data-i18n="proBuy">Unlock Pro</button>
     <p class="muted" id="proStatus"></p>
   </section>
