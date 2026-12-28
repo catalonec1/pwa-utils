@@ -201,8 +201,8 @@ module.exports = {
     },
     {
       dir: 'time',
-      storeId: 'TBD',
-      packageId: 'TBD',
+      storeId: '9N5PFLLJ902N',
+      packageId: 'catalonec.StelarTimestampConverter',
       id: 'timestamp-converter',
       name: 'Stelar Timestamp Converter',
       short_name: 'Timestamps',
