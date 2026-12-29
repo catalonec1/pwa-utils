@@ -8,21 +8,24 @@
       verTitle: 'Verificare și semnare JWT (HS256/384/512)', secret: 'Cheie secretă', secretB64: 'Cheia este Base64', verify: 'Verifică', vOk: '✓ Semnătură validă ({alg})', vBad: '✗ Semnătura NU se potrivește ({alg})', vAlg: 'Algoritmul {alg} nu folosește o cheie secretă (doar HS256/384/512).', vSecret: 'Cheia nu este Base64 valid.', sign: 'Semnează conținutul editat', signed: 'Token nou semnat:',
       filesTitle: 'Fișiere în Base64 și data URI', dropHint: 'Trage fișiere aici sau apasă. Sunt citite pe acest dispozitiv și nu sunt încărcate nicăieri.', copyB64: 'Copiază Base64', copyUri: 'Copiază data URI', toFile: 'Base64 → fișier', toFilePh: 'Lipește Base64 sau un data URI', save: 'Salvează fișierul', detected: 'Tip detectat: {m}, {n} octeți',
       batchTitle: 'Pe loturi: câte o valoare pe linie', batchPh: 'O valoare pe linie (folosește codarea și direcția de mai sus)', batchErr: '⚠ eroare', copyAll: 'Copiază tot',
-      proPitch: 'Fișiere în Base64 și data URI și înapoi în fișiere, verificare și semnare JWT cu cheie secretă și codare pe loturi, câte o valoare pe linie.' },
+      dtTitle: 'Ce codare este? (detectare automată)', dtHint: 'Lipește un text codat: aplicația ghicește codarea și arată textul decodat.', dtNone: 'Nu seamănă cu nicio codare cunoscută.', dtOpen: 'Deschide', dtBin: 'date binare, {n} octeți, {m}', kJwt: 'JWT', kDataUri: 'Data URI', kUrl: 'Codare URL', kHtml: 'Entități HTML', kUni: 'Escape Unicode', kHex: 'Hex', kB64: 'Base64', kB64url: 'Base64URL', bxTitle: 'Base32 și Base58', bxAlg: 'Codare', bxB32: 'Base32 (RFC 4648)', bxB32h: 'Base32 hex', bxB58: 'Base58 (Bitcoin)', b32Char: 'Caracter nepermis „{ch}” la poziția {pos}.', b32Len: 'Lungime nevalidă pentru Base32.',
+      proPitch: 'Fișiere în Base64 și data URI și înapoi în fișiere, verificare și semnare JWT cu cheie secretă și codare pe loturi, câte o valoare pe linie. Plus Base32 și Base58.' },
     en: { appName: 'Base64 Encoder', family: 'Encoding', dir: 'Direction', enc: 'Encode', dec: 'Decode', input: 'Input', output: 'Result', swap: '⇅ Swap', urlSafe: 'Base64URL', pad: 'With “=” padding', urlMode: 'Mode', mComp: 'component', mFull: 'full URL', mForm: 'form (+)', htmlAll: 'Also non-ASCII characters', hexSep: 'Separator', none: 'none', space: 'space', upper: 'Uppercase', fUni: 'Unicode \\u',
       eChar: 'Invalid character “{ch}” at position {pos}.', ePad: '“=” can only be at the end.', eLen: 'The length is not valid Base64.', eUrl: 'Bad % sequence at position {pos}.', eHexChar: 'Not a hex character: “{ch}”.', eHexLen: 'Odd number of hex digits.', binary: 'The result is not UTF-8 text ({n} bytes). Pro: save it as a file.', stats: '{a} characters → {b} characters', qsTitle: 'Query parameters',
       jwtTitle: 'JWT decoder', jwtPh: 'Paste a JWT (eyJ…)', header: 'Header', payload: 'Payload', jParts: 'A JWT has three parts separated by dots.', jJson: 'The header or payload is not valid JSON.', sExpired: '✗ Expired', sValid: '✓ Still valid', sNotYet: '⏳ Not valid yet (nbf)', sNoExp: 'No expiry date', jwtNote: 'The token is only decoded here, not verified. It is not sent anywhere.',
       verTitle: 'Verify and sign JWT (HS256/384/512)', secret: 'Secret key', secretB64: 'Key is Base64', verify: 'Verify', vOk: '✓ Valid signature ({alg})', vBad: '✗ Signature does NOT match ({alg})', vAlg: '{alg} does not use a shared secret (only HS256/384/512).', vSecret: 'The key is not valid Base64.', sign: 'Sign the edited payload', signed: 'New signed token:',
       filesTitle: 'Files to Base64 and data URI', dropHint: 'Drop files here or click. They are read on this device and never uploaded.', copyB64: 'Copy Base64', copyUri: 'Copy data URI', toFile: 'Base64 → file', toFilePh: 'Paste Base64 or a data URI', save: 'Save file', detected: 'Detected type: {m}, {n} bytes',
       batchTitle: 'Batch: one value per line', batchPh: 'One value per line (uses the encoding and direction above)', batchErr: '⚠ error', copyAll: 'Copy all',
-      proPitch: 'Files to Base64 and data URIs and back to files, JWT verification and signing with a secret key, and batch encoding one value per line.' },
+      dtTitle: 'What encoding is this? (auto-detect)', dtHint: 'Paste encoded text: the app guesses the encoding and shows the decoded text.', dtNone: 'Does not look like any known encoding.', dtOpen: 'Open', dtBin: 'binary data, {n} bytes, {m}', kJwt: 'JWT', kDataUri: 'Data URI', kUrl: 'URL encoding', kHtml: 'HTML entities', kUni: 'Unicode escapes', kHex: 'Hex', kB64: 'Base64', kB64url: 'Base64URL', bxTitle: 'Base32 and Base58', bxAlg: 'Encoding', bxB32: 'Base32 (RFC 4648)', bxB32h: 'Base32 hex', bxB58: 'Base58 (Bitcoin)', b32Char: 'Character “{ch}” at position {pos} is not allowed.', b32Len: 'Invalid length for Base32.',
+      proPitch: 'Files to Base64 and data URIs and back to files, JWT verification and signing with a secret key, and batch encoding one value per line. Plus Base32 and Base58.' },
     ru: { appName: 'Кодировщик Base64', family: 'Кодировка', dir: 'Направление', enc: 'Кодировать', dec: 'Декодировать', input: 'Ввод', output: 'Результат', swap: '⇅ Поменять', urlSafe: 'Base64URL', pad: 'С «=» в конце', urlMode: 'Режим', mComp: 'компонент', mFull: 'весь URL', mForm: 'форма (+)', htmlAll: 'И не-ASCII символы', hexSep: 'Разделитель', none: 'нет', space: 'пробел', upper: 'Заглавные', fUni: 'Unicode \\u',
       eChar: 'Недопустимый символ «{ch}» в позиции {pos}.', ePad: '«=» может быть только в конце.', eLen: 'Недопустимая длина Base64.', eUrl: 'Ошибка в %-последовательности в позиции {pos}.', eHexChar: 'Не hex-символ: «{ch}».', eHexLen: 'Нечётное число hex-цифр.', binary: 'Результат — не текст UTF-8 ({n} байт). Pro: сохраните его как файл.', stats: '{a} символов → {b} символов', qsTitle: 'Параметры адреса',
       jwtTitle: 'Декодер JWT', jwtPh: 'Вставьте токен JWT (eyJ…)', header: 'Заголовок', payload: 'Содержимое', jParts: 'В JWT три части, разделённые точками.', jJson: 'Заголовок или содержимое — не корректный JSON.', sExpired: '✗ Истёк', sValid: '✓ Ещё действует', sNotYet: '⏳ Ещё не действует (nbf)', sNoExp: 'Без срока действия', jwtNote: 'Токен здесь только декодируется, не проверяется. Он никуда не отправляется.',
       verTitle: 'Проверка и подпись JWT (HS256/384/512)', secret: 'Секретный ключ', secretB64: 'Ключ в Base64', verify: 'Проверить', vOk: '✓ Подпись верна ({alg})', vBad: '✗ Подпись НЕ совпадает ({alg})', vAlg: '{alg} не использует общий секрет (только HS256/384/512).', vSecret: 'Ключ — не корректный Base64.', sign: 'Подписать изменённое содержимое', signed: 'Новый подписанный токен:',
       filesTitle: 'Файлы в Base64 и data URI', dropHint: 'Перетащите файлы сюда или нажмите. Они читаются на этом устройстве и никуда не загружаются.', copyB64: 'Копировать Base64', copyUri: 'Копировать data URI', toFile: 'Base64 → файл', toFilePh: 'Вставьте Base64 или data URI', save: 'Сохранить файл', detected: 'Тип: {m}, {n} байт',
       batchTitle: 'Пакетно: одно значение на строку', batchPh: 'Одно значение на строку (используются кодировка и направление выше)', batchErr: '⚠ ошибка', copyAll: 'Копировать все',
-      proPitch: 'Файлы в Base64 и data URI и обратно в файлы, проверка и подпись JWT секретным ключом и пакетное кодирование построчно.' }
+      dtTitle: 'Что это за кодировка? (автоопределение)', dtHint: 'Вставьте закодированный текст: приложение угадает кодировку и покажет расшифровку.', dtNone: 'Не похоже ни на одну известную кодировку.', dtOpen: 'Открыть', dtBin: 'двоичные данные, {n} байт, {m}', kJwt: 'JWT', kDataUri: 'Data URI', kUrl: 'URL-кодирование', kHtml: 'Сущности HTML', kUni: 'Unicode-экранирование', kHex: 'Hex', kB64: 'Base64', kB64url: 'Base64URL', bxTitle: 'Base32 и Base58', bxAlg: 'Кодировка', bxB32: 'Base32 (RFC 4648)', bxB32h: 'Base32 hex', bxB58: 'Base58 (Bitcoin)', b32Char: 'Символ «{ch}» в позиции {pos} недопустим.', b32Len: 'Неверная длина для Base32.',
+      proPitch: 'Файлы в Base64 и data URI и обратно в файлы, проверка и подпись JWT секретным ключом и пакетное кодирование построчно. А также Base32 и Base58.' }
   };
   const B = B64Kit;
   const $ = id => document.getElementById(id);
@@ -144,15 +147,52 @@
     for (const r of rows.slice(0, 300)) { const tr = el('tr'); tr.append(el('td', null, r.in), el('td', r.error ? 'bad' : null, r.error ? Core.t('batchErr') : r.out)); tb.append(tr); }
   }
 
+  /* ---- auto-detect (free) ---- */
+  const KIND = { jwt: 'kJwt', dataUri: 'kDataUri', url: 'kUrl', html: 'kHtml', uni: 'kUni', hex: 'kHex', b64: 'kB64', b64url: 'kB64url' };
+  const OPEN = { dataUri: 'b64', url: 'url', html: 'html', uni: 'uni', hex: 'hex', b64: 'b64', b64url: 'b64' };
+  function detect() {
+    const v = $('dtIn').value, out = $('dtOut');
+    Core.store('b64Detect', v);
+    out.textContent = '';
+    if (!v.trim()) return;
+    const list = B.detect(v);
+    if (!list.length) { out.append(el('p', 'muted', Core.t('dtNone'))); return; }
+    for (const c of list.slice(0, 4)) {
+      const d = el('div', 'file'), head = el('div', 'opts');
+      head.append(el('span', 'fn', Core.t(KIND[c.kind])));
+      const b = el('button', null, Core.t('dtOpen'));
+      b.addEventListener('click', () => {
+        if (c.kind === 'jwt') { $('jwt').value = v.trim(); jwt(); $('jwt').scrollIntoView({ block: 'center' }); return; }
+        $('family').value = OPEN[c.kind]; $('dir').value = 'd'; $('src').value = v.trim(); convert(); $('src').scrollIntoView({ block: 'center' });
+      });
+      head.append(b); d.append(head);
+      d.append(c.text ? el('pre', 'j', c.text.length > 2000 ? c.text.slice(0, 2000) + '…' : c.text) : el('code', 'out', Core.t('dtBin', { n: c.bytes || 0, m: c.mime || '' })));
+      out.append(d);
+    }
+  }
+
+  /* ---- Base32 / Base58 (Pro) ---- */
+  function bx() {
+    const out = $('bxOut'), msg = $('bxMsg'); out.value = ''; msg.textContent = ''; msg.className = 'st';
+    if (!isPro) return;
+    const a = $('bxAlg').value, d = $('bxDir').value, v = $('bxIn').value;
+    Core.store('b64Bx', JSON.stringify({ a, d, v }));
+    if (!v) return;
+    const r = B.run((a === 'b58' ? 'b58' : 'b32') + d, v, { b32hex: a === 'b32h', pad: true });
+    if (r.error) { msg.textContent = r.error === 'char' ? Core.t('b32Char', { ch: r.ch, pos: (r.pos || 0) + 1 }) : Core.t('b32Len'); msg.className = 'st bad'; return; }
+    out.value = r.text;
+    if (r.binary) msg.textContent = Core.t('binary', { n: r.bytes.length });
+  }
+
   function setPro(owned) {
     isPro = owned;
-    for (const id of ['jwtSecret', 'jwtSecretB64', 'jwtVerify', 'jwtSign', 'files', 'b64file', 'b64save', 'batch', 'batchCopy']) $(id).disabled = !owned;
+    for (const id of ['jwtSecret', 'jwtSecretB64', 'jwtVerify', 'jwtSign', 'files', 'b64file', 'b64save', 'batch', 'batchCopy', 'bxAlg', 'bxDir', 'bxIn', 'bxCopy']) $(id).disabled = !owned;
     $('drop').setAttribute('aria-disabled', String(!owned));
-    runBatch();
+    runBatch(); bx();
   }
 
   function init() {
-    Core.init(DICT, () => { convert(); jwt(); toFileInfo(); });
+    Core.init(DICT, () => { convert(); jwt(); toFileInfo(); detect(); bx(); });
     let st = {};
     try { st = JSON.parse(Core.store('b64State') || '{}') || {}; } catch (e) { st = {}; }
     $('src').value = st.src || '';
@@ -176,7 +216,12 @@
     $('b64save').addEventListener('click', () => { const f = isPro && toFileInfo(); if (f) save('decoded.' + f.ext, f.bytes, f.mime); });
     $('batch').addEventListener('input', runBatch);
     $('batchCopy').addEventListener('click', e => copy(batchOut, e.target));
-    convert(); jwt();
+    $('dtIn').value = Core.store('b64Detect') || '';
+    $('dtIn').addEventListener('input', detect);
+    try { const x = JSON.parse(Core.store('b64Bx') || 'null'); if (x) { $('bxAlg').value = x.a; $('bxDir').value = x.d; $('bxIn').value = x.v || ''; } } catch (e) { /* ignore */ }
+    for (const id of ['bxAlg', 'bxDir', 'bxIn']) $(id).addEventListener('input', bx);
+    $('bxCopy').addEventListener('click', e => copy($('bxOut').value, e.target));
+    convert(); jwt(); detect();
     Core.wirePro(SKU, setPro);
   }
   init();

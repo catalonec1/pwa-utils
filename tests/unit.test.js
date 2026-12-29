@@ -1917,3 +1917,57 @@ test('sql 1.2: tables used (free) and bind values (Pro)', () => {
   assert.equal(r.replaced, 3);
   assert.equal(SQ.literal('null'), 'NULL'); assert.equal(SQ.literal('-1.5e3'), '-1.5e3'); assert.equal(SQ.literal("date '2026-01-02'"), "DATE '2026-01-02'"); assert.equal(SQ.literal('007a'), "'007a'");
 });
+
+test('time 1.1: diff and durations', () => {
+  const a = TK.parse('2026-12-28T10:00:00Z'), b = TK.parse('2026-12-30T12:34:56.5Z');
+  const r = TK.diff(a, b);
+  assert.equal(r.text, '2d 2h 34m 56.5s'); assert.equal(r.iso, 'P2DT2H34M56.5S'); assert.equal(r.ms, 182096500);
+  assert.equal(TK.diff(b, a).iso, '-P2DT2H34M56.5S'); assert.equal(TK.diff(a, a).iso, 'PT0S'); assert.equal(TK.diff(a, a).text, '0s');
+  assert.equal(TK.diff(a, TK.parse('2026-12-31T10:00:00Z')).iso, 'P3D');
+  assert.equal(TK.parseDuration('1d 2h -30m'), 91800000); assert.equal(TK.parseDuration('+90s'), 90000); assert.equal(TK.parseDuration('1.5h'), 5400000);
+  assert.equal(TK.parseDuration('250ms'), 250); assert.equal(TK.parseDuration('P1DT2H30M'), 95400000); assert.equal(TK.parseDuration('-PT45M'), -2700000); assert.equal(TK.parseDuration('P2W'), 1209600000);
+  for (const x of ['', 'abc', '1x', '2h foo', 'P', 'PT']) assert.equal(TK.parseDuration(x), null, x);
+  assert.equal(TK.isoUTC(TK.addDuration(a, TK.parseDuration('-1d'))), '2026-12-27T10:00:00.000Z');
+  assert.equal(TK.addDuration({ ms: 8.64e15, sub: 0 }, 1), null);
+});
+
+test('cron 1.1: builder and run statistics', () => {
+  assert.equal(CK.build({ kind: 'minutes', every: 15 }), '*/15 * * * *');
+  assert.equal(CK.build({ kind: 'minutes', every: 1 }), '* * * * *');
+  assert.equal(CK.build({ kind: 'hourly', minute: 30 }), '30 * * * *');
+  assert.equal(CK.build({ kind: 'daily', time: '09:05' }), '5 9 * * *');
+  assert.equal(CK.build({ kind: 'weekly', time: '18:00', days: [5, 1, 2, 3, 4] }), '0 18 * * 1-5');
+  assert.equal(CK.build({ kind: 'weekly', time: '07:30', days: [0, 6] }), '30 7 * * 0,6');
+  assert.equal(CK.build({ kind: 'weekly', time: '08:00', days: [] }), '0 8 * * *');
+  assert.equal(CK.build({ kind: 'monthly', time: '02:00', dom: 'L' }), '0 2 L * *');
+  assert.equal(CK.build({ kind: 'monthly', time: '02:00', dom: 40 }), '0 2 31 * *');
+  assert.equal(CK.compactList([1, 2, 3, 5, 6, 0].sort()), '0-3,5,6');
+  const f = Date.UTC(2027, 0, 1), t = Date.UTC(2027, 0, 31, 23, 59, 59);
+  const r = CK.runStats('0 9 * * 1-5', f, t, 'UTC');
+  assert.equal(r.n, 21); assert.equal(r.first, Date.UTC(2027, 0, 1, 9)); assert.equal(r.last, Date.UTC(2027, 0, 29, 9));
+  assert.equal(r.minGap, 864e5); assert.equal(r.maxGap, 3 * 864e5); assert.equal(r.capped, false);
+  const d = CK.runStats('* * * * *', f, t, 'UTC', 1000); assert.equal(d.n, 1000); assert.equal(d.capped, true);
+  assert.equal(CK.runStats('0 9 * * *', Date.UTC(2027, 0, 1, 9), Date.UTC(2027, 0, 1, 9), 'UTC').n, 1);
+  assert.equal(CK.runStats('0 9 * * *', t, f, 'UTC'), null);
+});
+
+test('b64 1.1: Base32, Base58 and detect', () => {
+  const u = BK.utf8, dec = b => new TextDecoder().decode(b);
+  const v = { '': '', f: 'MY======', fo: 'MZXQ====', foo: 'MZXW6===', foob: 'MZXW6YQ=', fooba: 'MZXW6YTB', foobar: 'MZXW6YTBOI======' };
+  for (const [k, x] of Object.entries(v)) { assert.equal(BK.b32enc(u(k)), x); assert.equal(dec(BK.b32dec(x).bytes), k); }
+  assert.equal(BK.b32enc(u('foobar'), true), 'CPNMUOJ1E8======'); assert.equal(dec(BK.b32dec('cpnmuoj1e8', true).bytes), 'foobar');
+  assert.equal(BK.b32enc(u('f'), false, false), 'MY');
+  assert.deepEqual(BK.b32dec('MZ1'), { error: 'char', ch: '1', pos: 2 }); assert.equal(BK.b32dec('M').error, 'len');
+  assert.equal(BK.b58enc(u('Hello World!')), '2NEpo7TZRRrLZSi2U'); assert.equal(BK.b58enc(new Uint8Array([0, 0, 1, 2])), '115T');
+  assert.equal(dec(BK.b58dec('2NEpo7TZRRrLZSi2U').bytes), 'Hello World!'); assert.deepEqual([...BK.b58dec('115T').bytes], [0, 0, 1, 2]);
+  assert.deepEqual(BK.b58dec('0OIl'), { error: 'char', ch: '0', pos: 0 });
+  assert.equal(BK.run('b58e', 'Hello World!').text, '2NEpo7TZRRrLZSi2U'); assert.equal(BK.run('b32d', 'MZXW6===').text, 'foo');
+  const k = x => BK.detect(x).map(c => c.kind);
+  assert.deepEqual(k('SGVsbG8gd29ybGQh'), ['b64']); assert.equal(BK.detect('SGVsbG8gd29ybGQh')[0].text, 'Hello world!');
+  assert.equal(k('eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxIn0.abc')[0], 'jwt');
+  assert.deepEqual(k('a%20b%26c'), ['url']); assert.deepEqual(k('&lt;p&gt;'), ['html']); assert.deepEqual(k('\\u0041\\u00e9'), ['uni']);
+  assert.equal(k('48656c6c6f')[0], 'hex'); assert.equal(BK.detect('48656c6c6f')[0].text, 'Hello');
+  assert.equal(BK.detect('iVBORw0KGgoAAAANSUhEUg==')[0].mime, 'image/png');
+  assert.equal(k('data:text/plain;base64,SGk=')[0], 'dataUri'); assert.equal(k('PDw_Pz8-Pg')[0], 'b64url');
+  assert.deepEqual(BK.detect(''), []); assert.deepEqual(BK.detect('hello'), []);
+});

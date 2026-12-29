@@ -178,7 +178,47 @@
     return guess;
   }
 
-  const api = { UNITS, detectUnit, fromNumber, fromText, parse, toUnit, isoUTC, rfc2822, parts, offset, offsetStr, validZone, isoWeek, dayOfYear, relative, format, sql, batch, batchCsv, fromWall, csvCell };
+  /* duration between two moments → breakdown, ISO 8601 duration and total units */
+  function diff(a, b) {
+    let ms = b.ms - a.ms; const sign = ms < 0 ? -1 : 1; ms = Math.abs(ms);
+    const d = Math.floor(ms / 86400000), h = Math.floor(ms % 86400000 / 3600000), m = Math.floor(ms % 3600000 / 60000), s = Math.floor(ms % 60000 / 1000), r = ms % 1000;
+    const sec = s + (r ? '.' + String(r).padStart(3, '0').replace(/0+$/, '') : '');
+    let iso = 'P' + (d ? d + 'D' : '');
+    const tp = (h ? h + 'H' : '') + (m ? m + 'M' : '') + (s || r ? sec + 'S' : '');
+    iso += tp ? 'T' + tp : (d ? '' : 'T0S');
+    const parts = [];
+    if (d) parts.push(d + 'd'); if (h) parts.push(h + 'h'); if (m) parts.push(m + 'm'); if (s || r || !parts.length) parts.push(sec + 's');
+    return { ms: sign * ms, sign, d, h, m, s, rest: r, iso: (sign < 0 ? '-' : '') + iso, text: (sign < 0 ? '−' : '') + parts.join(' '),
+      totals: { s: sign * ms / 1000, min: sign * ms / 60000, h: sign * ms / 3600000, d: sign * ms / 86400000 } };
+  }
+
+  /* "1d 2h -30m", "+90s", "1.5h" or ISO 8601 "P1DT2H30M" / "-PT45M" → milliseconds (fixed units: w d h m s ms) */
+  const DUR_MS = { w: 604800000, d: 86400000, h: 3600000, m: 60000, s: 1000, ms: 1 };
+  function parseDuration(str) {
+    const s = String(str || '').trim();
+    if (!s) return null;
+    let m = /^([-+])?P(?:(\d+(?:[.,]\d+)?)W)?(?:(\d+(?:[.,]\d+)?)D)?(?:T(?:(\d+(?:[.,]\d+)?)H)?(?:(\d+(?:[.,]\d+)?)M)?(?:(\d+(?:[.,]\d+)?)S)?)?$/i.exec(s);
+    if (m && /\d/.test(s)) {
+      const n = i => m[i] ? parseFloat(m[i].replace(',', '.')) : 0;
+      const ms = n(2) * DUR_MS.w + n(3) * DUR_MS.d + n(4) * DUR_MS.h + n(5) * DUR_MS.m + n(6) * DUR_MS.s;
+      return Math.round(m[1] === '-' ? -ms : ms);
+    }
+    const re = /([-+])?\s*(\d+(?:[.,]\d+)?)\s*(ms|w|d|h|m|s)(?![a-z])/gi;
+    let total = 0, any = false, last = 0, k;
+    while ((k = re.exec(s))) {
+      if (s.slice(last, k.index).trim()) return null;
+      const v = parseFloat(k[2].replace(',', '.')) * DUR_MS[k[3].toLowerCase()];
+      total += k[1] === '-' ? -v : v; any = true; last = re.lastIndex;
+    }
+    if (!any || s.slice(last).trim()) return null;
+    return Math.round(total);
+  }
+  function addDuration(mo, ms) {
+    const r = mo.ms + ms;
+    return Math.abs(r) > MAX_MS ? null : { ms: r, sub: mo.sub || 0 };
+  }
+
+  const api = { UNITS, detectUnit, fromNumber, fromText, parse, toUnit, isoUTC, rfc2822, parts, offset, offsetStr, validZone, isoWeek, dayOfYear, relative, format, sql, batch, batchCsv, fromWall, csvCell, diff, parseDuration, addDuration };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else global.TimeKit = api;
 })(typeof window !== 'undefined' ? window : globalThis);
