@@ -137,6 +137,73 @@
   }
   function dataUri(bytes, mime) { return 'data:' + (mime || sniff(bytes).mime) + ';base64,' + b64enc(bytes); }
 
+  /* ---- Base32 (RFC 4648, also the "hex" alphabet) and Base58 (Bitcoin alphabet) ---- */
+  const B32 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567', B32H = '0123456789ABCDEFGHIJKLMNOPQRSTUV';
+  function b32enc(bytes, hex, pad) {
+    const al = hex ? B32H : B32;
+    let out = '', buf = 0, bits = 0;
+    for (const b of bytes) { buf = (buf << 8) | b; bits += 8; while (bits >= 5) { bits -= 5; out += al[(buf >> bits) & 31]; } buf &= (1 << bits) - 1; }
+    if (bits) out += al[(buf << (5 - bits)) & 31];
+    if (pad !== false) while (out.length % 8) out += '=';
+    return out;
+  }
+  function b32dec(str, hex) {
+    const al = hex ? B32H : B32;
+    const s = String(str).trim().replace(/\s+/g, '').toUpperCase().replace(/=+$/, '');
+    const bad = new RegExp('[^' + (hex ? '0-9A-V' : 'A-Z2-7') + ']').exec(s);
+    if (bad) return { error: 'char', ch: bad[0], pos: bad.index };
+    if ([1, 3, 6].includes(s.length % 8)) return { error: 'len' };
+    const out = [];
+    let buf = 0, bits = 0;
+    for (const c of s) { buf = (buf << 5) | al.indexOf(c); bits += 5; if (bits >= 8) { bits -= 8; out.push((buf >> bits) & 255); } buf &= (1 << bits) - 1; }
+    return { bytes: new Uint8Array(out) };
+  }
+  const B58 = '123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz';
+  function b58enc(bytes) {
+    let zeros = 0; while (zeros < bytes.length && bytes[zeros] === 0) zeros++;
+    let n = 0n; for (const b of bytes) n = n * 256n + BigInt(b);
+    let out = ''; while (n > 0n) { out = B58[Number(n % 58n)] + out; n /= 58n; }
+    return '1'.repeat(zeros) + out;
+  }
+  function b58dec(str) {
+    const s = String(str).trim();
+    let zeros = 0; while (zeros < s.length && s[zeros] === '1') zeros++;
+    let n = 0n;
+    for (let i = 0; i < s.length; i++) { const v = B58.indexOf(s[i]); if (v < 0) return { error: 'char', ch: s[i], pos: i }; n = n * 58n + BigInt(v); }
+    const body = []; while (n > 0n) { body.unshift(Number(n % 256n)); n /= 256n; }
+    return { bytes: new Uint8Array(zeros + body.length).map((_, i) => i < zeros ? 0 : body[i - zeros]) };
+  }
+
+  /* ---- auto-detect: what kind of encoded text is this? → candidates, most likely first ---- */
+  const printable = t => !/[\x00-\x08\x0b\x0c\x0e-\x1f\x7f\ufffd]/.test(t);
+  function detect(str) {
+    const t = String(str || '').trim(), out = [];
+    if (!t) return out;
+    const add = (kind, score, text, extra) => out.push(Object.assign({ kind, score, text }, extra || {}));
+    if (/^(?:Bearer\s+)?[\w-]+\.[\w-]+\.[\w-]*$/.test(t)) { const j = jwtDecode(t); if (!j.error) add('jwt', 100, JSON.stringify(j.payload, null, 2), { header: j.header }); }
+    let m = /^data:([^,;]*)(?:;[^,;]*)*;base64,/i.exec(t);
+    if (m) { const d = b64dec(t); if (!d.error) { const u = utf8dec(d.bytes); add('dataUri', 95, u.ok && printable(u.text) ? u.text : '', { mime: m[1] || sniff(d.bytes).mime, bytes: d.bytes.length }); } }
+    if (/%[0-9a-f]{2}/i.test(t)) { const r = urlDec(t, /\+/.test(t) && !/ /.test(t) ? 'form' : 'component'); if (!r.error && r.text !== t) add('url', 80, r.text); }
+    if (/&(?:#x[0-9a-f]+|#\d+|[a-z]+);/i.test(t)) { const r = htmlDec(t); if (r !== t) add('html', 78, r); }
+    if (/\\u\{?[0-9a-f]{4}|\\x[0-9a-f]{2}/i.test(t)) { const r = uniDec(t); if (r !== t) add('uni', 76, r); }
+    const hexs = t.replace(/^0x/i, '');
+    if (/^(?:[0-9a-f]{2}(?:[\s:,-]|0x)?)+$/i.test(hexs) && hexs.replace(/[^0-9a-f]/gi, '').length >= 4) {
+      const d = hexDec(t);
+      if (!d.error) { const u = utf8dec(d.bytes); add('hex', u.ok && printable(u.text) ? 70 : 40, u.ok && printable(u.text) ? u.text : '', { bytes: d.bytes.length, mime: sniff(d.bytes).mime }); }
+    }
+    const b = t.replace(/\s+/g, '');
+    if (!m && b.length >= 4 && /^[A-Za-z0-9+/\-_]+={0,2}$/.test(b) && b.length % 4 !== 1) {
+      const d = b64dec(b);
+      if (!d.error && d.bytes.length) {
+        const u = utf8dec(d.bytes), url = /[-_]/.test(b), txt = u.ok && printable(u.text);
+        const sn = sniff(d.bytes), known = !['application/octet-stream', 'text/plain'].includes(sn.mime);
+        const score = txt ? (/^[a-z]+$/i.test(b) && b.length < 12 ? 30 : 75) : known ? 72 : 20;
+        add(url ? 'b64url' : 'b64', score, txt ? u.text : '', { bytes: d.bytes.length, mime: sn.mime });
+      }
+    }
+    return out.sort((x, y) => y.score - x.score);
+  }
+
   /* one operation by name, for the text box and the batch mode */
   function run(op, text, opts) {
     opts = opts || {};
@@ -151,6 +218,10 @@
       case 'hexd': { const d = hexDec(text); if (d.error) return d; const u = utf8dec(d.bytes); return { text: u.text, binary: !u.ok, bytes: d.bytes }; }
       case 'unie': return { text: uniEnc(text) };
       case 'unid': return { text: uniDec(text) };
+      case 'b32e': return { text: b32enc(utf8(text), opts.b32hex, opts.pad) };
+      case 'b32d': { const d = b32dec(text, opts.b32hex); if (d.error) return d; const u = utf8dec(d.bytes); return { text: u.text, binary: !u.ok, bytes: d.bytes }; }
+      case 'b58e': return { text: b58enc(utf8(text)) };
+      case 'b58d': { const d = b58dec(text); if (d.error) return d; const u = utf8dec(d.bytes); return { text: u.text, binary: !u.ok, bytes: d.bytes }; }
     }
     return { error: 'op' };
   }
@@ -158,7 +229,7 @@
     return String(text).split(/\r?\n/).filter(l => l.length).map(l => { const r = run(op, l, opts); return { in: l, out: r.error ? null : r.text, error: r.error || null }; });
   }
 
-  const api = { utf8, utf8dec, b64enc, b64dec, hexEnc, hexDec, urlEnc, urlDec, query, htmlEnc, htmlDec, uniEnc, uniDec, jwtDecode, jwtTimes, jwtVerify, jwtSign, sniff, dataUri, run, batch };
+  const api = { utf8, utf8dec, b64enc, b64dec, hexEnc, hexDec, urlEnc, urlDec, query, htmlEnc, htmlDec, uniEnc, uniDec, jwtDecode, jwtTimes, jwtVerify, jwtSign, sniff, dataUri, run, batch, b32enc, b32dec, b58enc, b58dec, detect };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else global.B64Kit = api;
 })(typeof window !== 'undefined' ? window : globalThis);

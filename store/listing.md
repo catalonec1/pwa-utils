@@ -1018,6 +1018,19 @@ Pro (разовая покупка): тот же момент в любом сп
 
 **Pro add-on listing:** name „Stelar Timestamp Converter Pro”; EN: One-time purchase: any list of time zones, custom formats, SQL expressions for five databases and batch conversion of log lines with CSV export. RO: Cumpărare unică: orice listă de fusuri orare, formate personalizate, expresii SQL pentru cinci baze de date și conversie pe loturi a liniilor de log cu export CSV. RU: Разовая покупка: любой список часовых поясов, свои форматы, выражения SQL для пяти СУБД и пакетное преобразование строк лога с экспортом CSV.
 
+**Update 1.1 — What's new:**
+EN: Free: duration between two moments: paste two timestamps or dates and get the difference as days, hours, minutes and seconds, as an ISO 8601 duration (P1DT2H) and as total seconds, minutes, hours and days. Pro: add or subtract a duration from the moment you entered, written as 1d 2h -30m or as ISO 8601 (P1DT2H30M).
+RO: Gratuit: durata dintre două momente: lipești două timestamp-uri sau date și primești diferența în zile, ore, minute și secunde, ca durată ISO 8601 (P1DT2H) și ca total de secunde, minute, ore și zile. Pro: aduni sau scazi o durată din momentul introdus, scrisă ca 1d 2h -30m sau ISO 8601 (P1DT2H30M).
+RU: Бесплатно: длительность между двумя моментами: вставьте два timestamp или две даты и получите разницу в днях, часах, минутах и секундах, как длительность ISO 8601 (P1DT2H) и в сумме секунд, минут, часов и дней. Pro: прибавьте или вычтите длительность из введённого момента, в виде 1d 2h -30m или ISO 8601 (P1DT2H30M).
+
+**Updated description lines (1.1):**
+EN: • Duration between two timestamps or dates, also as ISO 8601
+EN: Pro line, add at the end: Plus adding and subtracting durations.
+RO: • Durata dintre două timestamp-uri sau date, și ca ISO 8601
+RO: Linia Pro, adaugă la final: Plus adunare și scădere de durate.
+RU: • Длительность между двумя timestamp или датами, также в ISO 8601
+RU: Строка Pro, добавить в конце: А также прибавление и вычитание длительностей.
+
 ## 17. Stelar Cron Explainer (`cron/`)
 
 Category: Developer tools. Name to reserve: **Stelar Cron Explainer**.
@@ -1061,6 +1074,19 @@ Pro (разовая покупка): до 100 будущих запусков в
 
 **Pro add-on listing:** name „Stelar Cron Explainer Pro”; EN: One-time purchase: up to 100 future runs in any time zone with CSV export, plus Oracle DBMS_SCHEDULER and Quartz conversion. RO: Cumpărare unică: până la 100 de rulări viitoare în orice fus orar cu export CSV, plus conversie Oracle DBMS_SCHEDULER și Quartz. RU: Разовая покупка: до 100 будущих запусков в любом часовом поясе с экспортом CSV и преобразование для Oracle DBMS_SCHEDULER и Quartz.
 
+**Update 1.1 — What's new:**
+EN: Free: build an expression: pick every N minutes, every hour, daily, weekly (choose the days) or monthly (a day or the last day) and the time, then use the expression with one click. Pro: runs in a period: pick two dates and see how many times the job runs, the first and last run, and the shortest and longest gap, in the time zone you chose.
+RO: Gratuit: construiești o expresie: alegi la fiecare N minute, în fiecare oră, zilnic, săptămânal (alegi zilele) sau lunar (o zi sau ultima zi) și ora, apoi folosești expresia dintr-un clic. Pro: rulări într-o perioadă: alegi două date și vezi de câte ori rulează jobul, prima și ultima rulare și cea mai mică și cea mai mare pauză, în fusul orar ales.
+RU: Бесплатно: сборка выражения: выберите каждые N минут, каждый час, ежедневно, еженедельно (с выбором дней) или ежемесячно (день или последний день) и время, затем используйте выражение одним кликом. Pro: запуски за период: выберите две даты и узнайте, сколько раз выполнится задание, первый и последний запуск, наименьший и наибольший интервал, в выбранном часовом поясе.
+
+**Updated description lines (1.1):**
+EN: • Build an expression from a simple schedule (minutes, hourly, daily, weekly, monthly)
+EN: Pro line, add at the end: Plus run counts and gaps over a period.
+RO: • Construiești o expresie dintr-un program simplu (minute, oră, zilnic, săptămânal, lunar)
+RO: Linia Pro, adaugă la final: Plus numărul de rulări și pauzele dintr-o perioadă.
+RU: • Сборка выражения из простого расписания (минуты, час, день, неделя, месяц)
+RU: Строка Pro, добавить в конце: А также число запусков и интервалы за период.
+
 ## 18. Stelar Base64 Encoder (`b64/`)
 
 Category: Developer tools. Name to reserve: **Stelar Base64 Encoder**.
@@ -1103,6 +1129,19 @@ Pro (разовая покупка): файлы в Base64 и data URI (тип о
 **Функция:** Кодирование и декодирование Base64, URL, HTML, hex и Unicode, декодер JWT, файлы в data URI
 
 **Pro add-on listing:** name „Stelar Base64 Encoder Pro”; EN: One-time purchase: files to Base64 and data URIs and back, JWT verification and signing with a secret key, and batch encoding. RO: Cumpărare unică: fișiere în Base64 și data URI și înapoi, verificare și semnare JWT cu cheie secretă și codare pe loturi. RU: Разовая покупка: файлы в Base64 и data URI и обратно, проверка и подпись JWT секретным ключом и пакетное кодирование.
+
+**Update 1.1 — What's new:**
+EN: Free: what encoding is this? Paste any encoded text and the app recognises Base64, Base64URL, hex, URL encoding, HTML entities, Unicode escapes, data URIs and JWTs, shows the decoded text and opens it in the converter with one click. Pro: Base32 (RFC 4648 and the hex alphabet) and Base58 (Bitcoin alphabet) encoding and decoding.
+RO: Gratuit: ce codare este? Lipești orice text codat și aplicația recunoaște Base64, Base64URL, hex, codare URL, entități HTML, escape Unicode, data URI și JWT, arată textul decodat și îl deschide în convertor dintr-un clic. Pro: codare și decodare Base32 (RFC 4648 și alfabetul hex) și Base58 (alfabetul Bitcoin).
+RU: Бесплатно: что это за кодировка? Вставьте любой закодированный текст, и приложение распознает Base64, Base64URL, hex, URL-кодирование, сущности HTML, Unicode-экранирование, data URI и JWT, покажет расшифровку и откроет её в конвертере одним кликом. Pro: кодирование и декодирование Base32 (RFC 4648 и алфавит hex) и Base58 (алфавит Bitcoin).
+
+**Updated description lines (1.1):**
+EN: • Auto-detect the encoding of pasted text and decode it
+EN: Pro line, add at the end: Plus Base32 and Base58.
+RO: • Detectarea automată a codării unui text lipit și decodarea lui
+RO: Linia Pro, adaugă la final: Plus Base32 și Base58.
+RU: • Автоопределение кодировки вставленного текста и его расшифровка
+RU: Строка Pro, добавить в конце: А также Base32 и Base58.
 
 ## 19. Stelar Text Diff (`diff/`)
 

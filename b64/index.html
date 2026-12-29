@@ -65,6 +65,12 @@
     <div id="qsBox" class="hidden"><h2 class="t" data-i18n="qsTitle">Query parameters</h2><table class="bt" id="qs"></table></div>
   </section>
   <section class="card">
+    <h2 class="t" data-i18n="dtTitle">What encoding is this? (auto-detect)</h2>
+    <p class="muted" style="margin:0 0 6px" data-i18n="dtHint">Paste encoded text.</p>
+    <textarea id="dtIn" spellcheck="false" style="min-height:70px"></textarea>
+    <div id="dtOut"></div>
+  </section>
+  <section class="card">
     <h2 class="t" data-i18n="jwtTitle">JWT decoder</h2>
     <textarea id="jwt" spellcheck="false" style="min-height:70px" data-i18n-ph="jwtPh" placeholder="Paste a JWT"></textarea>
     <p class="st bad" id="jwtErr"></p>
@@ -93,6 +99,18 @@
     <h2 class="t" style="margin-top:12px" data-i18n="toFile">Base64 → file</h2>
     <textarea id="b64file" spellcheck="false" style="min-height:70px" data-i18n-ph="toFilePh" placeholder="Paste Base64 or a data URI"></textarea>
     <div class="opts"><button id="b64save" data-i18n="save">Save file</button><span class="muted" id="b64fileInfo"></span></div>
+  </section>
+  <section class="card">
+    <h2 class="t"><span data-i18n="bxTitle">Base32 and Base58</span> <span class="pro-badge">PRO</span></h2>
+    <div class="opts">
+      <label class="chk" for="bxAlg"><span data-i18n="bxAlg">Encoding</span> <select id="bxAlg"><option value="b32" data-i18n="bxB32">Base32 (RFC 4648)</option><option value="b32h" data-i18n="bxB32h">Base32 hex</option><option value="b58" data-i18n="bxB58">Base58 (Bitcoin)</option></select></label>
+      <label class="chk" for="bxDir"><span data-i18n="dir">Direction</span> <select id="bxDir"><option value="e" data-i18n="enc">Encode</option><option value="d" data-i18n="dec">Decode</option></select></label>
+    </div>
+    <div class="two">
+      <div><label for="bxIn" data-i18n="input">Input</label><textarea id="bxIn" spellcheck="false"></textarea></div>
+      <div><label for="bxOut" data-i18n="output">Result</label><textarea id="bxOut" spellcheck="false" readonly></textarea></div>
+    </div>
+    <div class="opts"><button id="bxCopy" data-i18n="copy">Copy</button><span class="st" id="bxMsg" aria-live="polite"></span></div>
   </section>
   <section class="card">
     <h2 class="t"><span data-i18n="batchTitle">Batch: one value per line</span> <span class="pro-badge">PRO</span></h2>

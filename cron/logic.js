@@ -269,7 +269,48 @@
 
   const EXAMPLES = ['*/5 * * * *', '0 9 * * 1-5', '30 2 1 * *', '0 0 L * *', '0 8 * * MON#1', '0 */6 * * *', '15 14 1 */3 *', '0 22 * * 5L'];
   const MONTHS_SHORT = MON.map(m => m.charAt(0) + m.slice(1).toLowerCase()), DAYS_SHORT = DOW.map(m => m.charAt(0) + m.slice(1).toLowerCase());
-  const api = { MONTHS_SHORT, DAYS_SHORT, MACROS, parse, nextRuns, describe, oracle, quartz, csv, wall, toInstant, validZone, dayMatches, EXAMPLES };
+  /* ---- builder: simple schedule → expression ----
+     o = { kind:'minutes'|'hourly'|'daily'|'weekly'|'monthly', every, minute, time:'HH:MM', days:[0..6], dom } */
+  function build(o) {
+    const t = /^(\d{1,2}):(\d{2})$/.exec(o.time || '') || [0, '0', '0'];
+    const h = Math.min(23, +t[1]), mi = Math.min(59, +t[2]);
+    switch (o.kind) {
+      case 'minutes': { const n = Math.max(1, Math.min(59, +o.every || 1)); return n === 1 ? '* * * * *' : '*/' + n + ' * * * *'; }
+      case 'hourly': return Math.max(0, Math.min(59, +o.minute || 0)) + ' * * * *';
+      case 'daily': return mi + ' ' + h + ' * * *';
+      case 'weekly': {
+        const d = [...new Set((o.days || []).map(Number).filter(x => x >= 0 && x <= 6))].sort((a, b) => a - b);
+        return mi + ' ' + h + ' * * ' + (d.length ? compactList(d) : '*');
+      }
+      case 'monthly': { const dom = String(o.dom).toUpperCase() === 'L' ? 'L' : Math.max(1, Math.min(31, +o.dom || 1)); return mi + ' ' + h + ' ' + dom + ' * *'; }
+    }
+    return null;
+  }
+  /* [1,2,3,5] → "1-3,5" */
+  function compactList(xs) {
+    const out = [];
+    for (let i = 0; i < xs.length; i++) {
+      let j = i;
+      while (j + 1 < xs.length && xs[j + 1] === xs[j] + 1) j++;
+      out.push(j - i >= 2 ? xs[i] + '-' + xs[j] : j > i ? xs[i] + ',' + xs[j] : String(xs[i]));
+      i = j;
+    }
+    return out.join(',');
+  }
+
+  /* runs in [from, to] → { n, first, last, minGap, maxGap, capped } (ms; cap limits work for dense schedules) */
+  function runStats(c, from, to, tz, cap) {
+    if (typeof c === 'string') c = parse(c);
+    cap = cap || 10000;
+    if (!(to >= from)) return null;
+    const all = nextRuns(c, from - 1, cap + 1, tz).filter(t => t <= to);
+    const capped = all.length > cap, runs = capped ? all.slice(0, cap) : all;
+    let minGap = null, maxGap = null;
+    for (let i = 1; i < runs.length; i++) { const g = runs[i] - runs[i - 1]; if (minGap == null || g < minGap) minGap = g; if (maxGap == null || g > maxGap) maxGap = g; }
+    return { n: runs.length, first: runs[0] == null ? null : runs[0], last: runs.length ? runs[runs.length - 1] : null, minGap, maxGap, capped };
+  }
+
+  const api = { MONTHS_SHORT, DAYS_SHORT, MACROS, parse, nextRuns, describe, oracle, quartz, csv, wall, toInstant, validZone, dayMatches, EXAMPLES, build, compactList, runStats };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else global.CronKit = api;
 })(typeof window !== 'undefined' ? window : globalThis);

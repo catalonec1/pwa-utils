@@ -2409,6 +2409,117 @@ async function newPage(browser, base, opts = {}) {
     await ctx.close();
   });
 
+  await check('time 1.1: duration between moments (free); add duration locked', async () => {
+    const { ctx, page } = await newPage(browser, base);
+    await page.goto(base + 'time/');
+    await page.fill('#dfA', '1700000000');
+    await page.fill('#dfB', '2023-11-16T00:13:21.5+02:00');
+    const t = await page.textContent('#dfOut');
+    for (const v of ['1d 1.5s', 'P1DT1.5S', '86401.5']) assert.ok(t.includes(v), v);
+    await page.fill('#dfB', 'x');
+    assert.match(await page.textContent('#dfMsg'), /Not recognised/);
+    assert.ok(await page.isDisabled('#adDur'));
+    await page.reload();
+    assert.equal(await page.inputValue('#dfA'), '1700000000');
+    assert.deepEqual(page.errors, []);
+    await ctx.close();
+  });
+
+  await check('time 1.1: Pro add/subtract duration (EN)', async () => {
+    const { ctx, page } = await newPage(browser, base, { pro: true });
+    await page.goto(base + 'time/');
+    await page.waitForFunction(() => !document.getElementById('adDur').disabled);
+    await page.fill('#adDur', '1d 2h -30m');
+    assert.equal(await page.textContent('#adMsg'), 'Enter a timestamp above first.');
+    await page.fill('#in', '1700000000');
+    assert.match(await page.textContent('#adOut'), /2023-11-15T23:43:20\.000Z.*1700091800/);
+    await page.fill('#adDur', '-PT45M');
+    assert.match(await page.textContent('#adOut'), /2023-11-14T21:28:20\.000Z/);
+    await page.fill('#adDur', 'soon');
+    assert.equal(await page.textContent('#adMsg'), 'Duration not recognized.');
+    assert.deepEqual(page.errors, []);
+    await ctx.close();
+  });
+
+  await check('cron 1.1: builder (free); runs in a period locked', async () => {
+    const { ctx, page } = await newPage(browser, base);
+    await page.goto(base + 'cron/');
+    assert.equal(await page.textContent('#bOut'), '0 9 * * *');
+    await page.selectOption('#bKind', 'weekly');
+    assert.ok(await page.isVisible('#wDays')); assert.ok(await page.isHidden('#wEvery'));
+    await page.fill('#bTime', '18:30');
+    assert.equal(await page.textContent('#bOut'), '30 18 * * 1-5');
+    await page.locator('#bDays input[value="3"]').uncheck();
+    assert.equal(await page.textContent('#bOut'), '30 18 * * 1,2,4,5');
+    await page.click('#bUse');
+    assert.equal(await page.inputValue('#expr'), '30 18 * * 1,2,4,5');
+    assert.match(await page.textContent('#desc'), /18:30/);
+    await page.selectOption('#bKind', 'minutes'); await page.fill('#bEvery', '10');
+    assert.equal(await page.textContent('#bOut'), '*/10 * * * *');
+    for (const id of ['#stFrom', '#stTo']) assert.ok(await page.isDisabled(id), id);
+    assert.equal(await page.textContent('#stOut'), '');
+    await page.reload();
+    assert.equal(await page.inputValue('#bEvery'), '10');
+    assert.deepEqual(page.errors, []);
+    await ctx.close();
+  });
+
+  await check('cron 1.1: Pro runs in a period (RO)', async () => {
+    const { ctx, page } = await newPage(browser, base, { pro: true, locale: 'ro-RO' });
+    await page.goto(base + 'cron/');
+    await page.waitForFunction(() => !document.getElementById('stFrom').disabled);
+    await page.selectOption('#tz', 'UTC');
+    await page.fill('#expr', '0 9 * * 1-5');
+    await page.fill('#stFrom', '2027-01-01'); await page.fill('#stTo', '2027-01-31');
+    const t = await page.textContent('#stOut');
+    assert.match(t, /Rulări21/); assert.match(t, /Cea mai mică pauză1d/); assert.match(t, /Cea mai mare pauză3d/);
+    await page.fill('#stTo', '2026-12-01');
+    assert.match(await page.textContent('#stMsg'), /perioadă validă/);
+    await page.fill('#expr', '0 0 30 2 *'); await page.fill('#stTo', '2027-02-28');
+    assert.equal(await page.textContent('#stMsg'), 'Nicio rulare în perioadă.');
+    assert.deepEqual(page.errors, []);
+    await ctx.close();
+  });
+
+  await check('b64 1.1: auto-detect (free); Base32/58 locked', async () => {
+    const { ctx, page } = await newPage(browser, base);
+    await page.goto(base + 'b64/');
+    await page.fill('#dtIn', 'SGVsbG8gd29ybGQh');
+    assert.match(await page.textContent('#dtOut'), /Base64.*Hello world!/);
+    await page.click('#dtOut button');
+    assert.equal(await page.inputValue('#family'), 'b64'); assert.equal(await page.inputValue('#dir'), 'd');
+    assert.equal(await page.inputValue('#dst'), 'Hello world!');
+    await page.fill('#dtIn', 'a%20b%26c');
+    assert.match(await page.textContent('#dtOut'), /URL encoding.*a b&c/);
+    await page.fill('#dtIn', 'iVBORw0KGgoAAAANSUhEUg==');
+    assert.match(await page.textContent('#dtOut'), /image\/png/);
+    await page.fill('#dtIn', '!!');
+    assert.equal(await page.textContent('#dtOut'), 'Does not look like any known encoding.');
+    for (const id of ['#bxAlg', '#bxIn', '#bxCopy']) assert.ok(await page.isDisabled(id), id);
+    await page.reload();
+    assert.equal(await page.inputValue('#dtIn'), '!!');
+    assert.deepEqual(page.errors, []);
+    await ctx.close();
+  });
+
+  await check('b64 1.1: Pro Base32 and Base58 (RU)', async () => {
+    const { ctx, page } = await newPage(browser, base, { pro: true, locale: 'ru-RU' });
+    await page.goto(base + 'b64/');
+    await page.waitForFunction(() => !document.getElementById('bxIn').disabled);
+    await page.fill('#bxIn', 'foobar');
+    assert.equal(await page.inputValue('#bxOut'), 'MZXW6YTBOI======');
+    await page.selectOption('#bxAlg', 'b32h');
+    assert.equal(await page.inputValue('#bxOut'), 'CPNMUOJ1E8======');
+    await page.selectOption('#bxAlg', 'b58'); await page.fill('#bxIn', 'Hello World!');
+    assert.equal(await page.inputValue('#bxOut'), '2NEpo7TZRRrLZSi2U');
+    await page.selectOption('#bxDir', 'd'); await page.fill('#bxIn', '2NEpo7TZRRrLZSi2U');
+    assert.equal(await page.inputValue('#bxOut'), 'Hello World!');
+    await page.fill('#bxIn', '0O');
+    assert.match(await page.textContent('#bxMsg'), /Символ «0» в позиции 1/);
+    assert.deepEqual(page.errors, []);
+    await ctx.close();
+  });
+
   await browser.close();
   srv.close();
   console.log(`\n${passed} passed, ${failed} failed`);

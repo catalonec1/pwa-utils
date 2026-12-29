@@ -68,6 +68,23 @@
     <ul class="hl" id="dOut"></ul>
   </section>
   <section class="card">
+    <h2 class="t" data-i18n="durTitle">Duration between two moments</h2>
+    <p class="muted" style="margin:0 0 6px" data-i18n="durHint">A timestamp or date in both fields.</p>
+    <div class="row">
+      <div style="flex:1 1 220px"><label for="dfA" data-i18n="dFrom">From</label><input id="dfA" spellcheck="false" autocomplete="off" placeholder="1700000000"></div>
+      <div style="flex:1 1 220px"><label for="dfB" data-i18n="dTo">To</label><input id="dfB" spellcheck="false" autocomplete="off" placeholder="2026-12-28T10:30:00Z"></div>
+    </div>
+    <p class="muted" id="dfMsg" aria-live="polite"></p>
+    <ul class="hl" id="dfOut"></ul>
+  </section>
+  <section class="card">
+    <h2 class="t"><span data-i18n="addTitle">Add or subtract a duration</span> <span class="pro-badge">PRO</span></h2>
+    <p class="muted" style="margin:0 0 6px" data-i18n="addHint">Applied to the moment above.</p>
+    <div class="row"><div style="flex:1 1 240px"><label for="adDur" data-i18n="durLabel">Duration</label><input id="adDur" spellcheck="false" autocomplete="off" placeholder="1d 2h -30m"></div></div>
+    <p class="muted" id="adMsg" aria-live="polite"></p>
+    <ul class="hl" id="adOut"></ul>
+  </section>
+  <section class="card">
     <h2 class="t"><span data-i18n="zonesTitle">The same moment in other time zones</span> <span class="pro-badge">PRO</span></h2>
     <p class="muted" style="margin:0 0 6px" data-i18n="zonesHint">One IANA time zone per line.</p>
     <textarea id="zones" class="in" spellcheck="false"></textarea>
