@@ -214,8 +214,8 @@ module.exports = {
     },
     {
       dir: 'cron',
-      storeId: 'TBD',
-      packageId: 'TBD',
+      storeId: '9P5371HX9PQL',
+      packageId: 'catalonec.StelarCronExplainer',
       id: 'cron-explainer',
       name: 'Stelar Cron Explainer',
       short_name: 'Cron',
