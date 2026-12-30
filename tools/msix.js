@@ -38,11 +38,13 @@ async function build(a) {
   for (let attempt = 1; attempt <= 4; attempt++) {
     res = await fetch(ENDPOINT, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
     buf = Buffer.from(await res.arrayBuffer());
-    if (res.ok) break;
-    console.log(`${a.dir}: attempt ${attempt} HTTP ${res.status} ${buf.toString('utf8').slice(0, 200)}`);
+    // a 200 with an HTML error page (service container down) is not a package either
+    const zip = buf.length > 4 && buf[0] === 0x50 && buf[1] === 0x4b;
+    if (res.ok && zip) break;
+    console.log(`${a.dir}: attempt ${attempt} HTTP ${res.status}${res.ok ? ' (not a zip)' : ''} ${buf.toString('utf8').slice(0, 200)}`);
     if (attempt < 4) await new Promise(r => setTimeout(r, 60000));
   }
-  if (!res.ok) throw new Error(`${a.dir}: HTTP ${res.status} ${buf.toString('utf8').slice(0, 800)}`);
+  if (!res.ok || buf[0] !== 0x50 || buf[1] !== 0x4b) throw new Error(`${a.dir}: HTTP ${res.status} ${res.ok ? '(not a zip) ' : ''}${buf.toString('utf8').slice(0, 800)}`);
   fs.mkdirSync(OUT, { recursive: true });
   fs.writeFileSync(path.join(OUT, a.dir + '.zip'), buf);
   console.log(`${a.dir}: ${buf.length} bytes`);
