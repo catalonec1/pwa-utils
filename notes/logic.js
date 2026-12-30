@@ -129,6 +129,26 @@
     return notes.filter(n => (!tag || tags(n.text).includes(tag)) && words.every(w => fold(n.text).includes(w)));
   }
   /* pinned first, then most recently changed */
+  /* headings outside code fences: [{ level, text, line }] (line counted from 0) */
+  function outline(md) {
+    const out = [], lines = String(md).replace(/\r\n?/g, '\n').split('\n');
+    let fence = null;
+    lines.forEach((l, i) => {
+      const f = /^(```|~~~)/.exec(l);
+      if (f) { fence = fence ? (l.startsWith(fence) ? null : fence) : f[1]; return; }
+      if (fence) return;
+      const m = /^(#{1,6})\s+(.*?)\s*#*\s*$/.exec(l);
+      if (m && m[2]) out.push({ level: m[1].length, text: m[2].replace(/[*_`~]/g, ''), line: i });
+    });
+    return out;
+  }
+  /* a standalone HTML page for one note (same safe renderer as the preview) */
+  function toHtml(md, opt) {
+    opt = opt || {};
+    const t = esc(title(md) || 'Note'), dark = opt.theme === 'dark';
+    return '<!DOCTYPE html>\n<html lang="' + esc(opt.lang || 'en') + '"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + t + '</title>\n<style>body{max-width:760px;margin:32px auto;padding:0 16px;font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;' + (dark ? 'background:#16181d;color:#e6e6e6' : 'background:#fff;color:#1d1f24') + '}a{color:' + (dark ? '#8ab4f8' : '#1a56c4') + '}pre,code{font-family:ui-monospace,Consolas,monospace;background:' + (dark ? '#23262d' : '#f2f3f5') + ';border-radius:4px}pre{padding:10px;overflow:auto}code{padding:1px 4px}pre code{padding:0}blockquote{margin:0;padding-left:12px;border-left:3px solid #888;color:#888}table{border-collapse:collapse}td,th{border:1px solid #8886;padding:4px 8px}img{max-width:100%}</style></head>\n<body>\n' + render(md) + '\n</body></html>\n';
+  }
+
   function sorted(notes) { return notes.slice().sort((a, b) => (b.pin ? 1 : 0) - (a.pin ? 1 : 0) || b.updated - a.updated); }
 
   function fileName(t, used) {
@@ -179,7 +199,7 @@
     return list.filter(n => n && typeof n.text === 'string').map(n => ({ id: String(n.id || Math.random().toString(36).slice(2)), text: n.text, pin: !!n.pin, created: +n.created || Date.now(), updated: +n.updated || Date.now() }));
   }
 
-  const api = { esc, inline, render, toggleTask, title, tags, counts, search, sorted, fileName, crc32, zip, parseBackup, fold };
+  const api = { esc, inline, render, toggleTask, title, tags, counts, search, sorted, fileName, crc32, zip, parseBackup, fold, outline, toHtml };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else global.NotesKit = api;
 })(typeof window !== 'undefined' ? window : globalThis);

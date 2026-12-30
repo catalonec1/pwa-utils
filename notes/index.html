@@ -48,6 +48,7 @@
   .file-btn { display: inline-block; border: 1px solid var(--border); border-radius: 10px; padding: 9px 11px; cursor: pointer; background: var(--card); color: var(--text); font-size: 1rem; margin: 0; }
   .file-btn input { display: none; }
   .file-btn:has(input:disabled) { opacity: .5; cursor: not-allowed; }
+  ul.toc { list-style: none; margin: 0; padding: 0; } ul.toc li button { background: none; border: 0; padding: 2px 0; text-align: left; cursor: pointer; color: inherit; width: 100%; } ul.toc li button:hover { text-decoration: underline; }
 </style>
 </head>
 <body>
@@ -72,6 +73,10 @@
         <h2 class="t"><span data-i18n="tagsTitle">Tags</span> <span class="pro-badge">PRO</span></h2>
         <div class="chips" id="tags"></div>
       </section>
+      <section class="card">
+        <h2 class="t" data-i18n="tocTitle">Contents</h2>
+        <ul class="toc" id="toc"></ul>
+      </section>
     </div>
     <div>
       <section class="card">
@@ -80,6 +85,7 @@
           <span class="grow"></span>
           <button id="pin">📌 Pin</button>
           <button id="exportMd" data-i18n="exportMd">Save .md</button>
+          <button id="exportHtml"><span data-i18n="exportHtml">Save .html</span> <span class="pro-badge">PRO</span></button>
           <button id="del" data-i18n="del">Delete</button>
         </div>
         <div class="work" id="work">

@@ -2520,6 +2520,103 @@ async function newPage(browser, base, opts = {}) {
     await ctx.close();
   });
 
+  await check('diff 1.1: jump between changes (free); apply patch locked', async () => {
+    const { ctx, page } = await newPage(browser, base);
+    await page.goto(base + 'diff/');
+    await page.fill('#a', 'one\ntwo\nthree\nfour\nfive\nsix\nseven\neight\nnine\nten');
+    await page.fill('#b', 'ONE\ntwo\nthree\nfour\nfive\nsix\nseven\neight\nnine\nTEN');
+    await page.waitForFunction(() => document.getElementById('navPos').textContent === 'Change – of 2');
+    await page.click('#nextCh');
+    assert.equal(await page.textContent('#navPos'), 'Change 1 of 2');
+    await page.click('#nextCh'); await page.click('#nextCh');
+    assert.equal(await page.textContent('#navPos'), 'Change 1 of 2');
+    await page.click('#prevCh');
+    assert.equal(await page.textContent('#navPos'), 'Change 2 of 2');
+    assert.equal(await page.locator('#out tr.cur').count(), 1);
+    for (const id of ['#apIn', '#apRun', '#apUse']) assert.ok(await page.isDisabled(id), id);
+    assert.deepEqual(page.errors, []);
+    await ctx.close();
+  });
+
+  await check('diff 1.1: Pro apply a patch with offset (RO)', async () => {
+    const { ctx, page } = await newPage(browser, base, { pro: true, locale: 'ro-RO' });
+    await page.goto(base + 'diff/');
+    await page.waitForFunction(() => !document.getElementById('apRun').disabled);
+    await page.fill('#a', 'x\ny\none\ntwo\nthree\nfour\n');
+    await page.fill('#apIn', '--- a\n+++ b\n@@ -1,3 +1,3 @@\n one\n-two\n+TWO\n three\n');
+    await page.click('#apRun');
+    assert.equal(await page.textContent('#apOut'), 'x\ny\none\nTWO\nthree\nfour\n');
+    assert.match(await page.textContent('#apMsg'), /Aplicate 1 din 1 blocuri\. Bloc 1 mutat cu \+2 linii\./);
+    await page.click('#apUse');
+    assert.equal(await page.inputValue('#b'), 'x\ny\none\nTWO\nthree\nfour\n');
+    await page.fill('#apIn', 'nimic');
+    await page.click('#apRun');
+    assert.equal(await page.textContent('#apMsg'), 'Nu am găsit niciun bloc @@ în patch.');
+    assert.deepEqual(page.errors, []);
+    await ctx.close();
+  });
+
+  await check('notes 1.1: contents from headings (free); HTML export locked', async () => {
+    const { ctx, page } = await newPage(browser, base);
+    await page.goto(base + 'notes/');
+    await page.click('#newNote');
+    await page.fill('#editor', '# Trip\n\n## Day 1\ntext\n```\n# code\n```\n## Day 2');
+    await page.waitForFunction(() => document.querySelectorAll('#toc li button').length === 3);
+    assert.deepEqual(await page.$$eval('#toc li button', b => b.map(x => x.textContent)), ['Trip', 'Day 1', 'Day 2']);
+    await page.click('#toc li:nth-child(3) button');
+    assert.ok(await page.isDisabled('#exportHtml'));
+    await page.fill('#editor', 'plain');
+    await page.waitForFunction(() => document.getElementById('toc').textContent.includes('Add headings'));
+    assert.deepEqual(page.errors, []);
+    await ctx.close();
+  });
+
+  await check('notes 1.1: Pro export note as HTML (RU)', async () => {
+    const { ctx, page } = await newPage(browser, base, { pro: true, locale: 'ru-RU' });
+    await page.goto(base + 'notes/');
+    await page.waitForFunction(() => !document.getElementById('exportHtml').disabled);
+    await page.click('#newNote');
+    await page.fill('#editor', '# Spisok\n\nсписок\n\n- [x] хлеб\n<script>alert(1)</script>');
+    const [dl] = await Promise.all([page.waitForEvent('download'), page.click('#exportHtml')]);
+    assert.equal(dl.suggestedFilename(), 'Spisok.html');
+    const h = fs.readFileSync(await dl.path(), 'utf8');
+    assert.match(h, /^<!DOCTYPE html>/); assert.match(h, /<html lang="ru">/); assert.match(h, /<h1>Spisok<\/h1>.*<p>список<\/p>/s);
+    assert.ok(!h.includes('<script>'));
+    assert.deepEqual(page.errors, []);
+    await ctx.close();
+  });
+
+  await check('fake 1.1: IPv4, URL and color types (free); XML/JSON Lines locked', async () => {
+    const { ctx, page } = await newPage(browser, base);
+    await page.goto(base + 'fake/');
+    await page.selectOption('#fields tr:nth-child(2) select', 'ipv4');
+    await page.selectOption('#fields tr:nth-child(3) select', 'url');
+    await page.selectOption('#fields tr:nth-child(4) select', 'color');
+    await page.waitForFunction(() => /\n1,(192\.0\.2|198\.51\.100|203\.0\.113)\.\d+,https:\/\/[a-z.]+example\.(com|org|net)\/\S+,#[0-9a-f]{6},/.test(document.getElementById('out').value));
+    for (const id of ['#optXml', '#optJsonl']) assert.ok(await page.isDisabled(id), id);
+    assert.deepEqual(page.errors, []);
+    await ctx.close();
+  });
+
+  await check('fake 1.1: Pro XML with root name and JSON Lines download', async () => {
+    const { ctx, page } = await newPage(browser, base, { pro: true });
+    await page.goto(base + 'fake/');
+    await page.waitForFunction(() => !document.getElementById('optXml').disabled);
+    await page.selectOption('#fmt', 'xml');
+    await page.waitForSelector('#table', { state: 'visible' }); assert.ok(await page.isHidden('#dialect'));
+    await page.fill('#table', 'people');
+    await page.waitForFunction(() => document.getElementById('out').value.startsWith('<?xml version="1.0" encoding="UTF-8"?>\n<people>\n  <row>\n    <id>1</id>'));
+    await page.selectOption('#fmt', 'jsonl');
+    await page.waitForFunction(() => document.getElementById('out').value.startsWith('{"id":1,'));
+    await page.waitForSelector('#table', { state: 'hidden' });
+    const lines = (await page.inputValue('#out')).trim().split('\n');
+    assert.equal(lines.length, 20); assert.equal(JSON.parse(lines[19]).id, 20);
+    const [dl] = await Promise.all([page.waitForEvent('download'), page.click('#download')]);
+    assert.equal(dl.suggestedFilename(), 'people.jsonl');
+    assert.deepEqual(page.errors, []);
+    await ctx.close();
+  });
+
   await browser.close();
   srv.close();
   console.log(`\n${passed} passed, ${failed} failed`);

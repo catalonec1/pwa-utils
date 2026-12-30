@@ -6,15 +6,18 @@
     ro: { appName: 'Notițe Markdown', newNote: '+ Notiță nouă', searchPh: 'Caută în notițe', all: 'toate', count: 'Notițe: {n}', countFree: 'Notițe: {n} din {max} (Pro: nelimitat)', limit: 'Ai ajuns la {max} notițe. Pro deblochează notițe nelimitate.', untitled: 'Fără titlu', none: 'Nicio notiță găsită.',
       edit: 'Editare', preview: 'Previzualizare', split: 'Ambele', pin: '📌 Fixează', unpin: '📌 Desprinde', del: 'Șterge', delSure: 'Sigur? Apasă din nou', exportMd: 'Salvează .md', counts: '{w} cuvinte · {c} caractere', tasks: ' · sarcini {d}/{t}', saved: 'Salvat', editorPh: '# Titlu\n\nScrie aici. **aldin**, *cursiv*, - liste, - [ ] sarcini, #etichete', welcome: '# Bun venit\n\nNotițele se salvează automat pe acest dispozitiv.\n\n- **aldin**, *cursiv*, `cod`, [link](https://example.com)\n- [ ] o sarcină de bifat în previzualizare\n- #etichete pentru filtrare (Pro)\n\n| Coloană | Valoare |\n|---|--:|\n| A | 1 |',
       toolsTitle: 'Import, export și copie de siguranță', importMd: 'Importă fișiere .md/.txt', exportZip: 'Exportă toate (.zip)', backup: 'Copie de siguranță (.json)', restore: 'Restaurează din copie', imported: 'Importate: {n}', restored: 'Restaurate: {n} notițe noi', badBackup: 'Fișierul nu este o copie de siguranță validă.', tagsTitle: 'Etichete',
-      proPitch: 'Notițe nelimitate, filtrare după #etichete, import de fișiere .md, export al tuturor notițelor ca .zip și copie de siguranță cu restaurare.' },
+      tocTitle: 'Cuprins', tocNone: 'Adaugă titluri cu # ca să apară cuprinsul.', exportHtml: 'Salvează .html',
+      proPitch: 'Notițe nelimitate, filtrare după #etichete, import de fișiere .md, export al tuturor notițelor ca .zip și copie de siguranță cu restaurare, export ca pagină HTML.' },
     en: { appName: 'Markdown Notes', newNote: '+ New note', searchPh: 'Search notes', all: 'all', count: 'Notes: {n}', countFree: 'Notes: {n} of {max} (Pro: unlimited)', limit: 'You have {max} notes. Pro unlocks unlimited notes.', untitled: 'Untitled', none: 'No notes found.',
       edit: 'Edit', preview: 'Preview', split: 'Both', pin: '📌 Pin', unpin: '📌 Unpin', del: 'Delete', delSure: 'Sure? Click again', exportMd: 'Save .md', counts: '{w} words · {c} characters', tasks: ' · tasks {d}/{t}', saved: 'Saved', editorPh: '# Title\n\nWrite here. **bold**, *italic*, - lists, - [ ] tasks, #tags', welcome: '# Welcome\n\nNotes are saved automatically on this device.\n\n- **bold**, *italic*, `code`, [link](https://example.com)\n- [ ] a task you can tick in the preview\n- #tags for filtering (Pro)\n\n| Column | Value |\n|---|--:|\n| A | 1 |',
       toolsTitle: 'Import, export and backup', importMd: 'Import .md/.txt files', exportZip: 'Export all (.zip)', backup: 'Backup (.json)', restore: 'Restore from backup', imported: 'Imported: {n}', restored: 'Restored: {n} new notes', badBackup: 'The file is not a valid backup.', tagsTitle: 'Tags',
-      proPitch: 'Unlimited notes, filter by #tags, import .md files, export all notes as a .zip, and backup with restore.' },
+      tocTitle: 'Contents', tocNone: 'Add headings with # to see the contents.', exportHtml: 'Save .html',
+      proPitch: 'Unlimited notes, filter by #tags, import .md files, export all notes as a .zip, and backup with restore, export as an HTML page.' },
     ru: { appName: 'Заметки Markdown', newNote: '+ Новая заметка', searchPh: 'Поиск по заметкам', all: 'все', count: 'Заметок: {n}', countFree: 'Заметок: {n} из {max} (Pro: без ограничений)', limit: 'У вас {max} заметок. Pro снимает ограничение.', untitled: 'Без названия', none: 'Заметки не найдены.',
       edit: 'Правка', preview: 'Просмотр', split: 'Оба', pin: '📌 Закрепить', unpin: '📌 Открепить', del: 'Удалить', delSure: 'Точно? Нажмите ещё раз', exportMd: 'Сохранить .md', counts: 'слов: {w} · символов: {c}', tasks: ' · задачи {d}/{t}', saved: 'Сохранено', editorPh: '# Заголовок\n\nПишите здесь. **жирный**, *курсив*, - списки, - [ ] задачи, #метки', welcome: '# Добро пожаловать\n\nЗаметки сохраняются автоматически на этом устройстве.\n\n- **жирный**, *курсив*, `код`, [ссылка](https://example.com)\n- [ ] задача, которую можно отметить в просмотре\n- #метки для фильтра (Pro)\n\n| Столбец | Значение |\n|---|--:|\n| A | 1 |',
       toolsTitle: 'Импорт, экспорт и резервная копия', importMd: 'Импорт файлов .md/.txt', exportZip: 'Экспорт всех (.zip)', backup: 'Резервная копия (.json)', restore: 'Восстановить из копии', imported: 'Импортировано: {n}', restored: 'Восстановлено новых заметок: {n}', badBackup: 'Файл не является корректной резервной копией.', tagsTitle: 'Метки',
-      proPitch: 'Неограниченное число заметок, фильтр по #меткам, импорт файлов .md, экспорт всех заметок в .zip и резервная копия с восстановлением.' }
+      tocTitle: 'Содержание', tocNone: 'Добавьте заголовки с #, чтобы увидеть содержание.', exportHtml: 'Сохранить .html',
+      proPitch: 'Неограниченное число заметок, фильтр по #меткам, импорт файлов .md, экспорт всех заметок в .zip и резервная копия с восстановлением, экспорт в HTML-страницу.' }
   };
   const N = NotesKit;
   const $ = id => document.getElementById(id);
@@ -65,6 +68,7 @@
   function renderPreview() {
     const n = cur(), t = n ? n.text : '';
     $('preview').innerHTML = N.render(t); // render() escapes all text and allows only http(s)/mailto links
+    renderToc(t);
     const c = N.counts(t);
     $('counts').textContent = Core.t('counts', { w: c.words, c: c.chars }) + (c.tasks ? Core.t('tasks', { d: c.done, t: c.tasks }) : '');
   }
@@ -101,9 +105,27 @@
     $('toolMsg').textContent = Core.t('restored', { n: k });
   }
 
+  function renderToc(t) {
+    const ul = $('toc'); ul.textContent = '';
+    const o = N.outline(t);
+    if (!o.length) { ul.append(el('li', 'muted', Core.t('tocNone'))); return; }
+    const min = Math.min(...o.map(h => h.level));
+    for (const h of o) {
+      const li = el('li'), b = el('button', null, h.text);
+      li.style.paddingLeft = ((h.level - min) * 14) + 'px';
+      b.addEventListener('click', () => {
+        const ed = $('editor'), lines = ed.value.split('\n');
+        let pos = 0; for (let k = 0; k < h.line && k < lines.length; k++) pos += lines[k].length + 1;
+        if (!ed.closest('.hidden') && getComputedStyle(ed).display !== 'none') { ed.focus(); ed.setSelectionRange(pos, pos + (lines[h.line] || '').length); ed.scrollTop = Math.max(0, h.line * (ed.scrollHeight / Math.max(1, lines.length)) - 40); }
+        const hs = $('preview').querySelectorAll('h1,h2,h3,h4,h5,h6'), tgt = hs[o.indexOf(h)];
+        if (tgt && tgt.scrollIntoView) tgt.scrollIntoView({ block: 'start', behavior: 'smooth' });
+      });
+      li.append(b); ul.append(li);
+    }
+  }
   function setPro(owned) {
     isPro = owned;
-    for (const id of ['importMd', 'exportZip', 'backup', 'restore']) $(id).disabled = !owned;
+    for (const id of ['importMd', 'exportZip', 'backup', 'restore', 'exportHtml']) $(id).disabled = !owned;
     renderList();
   }
 
@@ -138,6 +160,7 @@
       data.cur = N.sorted(data.notes)[0].id; persist(); renderAll();
     });
     $('exportMd').addEventListener('click', () => { const n = cur(); if (n) download(N.fileName(n.text, new Set()), n.text, 'text/markdown'); });
+    $('exportHtml').addEventListener('click', () => { const n = cur(); if (!isPro || !n) return; download(N.fileName(n.text, new Set()).replace(/\.md$/, '.html'), N.toHtml(n.text, { lang: Core.lang, theme: document.documentElement.dataset.theme }), 'text/html'); });
     $('importMd').addEventListener('change', e => { importFiles([...e.target.files]); e.target.value = ''; });
     $('exportZip').addEventListener('click', () => { if (!isPro) return; const used = new Set(); download('notes.zip', N.zip(N.sorted(data.notes).map(n => ({ name: N.fileName(n.text, used), data: n.text }))), 'application/zip'); });
     $('backup').addEventListener('click', () => { if (isPro) download('notes-backup.json', JSON.stringify({ app: 'stelar-notes', v: 1, notes: data.notes }, null, 1), 'application/json'); });

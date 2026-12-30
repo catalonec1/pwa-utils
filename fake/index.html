@@ -63,13 +63,13 @@
       <div><label for="loc" data-i18n="locale">Data language</label><select id="loc"><option value="en">English</option><option value="ro">Română</option><option value="ru">Русский</option></select></div>
       <div><label for="seed" data-i18n="seed">Seed</label><input id="seed" spellcheck="false"></div>
       <div style="flex:0 0 auto"><button id="reseed" data-i18n="reseed">🎲 New seed</button></div>
-      <div><label for="fmt" data-i18n="format">Format</label><select id="fmt"><option value="csv">CSV</option><option value="json">JSON</option><option value="sql" id="optSql">SQL (Pro)</option></select></div>
+      <div><label for="fmt" data-i18n="format">Format</label><select id="fmt"><option value="csv">CSV</option><option value="json">JSON</option><option value="sql" id="optSql">SQL (Pro)</option><option value="xml" id="optXml">XML (Pro)</option><option value="jsonl" id="optJsonl">JSON Lines (Pro)</option></select></div>
     </div>
     <div class="opts" id="csvOpts"><div style="flex:0 1 160px"><label for="sep" data-i18n="sep">Separator</label><select id="sep"><option value=",">,</option><option value=";">;</option><option value="tab">Tab</option></select></div></div>
     <div class="opts hidden" id="sqlOpts">
-      <div><label for="dialect" data-i18n="dialect">SQL dialect</label><select id="dialect"><option value="oracle">Oracle</option><option value="postgres">PostgreSQL</option><option value="mysql">MySQL</option><option value="sqlserver">SQL Server</option></select></div>
+      <div class="sqlOnly"><label for="dialect" data-i18n="dialect">SQL dialect</label><select id="dialect"><option value="oracle">Oracle</option><option value="postgres">PostgreSQL</option><option value="mysql">MySQL</option><option value="sqlserver">SQL Server</option></select></div>
       <div><label for="table" data-i18n="table">Table</label><input id="table" spellcheck="false"></div>
-      <div style="flex:0 0 auto"><label class="chk"><input type="checkbox" id="create" checked> <span data-i18n="create">With CREATE TABLE</span></label></div>
+      <div class="sqlOnly" style="flex:0 0 auto"><label class="chk"><input type="checkbox" id="create" checked> <span data-i18n="create">With CREATE TABLE</span></label></div>
     </div>
     <p class="muted" style="margin:0 0 4px" id="pvInfo"></p>
     <div class="scroll"><table class="pv" id="preview"></table></div>

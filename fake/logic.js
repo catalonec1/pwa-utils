@@ -49,8 +49,8 @@
 
   const LOREM = 'lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua enim ad minim veniam quis nostrud exercitation ullamco laboris nisi aliquip ex ea commodo consequat duis aute irure in reprehenderit voluptate velit esse cillum fugiat nulla pariatur excepteur sint occaecat cupidatat non proident sunt culpa qui officia deserunt mollit anim id est laborum'.split(' ');
 
-  const TYPES = ['id', 'firstName', 'lastName', 'fullName', 'email', 'phone', 'company', 'job', 'street', 'city', 'zip', 'country', 'date', 'datetime', 'int', 'decimal', 'bool', 'uuid', 'pick', 'pattern', 'words', 'sentence', 'paragraph'];
-  const SQLTYPE = { id: 'INTEGER', int: 'INTEGER', decimal: 'DECIMAL(12,2)', bool: 'BOOLEAN', date: 'DATE', datetime: 'TIMESTAMP', paragraph: 'VARCHAR(2000)', sentence: 'VARCHAR(400)', uuid: 'CHAR(36)' };
+  const TYPES = ['id', 'firstName', 'lastName', 'fullName', 'email', 'phone', 'company', 'job', 'street', 'city', 'zip', 'country', 'date', 'datetime', 'int', 'decimal', 'bool', 'uuid', 'pick', 'pattern', 'words', 'sentence', 'paragraph', 'ipv4', 'url', 'color'];
+  const SQLTYPE = { id: 'INTEGER', int: 'INTEGER', decimal: 'DECIMAL(12,2)', bool: 'BOOLEAN', date: 'DATE', datetime: 'TIMESTAMP', paragraph: 'VARCHAR(2000)', sentence: 'VARCHAR(400)', uuid: 'CHAR(36)', ipv4: 'VARCHAR(15)', color: 'CHAR(7)' };
 
   const p2 = n => String(n).padStart(2, '0');
   function pattern(r, pat) {
@@ -131,6 +131,9 @@
         case 'words': { const w = []; for (let i = 0; i < o.n; i++) w.push(pick(LOREM)); v = w.join(' '); break; }
         case 'sentence': v = sentence(r, 5, 12); break;
         case 'paragraph': v = lorem(r, 1)[0]; break;
+        case 'ipv4': v = pick(['192.0.2.', '198.51.100.', '203.0.113.']) + (Math.floor(r() * 254) + 1); break; // RFC 5737 documentation ranges
+        case 'url': v = 'https://' + pick(['www.example.com', 'shop.example.org', 'docs.example.net']) + '/' + pick(LOREM) + '/' + pick(LOREM) + (r() < 0.3 ? '?id=' + Math.floor(r() * 1000) : ''); break;
+        case 'color': v = '#' + Math.floor(r() * 0x1000000).toString(16).padStart(6, '0'); break;
         default: v = '';
       }
       if (f.nulls && r() * 100 < f.nulls) v = null;
@@ -152,6 +155,27 @@
     return [fields.map(f => csvCell(f.name, sep)).join(sep)].concat(rows.map(r => fields.map(f => csvCell(r[f.name], sep)).join(sep))).join('\r\n') + '\r\n';
   }
   function toJson(fields, rows) { return JSON.stringify(rows, null, 2) + '\n'; }
+
+  /* XML: <rows><row><name>value</name>…</row></rows>; names that are not valid XML names become <field name="…"> */
+  const xmlEsc = v => String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  const xmlName = n => /^[A-Za-z_][\w.-]*$/.test(n) && !/^xml/i.test(n);
+  function toXml(fields, rows, opt) {
+    opt = opt || {};
+    const root = xmlName(opt.root || '') ? opt.root : 'rows', item = xmlName(opt.item || '') ? opt.item : 'row';
+    const out = ['<?xml version="1.0" encoding="UTF-8"?>', '<' + root + '>'];
+    for (const r of rows) {
+      out.push('  <' + item + '>');
+      for (const f of fields) {
+        const v = r[f.name], open = xmlName(f.name) ? f.name : 'field name="' + xmlEsc(f.name) + '"', close = xmlName(f.name) ? f.name : 'field';
+        out.push(v == null ? '    <' + open + (xmlName(f.name) ? '' : '') + ' nil="true"/>' : '    <' + open + '>' + xmlEsc(v) + '</' + close + '>');
+      }
+      out.push('  </' + item + '>');
+    }
+    out.push('</' + root + '>');
+    return out.join('\n') + '\n';
+  }
+  /* JSON Lines: one compact object per line */
+  function toJsonl(fields, rows) { return rows.map(r => JSON.stringify(r)).join('\n') + (rows.length ? '\n' : ''); }
 
   const ident = (n, d) => /^[A-Za-z_][A-Za-z0-9_]*$/.test(n) && !/^(order|group|user|date|number|level|size|comment|desc|select|table|from|where|key|value)$/i.test(n) ? n : d === 'mysql' ? '`' + n.replace(/`/g, '``') + '`' : d === 'sqlserver' ? '[' + n.replace(/]/g, ']]') + ']' : '"' + n.replace(/"/g, '""') + '"';
   function sqlValue(v, type, d) {
@@ -199,7 +223,7 @@
     companies: [{ name: 'id', type: 'id' }, { name: 'company', type: 'company' }, { name: 'contact', type: 'fullName' }, { name: 'job_title', type: 'job' }, { name: 'phone', type: 'phone' }, { name: 'address', type: 'street' }, { name: 'city', type: 'city' }, { name: 'country', type: 'country' }]
   };
 
-  const api = { rng, DATA, TYPES, PRESETS, params, generate, toCsv, toJson, toSql, lorem, pattern, ascii, sqlValue };
+  const api = { rng, DATA, TYPES, PRESETS, params, generate, toCsv, toJson, toSql, lorem, pattern, ascii, sqlValue, toXml, toJsonl };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else global.FakeKit = api;
 })(typeof window !== 'undefined' ? window : globalThis);
