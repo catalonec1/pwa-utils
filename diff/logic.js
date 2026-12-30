@@ -163,7 +163,46 @@
     return out.join('\n') + '\n';
   }
 
-  const api = { similar, myers, splitLines, diffLines, stats, tokens, inline, pairs, unified };
+  /* apply a unified diff to a text. Each hunk is matched on its context and removed lines, first at the
+     line number from the @@ header, then at the nearest place above or below (offset). Returns
+     { text, applied, failed: [hunk numbers], offsets: [] } or null when the patch has no hunks. */
+  function applyPatch(text, patch) {
+    const eol = /\r\n/.test(text) ? '\r\n' : '\n';
+    const lines = String(text).split(/\r?\n/);
+    const endNl = lines.length > 1 && lines[lines.length - 1] === '';
+    if (endNl) lines.pop();
+    const hunks = [];
+    let cur = null;
+    const pl = String(patch).split(/\r?\n/);
+    while (pl.length && pl[pl.length - 1] === '') pl.pop();
+    for (const l of pl) {
+      const m = /^@@ -(\d+)(?:,(\d+))? \+(\d+)(?:,(\d+))? @@/.exec(l);
+      if (m) { cur = { start: +m[1], old: [], neu: [] }; hunks.push(cur); continue; }
+      if (!cur || /^(---|\+\+\+) /.test(l) && !cur.old.length && !cur.neu.length) continue;
+      if (l.startsWith('\\')) continue; // "\ No newline at end of file"
+      const c = l[0], body = l.slice(1);
+      if (c === ' ' || l === '') { cur.old.push(body); cur.neu.push(body); }
+      else if (c === '-') cur.old.push(body);
+      else if (c === '+') cur.neu.push(body);
+    }
+    if (!hunks.length) return null;
+    const out = lines.slice(), failed = [], offsets = [];
+    let shift = 0, applied = 0;
+    const at = (pos, h) => { if (pos < 0 || pos + h.old.length > out.length) return false; for (let k = 0; k < h.old.length; k++) if (out[pos + k] !== h.old[k]) return false; return true; };
+    hunks.forEach((h, n) => {
+      const want = Math.max(0, (h.old.length ? h.start - 1 : h.start) + shift);
+      let pos = -1;
+      for (let d = 0; d <= out.length && pos < 0; d++) { if (at(want - d, h)) pos = want - d; else if (d && at(want + d, h)) pos = want + d; }
+      if (pos < 0) { failed.push(n + 1); return; }
+      if (pos !== want) offsets.push({ hunk: n + 1, by: pos - want });
+      out.splice(pos, h.old.length, ...h.neu);
+      shift += h.neu.length - h.old.length + (pos - want);
+      applied++;
+    });
+    return { text: out.join(eol) + (endNl ? eol : ''), applied, failed, offsets };
+  }
+
+  const api = { similar, myers, splitLines, diffLines, stats, tokens, inline, pairs, unified, applyPatch };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else global.DiffKit = api;
 })(typeof window !== 'undefined' ? window : globalThis);

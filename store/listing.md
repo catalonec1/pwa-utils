@@ -1183,6 +1183,19 @@ Pro (разовая покупка): игнорирование пробелов
 
 **Pro add-on listing:** name „Stelar Text Diff Pro”; EN: One-time purchase: ignore whitespace, case and blank lines, character detail, only changes with context, compare files and export .diff patches. RO: Cumpărare unică: ignoră spațiile, majusculele și liniile goale, detaliu pe caractere, doar schimbările cu context, comparare de fișiere și export patch .diff. RU: Разовая покупка: игнорирование пробелов, регистра и пустых строк, детали по символам, только изменения с контекстом, сравнение файлов и экспорт патчей .diff.
 
+**Update 1.1 — What's new:**
+EN: Free: jump between changes with Previous/Next buttons and a "Change 2 of 5" counter, so long files are quick to review. Pro: apply a patch — paste a unified .diff and it is applied to the original text, even when the lines have moved a little; then use the result as the changed text.
+RO: Gratuit: treci de la o schimbare la alta cu butoanele Anterioară/Următoare și contorul „Schimbarea 2 din 5”, ca fișierele lungi să se verifice repede. Pro: aplică un patch — lipești un .diff unificat și se aplică pe textul original, chiar dacă liniile s-au mutat puțin; rezultatul îl poți folosi ca text modificat.
+RU: Бесплатно: переход между изменениями кнопками «Предыдущее/Следующее» и счётчиком «Изменение 2 из 5», чтобы быстро просматривать длинные файлы. Pro: применение патча — вставьте unified .diff, и он применится к исходному тексту, даже если строки немного сдвинулись; результат можно сделать изменённым текстом.
+
+**Updated description lines (1.1):**
+EN: • Jump between changes with Previous/Next
+EN: Pro line, add at the end: Plus applying a .diff patch.
+RO: • Navigare între schimbări cu Anterioară/Următoare
+RO: Linia Pro, adaugă la final: Plus aplicarea unui patch .diff.
+RU: • Переход между изменениями кнопками «Предыдущее/Следующее»
+RU: Строка Pro, добавить в конце: А также применение патча .diff.
+
 ## 20. Stelar Markdown Notes (`notes/`)
 
 Category: Productivity. Name to reserve: **Stelar Markdown Notes**.
@@ -1225,6 +1238,19 @@ Pro (разовая покупка): неограниченное число з�
 **Функция:** Заметки Markdown с просмотром, списками задач, поиском и экспортом .md, хранятся на устройстве
 
 **Pro add-on listing:** name „Stelar Markdown Notes Pro”; EN: One-time purchase: unlimited notes, #tag filters, import of .md files, export of all notes as a .zip and backup with restore. RO: Cumpărare unică: notițe nelimitate, filtre după #etichete, import de fișiere .md, export al tuturor notițelor ca .zip și copie de siguranță cu restaurare. RU: Разовая покупка: неограниченные заметки, фильтр по #меткам, импорт файлов .md, экспорт всех заметок в .zip и резервная копия с восстановлением.
+
+**Update 1.1 — What's new:**
+EN: Free: a Contents panel lists the headings of the current note; click one to jump to it in the editor and the preview. Pro: save a note as a standalone HTML page, ready to open in any browser, print or send.
+RO: Gratuit: panoul Cuprins arată titlurile notiței curente; apeși pe unul și sari la el în editor și în previzualizare. Pro: salvezi o notiță ca pagină HTML de sine stătătoare, gata de deschis în orice browser, de tipărit sau de trimis.
+RU: Бесплатно: панель «Содержание» показывает заголовки текущей заметки; нажмите на заголовок, чтобы перейти к нему в редакторе и просмотре. Pro: сохранение заметки как отдельной HTML-страницы, которую можно открыть в любом браузере, распечатать или отправить.
+
+**Updated description lines (1.1):**
+EN: • Contents panel built from your headings
+EN: Pro line, add at the end: Plus export a note as an HTML page.
+RO: • Cuprins făcut din titlurile notiței
+RO: Linia Pro, adaugă la final: Plus export al notiței ca pagină HTML.
+RU: • Содержание из заголовков заметки
+RU: Строка Pro, добавить в конце: А также экспорт заметки в HTML-страницу.
 
 ## 21. Stelar Test Data Generator (`fake/`)
 
@@ -1271,3 +1297,16 @@ Pro (разовая покупка): до 10 000 строк, скрипты SQL 
 **Функция:** Генератор тестовых данных: имена, e-mail, адреса, даты и числа в CSV, JSON или SQL
 
 **Pro add-on listing:** name „Stelar Test Data Generator Pro”; EN: One-time purchase: up to 10,000 rows, SQL INSERT and CREATE TABLE for four databases, NULL values, downloads and saved schemas. RO: Cumpărare unică: până la 10 000 de rânduri, SQL INSERT și CREATE TABLE pentru patru baze de date, valori NULL, descărcări și scheme salvate. RU: Разовая покупка: до 10 000 строк, SQL INSERT и CREATE TABLE для четырёх СУБД, значения NULL, скачивание и сохранённые схемы.
+
+**Update 1.1 — What's new:**
+EN: Free: three new field types — IPv4 addresses (documentation ranges, never real hosts), URLs on example.com/.org/.net and colors as #hex. Pro: two new output formats — XML (the root element takes the table name) and JSON Lines, one object per line, ready for log tools and bulk imports.
+RO: Gratuit: trei tipuri noi de câmp — adrese IPv4 (intervale de documentare, niciodată servere reale), URL-uri pe example.com/.org/.net și culori #hex. Pro: două formate noi — XML (elementul rădăcină ia numele tabelului) și JSON Lines, câte un obiect pe linie, bune pentru unelte de loguri și importuri în masă.
+RU: Бесплатно: три новых типа полей — адреса IPv4 (диапазоны для документации, никогда не реальные хосты), URL на example.com/.org/.net и цвета #hex. Pro: два новых формата — XML (корневой элемент получает имя таблицы) и JSON Lines, по объекту на строку, для систем логов и массового импорта.
+
+**Updated description lines (1.1):**
+EN: • New field types: IPv4, URL and color
+EN: Pro line, add at the end: Plus XML and JSON Lines.
+RO: • Tipuri noi de câmp: IPv4, URL și culoare
+RO: Linia Pro, adaugă la final: Plus XML și JSON Lines.
+RU: • Новые типы полей: IPv4, URL и цвет
+RU: Строка Pro, добавить в конце: А также XML и JSON Lines.

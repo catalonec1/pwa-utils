@@ -1971,3 +1971,39 @@ test('b64 1.1: Base32, Base58 and detect', () => {
   assert.equal(k('data:text/plain;base64,SGk=')[0], 'dataUri'); assert.equal(k('PDw_Pz8-Pg')[0], 'b64url');
   assert.deepEqual(BK.detect(''), []); assert.deepEqual(BK.detect('hello'), []);
 });
+
+test('diff 1.1: applyPatch applies unified diffs, with offsets, CRLF and failures', () => {
+  const a = 'one\ntwo\nthree\nfour\nfive\nsix\nseven\neight\nnine\nten\n', b = 'one\ntwo\nTHREE\nfour\nfive\nsix\nseven\neight\nnine\nten\neleven\n';
+  const p = DK.unified(DK.diffLines(a, b, {}), 'a', 'b');
+  let r = DK.applyPatch(a, p); assert.equal(r.text, b); assert.equal(r.applied, 2); assert.deepEqual(r.failed, []);
+  r = DK.applyPatch('x\ny\n' + a, p); assert.equal(r.text, 'x\ny\n' + b); assert.deepEqual(r.offsets, [{ hunk: 1, by: 2 }]);
+  assert.equal(DK.applyPatch(a.replace(/\n/g, '\r\n'), p).text, b.replace(/\n/g, '\r\n'));
+  r = DK.applyPatch('q\n', p); assert.equal(r.applied, 0); assert.deepEqual(r.failed, [1, 2]); assert.equal(r.text, 'q\n');
+  assert.equal(DK.applyPatch(a, 'no hunks'), null);
+});
+
+test('notes 1.1: outline skips code fences; toHtml is a safe standalone page', () => {
+  const md = '# Plan **big**\ntext\n```\n# not a heading\n```\n## Step 1 ##\n### <b>x</b>\n';
+  assert.deepEqual(NK.outline(md), [{ level: 1, text: 'Plan big', line: 0 }, { level: 2, text: 'Step 1', line: 5 }, { level: 3, text: '<b>x</b>', line: 6 }]);
+  assert.deepEqual(NK.outline('no headings'), []);
+  const h = NK.toHtml(md, { lang: 'ro', theme: 'dark' });
+  assert.match(h, /^<!DOCTYPE html>/); assert.match(h, /<html lang="ro">/); assert.match(h, /<title>Plan \*\*big\*\*<\/title>|<title>Plan big<\/title>/);
+  assert.ok(!h.includes('<b>x</b>')); assert.ok(h.includes('&lt;b&gt;'));
+});
+
+test('fake 1.1: ipv4/url/color types, XML and JSON Lines', () => {
+  const fs = [{ name: 'id', type: 'id' }, { name: 'ip', type: 'ipv4' }, { name: 'site', type: 'url' }, { name: 'c', type: 'color' }, { name: 'my field', type: 'pick', param: 'a<b,&c' }, { name: 'n', type: 'int', nulls: 100 }];
+  const rows = FK.generate(fs, 20, 's', 'en');
+  for (const r of rows) {
+    assert.match(r.ip, /^(192\.0\.2|198\.51\.100|203\.0\.113)\.([1-9]\d?|1\d\d|2[0-4]\d|25[0-4])$/);
+    assert.match(r.site, /^https:\/\/(www\.example\.com|shop\.example\.org|docs\.example\.net)\/[a-z]+\/[a-z]+(\?id=\d+)?$/);
+    assert.match(r.c, /^#[0-9a-f]{6}$/); assert.equal(r.n, null);
+  }
+  const x = FK.toXml(fs, rows.slice(0, 2), { root: 'people' });
+  assert.match(x, /^<\?xml version="1\.0" encoding="UTF-8"\?>\n<people>\n  <row>\n    <id>1<\/id>/);
+  assert.match(x, /<field name="my field">(a&lt;b|&amp;c)<\/field>/); assert.match(x, /<n nil="true"\/>/);
+  assert.match(FK.toXml(fs, [], { root: 'xml1' }), /<rows>\n<\/rows>/);
+  const j = FK.toJsonl(fs, rows.slice(0, 3)).split('\n');
+  assert.equal(j.length, 4); assert.equal(j[3], ''); assert.equal(JSON.parse(j[0]).id, 1); assert.equal(FK.toJsonl(fs, []), '');
+  for (const t of ['ipv4', 'url', 'color']) assert.ok(FK.TYPES.includes(t));
+});
