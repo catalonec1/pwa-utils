@@ -227,8 +227,8 @@ module.exports = {
     },
     {
       dir: 'b64',
-      storeId: 'TBD',
-      packageId: 'TBD',
+      storeId: '9NX0FL310BT7',
+      packageId: 'catalonec.StelarBase64Encoder',
       id: 'base64-encoder',
       name: 'Stelar Base64 Encoder',
       short_name: 'Base64',
