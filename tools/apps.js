@@ -240,8 +240,8 @@ module.exports = {
     },
     {
       dir: 'diff',
-      storeId: 'TBD',
-      packageId: 'TBD',
+      storeId: '9PPCRZ88PHRD',
+      packageId: 'catalonec.StelarTextDiff',
       id: 'text-diff',
       name: 'Stelar Text Diff',
       short_name: 'Text Diff',
